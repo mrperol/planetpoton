@@ -14,8 +14,9 @@ html,body{height:100%}
 body{margin:0;background:#5fc4ee;color:var(--ink);font:17px/1.4 "Baloo 2",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
 button{font:inherit;color:inherit;border:0;cursor:pointer;background:none;padding:0}
 button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
-#app{position:relative;max-width:520px;height:100dvh;margin:0 auto;overflow:hidden;background:radial-gradient(circle at 86% 7%,#fff6b0 0 34px,#ffe76a 35px 46px,transparent 47px),radial-gradient(ellipse 60px 22px at 18% 16%,#fff 98%,transparent),radial-gradient(ellipse 44px 16px at 26% 13%,#fff 98%,transparent),radial-gradient(ellipse 70px 24px at 70% 34%,#ffffffcc 98%,transparent),linear-gradient(var(--sky),var(--sky2))}
-.scr{position:absolute;inset:0;display:none;flex-direction:column}
+#app{position:relative;max-width:520px;height:100dvh;margin:0 auto;overflow:hidden;background:#d6f0fa}
+#app::before{content:'';position:absolute;inset:0;background:url(assets/bg.webp) center bottom/cover no-repeat;filter:grayscale(var(--gs,0));transition:filter 1.2s}
+.scr{position:absolute;inset:0;display:none;flex-direction:column;z-index:1}
 .scr.on{display:flex}
 @keyframes bob{50%{transform:translateY(-10px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -178,8 +179,7 @@ h1 span{color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
 em{font-style:normal;color:#ffffff;-webkit-text-stroke:1px #2b214055}em.on{color:var(--y);-webkit-text-stroke:1px var(--ink)}
 .node.lock{opacity:.5;cursor:default}
 #mapPoton{position:absolute;height:86px;margin:-104px 0 0 -100px;transition:left .6s,top .6s;animation:bob 2s infinite;pointer-events:none}
-#land{display:block;width:100%;height:80px;transition:filter 1.2s}
-.mfoot{display:flex;justify-content:space-between;align-items:center;padding:4px 12px 10px;font-size:15px;gap:8px;background:#5fc46e;color:#fff;font-weight:700}
+.mfoot{display:flex;justify-content:space-between;align-items:center;padding:4px 12px 10px;font-size:15px;gap:8px;font-weight:700}
 #reset{font-size:14px;min-height:44px;padding:0 8px;opacity:.85;margin-left:auto}
 .fbtn{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:4px 14px;min-height:44px;font-weight:800;font-size:15px}
 </style>
@@ -190,12 +190,6 @@ em{font-style:normal;color:#ffffff;-webkit-text-stroke:1px #2b214055}em.on{color
   <div id="nodes"></div>
   <span class="pw" id="mapPoton" data-pose="stand"></span>
  </div></div>
- <svg id="land" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true">
-  <g fill="none" stroke-width="7"><path d="M40 80 A160 70 0 0 1 360 80" stroke="#ff5fa8"/><path d="M47 80 A153 63 0 0 1 353 80" stroke="#ffb020"/><path d="M54 80 A146 56 0 0 1 346 80" stroke="#ffd23f"/><path d="M61 80 A139 49 0 0 1 339 80" stroke="#5fd07a"/><path d="M68 80 A132 42 0 0 1 332 80" stroke="#3fb8ff"/><path d="M75 80 A125 35 0 0 1 325 80" stroke="#a37bff"/></g>
-  <path d="M0 52 Q70 24 150 50 T300 46 T400 40 V80 H0 Z" fill="#7ad86a"/>
-  <path d="M0 64 Q90 44 200 62 T400 58 V80 H0 Z" fill="#5fc46e"/>
-  <g stroke="#2b2140" stroke-width="1.5"><circle cx="40" cy="60" r="5" fill="#ff5fa8"/><circle cx="96" cy="56" r="5" fill="#ffd23f"/><circle cx="170" cy="64" r="5" fill="#a37bff"/><circle cx="240" cy="62" r="5" fill="#ff8a3f"/><circle cx="310" cy="58" r="5" fill="#3fb8ff"/><circle cx="370" cy="62" r="5" fill="#ff5fa8"/></g>
- </svg>
  <div class="mfoot"><button class="fbtn" id="bookb">Stickers</button><button class="fbtn" id="closetb">Poton's closet</button><button id="reset">Start over</button></div>
 </section>
 
@@ -457,7 +451,7 @@ document.querySelectorAll('.snd').forEach(b=>b.onclick=()=>{save.sound=!save.sou
 document.querySelectorAll('.mus').forEach(b=>b.onclick=()=>{save.music=!save.music;store();toggles();music()});
 toggles();
 
-function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
+function show(id){if(id!=='map')$('#app').style.setProperty('--gs',0);document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
 /* Demo backend: used until SUPABASE_URL is filled in. Login is simulated and kept in this browser only.
    Any email + password signs in. An email starting with "nobuy" acts like someone who hasn't paid. */
 function demoBackend(){
@@ -494,7 +488,7 @@ function saveStars(){if(player&&sb){sb.from('kids').update({stars:player.stars})
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 function curOutfit(){if(!player)return save.outfit||0;if(typeof player.outfit==='number'&&!noExtra)return player.outfit;return +(lsGet('pnq-outfit-'+player.id)||0)}
 function setOutfit(o){if(!player){save.outfit=o;store()}else{player.outfit=o;lsSet('pnq-outfit-'+player.id,o);if(!noExtra)sb.from('kids').update({outfit:o}).eq('id',player.id).then(({error})=>{if(error)console.warn(error)})}applyOutfit()}
-const HATPOS={"wave": "left:-10.6%;top:-13.8%;width:103.2%", "point": "left:-9.9%;top:-13.7%;width:94.1%", "read": "left:-11.7%;top:-13.6%;width:125.1%", "stand": "left:-14.4%;top:-13.7%;width:127.7%", "idea": "left:-11.0%;top:-10.4%;width:105.6%", "smile": "left:-12.8%;top:-13.2%;width:125.7%", "present": "left:8.7%;top:-13.7%;width:91.1%", "thumbs": "left:5.1%;top:-13.8%;width:106.0%"};
+const HATPOS={"wave": "left:-9.3%;top:-12.4%;width:100.3%", "point": "left:-7.6%;top:-12.4%;width:90.4%", "read": "left:-8.7%;top:-12.2%;width:120.7%", "stand": "left:-11.5%;top:-12.6%;width:123.6%", "idea": "left:-10.3%;top:-9.4%;width:103.1%", "smile": "left:-9.2%;top:-12.1%;width:119.2%", "present": "left:16.7%;top:-13.1%;width:82.9%", "thumbs": "left:6.6%;top:-12.6%;width:102.9%"};
 function pw(pose,cls,hat){return `<span class="pw ${cls||''}" data-pose="${pose}">${pwInner(pose,hat)}</span>`}
 function pwInner(pose,hat){return `<img src="assets/poton-${pose}.webp" alt="" draggable="false"><svg class="hat" viewBox="0 0 120 132" style="${HATPOS[pose]};${hat?'':'display:none'}"><use href="#hat${hat||1}"/></svg>`}
 function setPose(el,pose){if(!el||el.dataset.pose===pose&&el.firstChild)return;el.dataset.pose=pose;el.innerHTML=pwInner(pose,curOutfit())}
@@ -506,7 +500,7 @@ function renderMap(){
  $('#who').style.display=mode==='dev'?'none':'';$('#who').textContent=mode==='user'?'‹ Players':'‹ Sign in';
  $('#reset').style.display=player?'none':'';
  $('#total').textContent=total+' / '+MAXSTARS;
- $('#land').style.filter=`grayscale(${1-done/N})`;
+ $('#app').style.setProperty('--gs',((1-done/N)*.8).toFixed(2));
  $('#path').setAttribute('points',POS.map(p=>p.join(',')).join(' '));
  let cur=STAGES.findIndex((s,i)=>unlocked(i)&&!stars[s.k]);if(cur<0)cur=Math.max(0,STAGES.map((s,i)=>unlocked(i)?i:0).reduce((a,b)=>Math.max(a,b),0));
  $('#nodes').innerHTML=STAGES.map((s,i)=>{const u=unlocked(i),pw=paywalled(i),st=stars[s.k];return `<button class="node${u?'':' lock'}${st?' done':''}${i===cur?' cur':''}" style="left:${POS[i][0]}%;top:${POS[i][1]}%;--c:${s.color}" data-i="${i}" data-pw="${pw?1:''}"${u||pw?'':' disabled'}><span class="pl">${s.boss?'!':i+1}</span><b>${s.name}</b><i>${[1,2,3].map(n=>`<em class="${n<=st?'on':''}">★</em>`).join('')}</i></button>`}).join('');
