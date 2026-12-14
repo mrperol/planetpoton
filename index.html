@@ -501,7 +501,7 @@ $('#mng').onclick=()=>{sfx.tap();$('#kids').classList.toggle('manage');$('#mng')
 $('#addf').onsubmit=async e=>{e.preventDefault();const name=$('#kname').value.trim();if(!name)return;
  if(kids.length>=5){$('#kmsg').textContent='You can have up to 5 children.';return}
  const {data,error}=await sb.from('kids').insert({name,color:pickColor}).select('id,name,color,stars').single();
- if(error){$('#kmsg').textContent='Could not add. Try again.';console.warn(error);return}
+ if(error){$('#kmsg').textContent='Could not add. Try again. ('+(error.message||error.code||'error')+')';console.warn(error);return}
  kids.push(data);$('#kname').value='';sfx.ok();renderKids()};
 $('#out').onclick=async()=>{sfx.tap();await sb.auth.signOut();player=null;kids=[];mode='guest';full=false;$('#kids').classList.remove('manage');$('#mng').textContent='Manage';show('auth')};
 $('#who').onclick=()=>{sfx.tap();if(mode==='user'){player=null;renderKids();show('kids')}else show('auth')};

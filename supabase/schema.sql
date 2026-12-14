@@ -47,3 +47,9 @@ create policy "update own kid" on public.kids
 drop policy if exists "delete own kid" on public.kids;
 create policy "delete own kid" on public.kids
   for delete to authenticated using (user_id = auth.uid());
+
+-- 3. Let signed-in parents use these tables through the API
+--    (needed on projects where new tables are not exposed automatically).
+grant usage on schema public to authenticated;
+grant select on public.purchases to authenticated;
+grant select, insert, update, delete on public.kids to authenticated;
