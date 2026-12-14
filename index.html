@@ -673,6 +673,16 @@ body{background:#5fc4ee url(assets/bg.webp) center bottom/cover no-repeat fixed;
 *{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 img,svg,image{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none}
 input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+
+#pips .pbar{display:block;width:clamp(90px,30vw,150px);height:14px;border-radius:9px;background:#ffffff99;border:2px solid var(--line);overflow:hidden}
+#pips .pbar i{display:block;height:100%;background:var(--y);transition:width .4s}
+#pips{align-items:center}#pips .pcnt{font-size:15px;min-width:42px;text-align:right}
+
+#stage .abcrev{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border-radius:24px;padding:10px 18px;box-shadow:0 6px 0 #2b214022;animation:grow .5s cubic-bezier(.3,1.6,.5,1)}
+#stage .abcrev .ani{width:clamp(90px,26vw,130px);height:clamp(90px,26vw,130px);object-fit:contain}
+#stage .abcrev.num{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px;max-width:min(88vw,300px);padding:12px 14px}
+#stage .abcrev.num img{width:clamp(34px,10vw,48px);height:clamp(34px,10vw,48px);object-fit:contain}
+#stage .abcrev.num.n1 img,#stage .abcrev.num.n2 img,#stage .abcrev.num.n3 img{width:clamp(56px,16vw,72px);height:clamp(56px,16vw,72px)}
 </style>
 <section id="book" class="scr panel">
  <div class="bstick">
@@ -914,7 +924,7 @@ $('#go').onclick=()=>{audio();music();sfx.ok();if(mode==='dev')return renderHub(
 let S={},T;
 const FN={0:count,1:balloons,2:stars,3:compare,4:add,5:boss,6:shapes,7:pattern,8:takeaway,9:feed,10:tenframe,11:memory,12:sizes,13:trace,14:sorter,15:frog,16:dice,17:lengths,18:race,19:bubbles};
 function startStage(i){const g=STAGES[i];S={st:i,k:g.k,boss:!!g.boss,round:0,rounds:g.boss?6:(ROUNDS[g.k]||5),miss:0,lock:false,dots:'',introDone:false};$('#back').textContent='‹ Map';$('#ptitle').textContent=g.name;applyOutfit();show('play');next()}
-function pips(){$('#pips').innerHTML=Array.from({length:S.rounds},(_,i)=>`<span class="${i<S.round?'on':''}"></span>`).join('')}
+function pips(){if(S.rounds>12){$('#pips').innerHTML=`<span class="pbar"><i style="width:${S.round/S.rounds*100}%"></i></span><b class="pcnt">${S.round}/${S.rounds}</b>`;return}$('#pips').innerHTML=Array.from({length:S.rounds},(_,i)=>`<span class="${i<S.round?'on':''}"></span>`).join('')}
 function next(){S.lock=true;whenQuiet(next0)}
 function next0(){if(!$('#play').classList.contains('on'))return;S.lock=false;pips();if(S.tod){if(S.round>=S.rounds)return todFinish();T=$('#stage');return TODFN[S.tod]()}if(S.round>=S.rounds)return finish();T=$('#stage');FN[S.k]()}
 const win=()=>S.boss?hit():good();
@@ -1135,7 +1145,7 @@ function bubbles(d=S.round){
 const TCOL={red:'#ff4d5e',blue:'#3fb8ff',yellow:'#ffd23f',green:'#5fd07a',pink:'#ff8cc6',orange:'#ffa23f',purple:'#a37bff'};
 const WORDS={A:'apple',B:'ball',C:'cat',D:'duck',E:'egg',F:'fish',G:'goat',H:'hat',I:'ice cream',J:'jelly',K:'kite',L:'lion',M:'moon',N:'nest',O:'orange',P:'panda',Q:'queen',R:'rainbow',S:'sun',T:'tree',U:'umbrella',V:'van',W:'whale',X:'xylophone',Y:'yo-yo',Z:'zebra'};
 const TODS=[
- {id:'abc',name:'ABC 123',color:'#ff5fa8',free:false,rounds:5,intro:"Let's learn letters and numbers!",skill:'Letters A to Z and numbers 1 to 10',tip:'Point out letters on signs, cereal boxes and books.'},
+ {id:'abc',name:'ABC 123',color:'#ff5fa8',free:false,rounds:36,intro:"Let's learn letters and numbers!",skill:'Letters A to Z and numbers 1 to 10',tip:'Point out letters on signs, cereal boxes and books.'},
  {id:'colour',name:'Colour Pop',color:'#3fb8ff',free:true,rounds:4,intro:"Let's pop some balloons!",skill:'Naming colours',tip:'Play "I spy something red" around the house.'},
  {id:'puzzle',name:'Shape Puzzle',color:'#ffb020',free:false,rounds:4,intro:"Let's fit the shapes in their holes!",skill:'Matching shapes',tip:'Use shape sorter toys or cut shapes from paper.'},
  {id:'animals',name:'Animal Friends',color:'#5fd07a',free:false,rounds:5,intro:"Let's meet some animal friends!",skill:'Animal names and sounds',tip:'Make animal sounds together and read animal books.'},
@@ -1369,15 +1379,15 @@ const tcard=(inner,attr='')=>`<button class="tcard" ${attr}>${inner}</button>`;
 const ABCPIC={A:'item-apple',B:'abc-ball',C:'animal-cat',D:'animal-duck',E:'abc-egg',F:'abc-fish',G:'animal-goat',H:'abc-hat',I:'abc-icecream',J:'abc-jelly',K:'abc-kite',L:'animal-lion',M:'abc-moon',N:'abc-nest',O:'abc-orange',P:'abc-panda',Q:'abc-queen',R:'abc-rainbow',S:'abc-sun',T:'abc-tree',U:'abc-umbrella',V:'abc-van',W:'abc-whale',X:'abc-xylophone'};
 const ABCALT={Y:[['yo-yo','abc-yoyo'],['yak','abc-yak'],['yarn','abc-yarn'],['yacht','abc-yacht']],Z:[['zebra','abc-zebra'],['zipper','abc-zipper'],['zucchini','abc-zucchini'],['zigzag','abc-zigzag']]};
 const abcPic=f=>`<img class="ani" src="assets/${f}.webp" alt="" draggable="false">`;
-function abc(){const st=STATS(),pos=st.abcPos||0,isNum=S.round%2===1;
- let target,other,show_,word;
- if(isNum){const max=(kidAge()||3)<3?5:10;target=String(rnd(1,max));do{other=String(rnd(1,max))}while(other===target);show_=`<b class="glyph">${target}</b>${dots(+target)}`;word=W[+target]}
- else{const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ';target=L[(pos+Math.floor(S.round/2))%26];do{other=pick(L.split(''))}while(other===target);const alt=ABCALT[target]&&pick(ABCALT[target]),wd=alt?alt[0]:WORDS[target],pf=alt?alt[1]:ABCPIC[target];WORDS['_'+target]=wd;show_=`<b class="glyph">${target}${target.toLowerCase()}</b>${pf?abcPic(pf):''}<span class="wordtag">${wd}</span>`;word=`${target}. ${target} is for ${wd}`}
+function abc(){const isNum=S.round>=26;
+ let target,other,show_,word,rev;
+ if(isNum){target=String(S.round-25);do{other=String(rnd(1,10))}while(other===target);show_=`<b class="glyph">${target}</b>${dots(+target)}`;word=W[+target];rev=`<div class="abcrev num n${target}">${'<img src="assets/item-apple.webp" alt="" draggable="false">'.repeat(+target)}</div>`}
+ else{const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ';target=L[S.round];do{other=pick(L.split(''))}while(other===target);const alt=ABCALT[target]&&pick(ABCALT[target]),wd=alt?alt[0]:WORDS[target],pf=alt?alt[1]:ABCPIC[target];WORDS['_'+target]=wd;show_=`<b class="glyph">${target}${target.toLowerCase()}</b>${pf?abcPic(pf):''}<span class="wordtag">${wd}</span>`;rev=`<div class="abcrev">${pf?abcPic(pf):''}<span class="wordtag">${wd}</span></div>`;word=`${target}. ${target} is for ${wd}`}
  S.lock=true;T.innerHTML=`<div class="tcard solo">${show_}</div>`;say(isNum?`This is ${W[+target]}!`:`This is ${word}!`,'read');
  setTimeout(()=>{if(!T.isConnected)return;S.lock=false;const opts=shuffle([target,other]);
   T.innerHTML=`<div class="tpair">${opts.map(o=>tcard(`<b class="glyph">${o}</b>`,`data-v="${o}"`)).join('')}</div>`;
   const right=T.querySelector(`[data-v="${target}"]`);
-  T.querySelectorAll('.tcard').forEach(b=>b.onclick=()=>{if(S.lock)return;if(b.dataset.v===target){b.classList.add('right');say(isNum?`${cap(W[+target])}!`:`${target}! ${target} is for ${WORDS['_'+target]||WORDS[target]}!`,'thumbs');S.lock=true;sfx.ok();burst();S.round++;pips();setTimeout(next,1900)}else tbad(b,right)});
+  T.querySelectorAll('.tcard').forEach(b=>b.onclick=()=>{if(S.lock)return;if(b.dataset.v===target){b.classList.add('right');T.insertAdjacentHTML('afterbegin',rev);say(isNum?`${cap(W[+target])}!`:`${target}! ${target} is for ${WORDS['_'+target]||WORDS[target]}!`,'thumbs');S.lock=true;sfx.ok();burst();S.round++;pips();setTimeout(next,1900)}else tbad(b,right)});
   ask(isNum?`Find the number ${W[+target]}!`:`Find the letter ${target}!`)},2600)}
 /* Colour Pop */
 function colour(){const names=Object.keys(TCOL),t=pick(names),others=shuffle(names.filter(n=>n!==t)).slice(0,2);let left=3;
