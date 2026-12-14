@@ -810,9 +810,10 @@ const STAGES=[
  {k:8,name:'Take Away',color:'#ff6fd8',intro:"Some friends are going home. Let's see who stays!",skill:'Taking away within 10',tip:'Eat snacks one at a time and count how many are left.'},
  {k:18,hide:1,name:'Race Day',color:'#ff5f6d',intro:"It's race day! The finish line is on the right.",skill:'First, second, third',tip:'Line up toys for a race and ask who is first, second and third.'},
  {k:19,name:'Bubble Bath',color:'#62c7ff',intro:"Bubble time!",skill:'Counting and taking away',tip:'Blow bubbles and count how many you pop.'},
- {k:5,name:'Gloomy Cloud',color:'#a37bff',boss:1,intro:"The Gloomy Cloud is here! Answer right to paint it with rainbows!",skill:'Mixed review',tip:'Mix all the skills in short, playful chats.'}];
-const ROUNDS={11:3,13:4};
-const N=STAGES.length,VIS=STAGES.map((g,i)=>i).filter(i=>!STAGES[i].hide),MAXSTARS=VIS.length*3;
+ {k:5,name:'Gloomy Cloud',color:'#a37bff',boss:1,intro:"The Gloomy Cloud is here! Answer right to paint it with rainbows!",skill:'Mixed review',tip:'Mix all the skills in short, playful chats.'},
+ {k:20,after:9,name:'Trace the Letters',color:'#ff7ab8',intro:"Let's practise writing letters!",skill:'Writing letters A to Z',tip:'Draw letters in sand or on a foggy window, and say each letter name.'}];
+const ROUNDS={11:3,13:10,20:26};
+const N=STAGES.length,VIS=(()=>{const v=STAGES.map((g,i)=>i).filter(i=>!STAGES[i].hide&&STAGES[i].after===undefined);STAGES.forEach((g,i)=>{if(g.after!==undefined&&!g.hide)v.splice(v.indexOf(g.after)+1,0,i)});return v})(),MAXSTARS=VIS.length*3;
 const PRAISE=['Correct! Genius!','Amazing!','So smart!','Perfect!','Great job!','Wonderful!'];
 const TRY=['Hmm, try again!','So close! Try again.',"That's okay, count again."];
 const PER=10,GAP=144,MAPH=PER*GAP+60;
@@ -821,7 +822,7 @@ const P=i=>POS[i%PER];let nqPart=0;
 const PSTAGES=()=>STAGES.map((s,i)=>i).filter(i=>Math.floor(i/PER)===nqPart);
 function roadD(pts){if(!pts.length)return '';let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(2)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(2)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(2)} ${p2[1].toFixed(1)}`}return d}
 const OUTFITS=[{name:'Just Poton',need:0},{name:'Party hat',need:5},{name:'Leaf crown',need:15},{name:'Royal crown',need:25},{name:'Headphones',need:40},{name:'Space helmet',need:60},{name:'Cowboy hat',need:80},{name:'Star cap',need:100},{name:'Graduation cap',need:120}];
-const norm=a=>{a=Array.isArray(a)?a:[];while(a.length<20)a.push(0);return a};
+const norm=a=>{a=Array.isArray(a)?a:[];while(a.length<21)a.push(0);return a};
 const RANGE=[[1,3],[2,5],[3,6],[4,8],[5,10]];
 const KEY='poton-misi-nombor';
 let save={stars:[0,0,0,0,0,0,0,0,0],stats:{},outfit:0,sound:true,music:true};
@@ -970,7 +971,7 @@ $('#reset').onclick=()=>{sfx.tap();if(!armed){armed=true;$('#reset').textContent
 $('#go').onclick=()=>{audio();music();sfx.ok();if(mode==='dev')return renderHub();enter()};
 
 let S={},T;
-const FN={0:count,1:balloons,2:stars,3:compare,4:add,5:boss,6:shapes,7:pattern,8:takeaway,9:feed,10:tenframe,11:memory,12:sizes,13:trace,14:sorter,15:frog,16:dice,17:lengths,18:race,19:bubbles};
+const FN={0:count,1:balloons,2:stars,3:compare,4:add,5:boss,6:shapes,7:pattern,8:takeaway,9:feed,10:tenframe,11:memory,12:sizes,13:trace,14:sorter,15:frog,16:dice,17:lengths,18:race,19:bubbles,20:traceL};
 function startStage(i){const g=STAGES[i];S={st:i,k:g.k,boss:!!g.boss,round:0,rounds:g.boss?6:(ROUNDS[g.k]||5),miss:0,lock:false,dots:'',introDone:false};$('#back').textContent='‹ Planet';$('#ptitle').textContent=g.name;applyOutfit();show('play');next()}
 function pips(){if(S.rounds>12){$('#pips').innerHTML=`<span class="pbar"><i style="width:${S.round/S.rounds*100}%"></i></span><b class="pcnt">${S.round}/${S.rounds}</b>`;return}$('#pips').innerHTML=Array.from({length:S.rounds},(_,i)=>`<span class="${i<S.round?'on':''}"></span>`).join('')}
 function next(){S.lock=true;whenQuiet(next0)}
@@ -1030,7 +1031,7 @@ function finish(){const st=S.miss<=1?3:S.miss<=3?2:1,ss=ST(),before=ss[S.k],oldT
  $('#dnew').innerHTML=nw;
  if(!full&&S.st===0)setTimeout(showPay,1800);
  $('#dnext').style.display=last?'none':'';$('#dmap').textContent='Planet';applyOutfit();show('done');speak($('#dmsg').textContent+(nw?' You won a prize!':''))}
-$('#dnext').onclick=()=>{sfx.whoosh();S.tt?ttStart(S.tt.n+1,'learn'):startStage(VIS.find(i=>i>S.st)??VIS[VIS.length-1])};
+$('#dnext').onclick=()=>{sfx.whoosh();S.tt?ttStart(S.tt.n+1,'learn'):startStage(VIS[VIS.indexOf(S.st)+1]??VIS[VIS.length-1])};
 let home='hub';const goHome=()=>home==='map'?renderMap():home==='tt'?renderTT():renderHub();
 $('#dagain').onclick=()=>{sfx.whoosh();S.tt?ttStart(S.tt.n,S.tt.mode):S.tod?startToddler(S.tod):startStage(S.st)};
 $('#dmap').onclick=()=>{sfx.tap();S.tt?renderTT(S.tt.op):renderHub()};
@@ -1131,8 +1132,36 @@ const DIG={0:[[[50,12],[26,32],[20,70],[26,108],[50,130],[74,108],[80,70],[74,32
  4:[[[60,12],[18,92],[82,92]],[[62,46],[62,128]]],5:[[[74,14],[32,14],[28,60],[52,56],[74,68],[80,96],[66,124],[42,130],[22,118]]],
  6:[[[70,18],[48,12],[30,32],[22,72],[26,108],[48,130],[72,120],[78,96],[66,76],[44,72],[26,88]]],7:[[[20,14],[80,14],[44,128]]],
  8:[[[72,32],[50,12],[28,30],[36,56],[64,78],[74,106],[50,130],[26,106],[36,78],[64,56],[72,32]]],9:[[[76,42],[62,18],[38,16],[24,38],[32,60],[54,64],[76,42],[70,128]]]};
+const LET={A:[[[50,12],[20,128]],[[50,12],[80,128]],[[32,86],[68,86]]],
+ B:[[[26,12],[26,128]],[[26,12],[58,12],[74,24],[74,48],[58,64],[26,64]],[[26,64],[62,64],[78,80],[78,110],[62,128],[26,128]]],
+ C:[[[78,30],[64,14],[44,12],[26,26],[20,70],[26,112],[44,128],[64,126],[78,110]]],
+ D:[[[26,12],[26,128]],[[26,12],[52,12],[74,30],[80,70],[74,110],[52,128],[26,128]]],
+ E:[[[78,12],[26,12],[26,128],[78,128]],[[26,70],[68,70]]],
+ F:[[[78,12],[26,12],[26,128]],[[26,68],[66,68]]],
+ G:[[[78,30],[64,14],[44,12],[26,26],[20,70],[26,112],[44,128],[66,126],[80,108],[80,76],[56,76]]],
+ H:[[[24,12],[24,128]],[[76,12],[76,128]],[[24,70],[76,70]]],
+ I:[[[50,12],[50,128]],[[30,12],[70,12]],[[30,128],[70,128]]],
+ J:[[[70,12],[70,100],[62,122],[46,130],[30,122],[24,104]]],
+ K:[[[26,12],[26,128]],[[76,12],[26,78]],[[42,62],[78,128]]],
+ L:[[[26,12],[26,128],[76,128]]],
+ M:[[[18,128],[22,12],[50,88],[78,12],[82,128]]],
+ N:[[[24,128],[24,12],[76,128],[76,12]]],
+ O:[[[50,12],[24,26],[16,70],[24,114],[50,128],[76,114],[84,70],[76,26],[50,12]]],
+ P:[[[26,128],[26,12],[58,12],[76,26],[76,52],[58,68],[26,68]]],
+ Q:[[[50,12],[24,26],[16,70],[24,114],[50,128],[76,114],[84,70],[76,26],[50,12]],[[56,96],[82,130]]],
+ R:[[[26,128],[26,12],[58,12],[76,26],[76,52],[58,68],[26,68]],[[50,68],[78,128]]],
+ S:[[[76,28],[62,14],[40,12],[24,24],[24,48],[42,64],[60,72],[76,88],[76,112],[58,128],[36,128],[22,114]]],
+ T:[[[18,12],[82,12]],[[50,12],[50,128]]],
+ U:[[[24,12],[24,96],[34,120],[50,128],[66,120],[76,96],[76,12]]],
+ V:[[[18,12],[50,128],[82,12]]],
+ W:[[[12,12],[30,128],[50,52],[70,128],[88,12]]],
+ X:[[[22,12],[78,128]],[[78,12],[22,128]]],
+ Y:[[[20,12],[50,66],[80,12]],[[50,66],[50,128]]],
+ Z:[[[20,12],[80,12],[20,128],[80,128]]]};
 function resample(pts,step){const out=[pts[0]];for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],L=Math.hypot(x1-x0,y1-y0),n=Math.max(1,Math.round(L/step));for(let k=1;k<=n;k++)out.push([x0+(x1-x0)*k/n,y0+(y1-y0)*k/n])}return out}
-function trace(d=S.round){const pools=[[1,7],[4,0],[2,3],[5,6],[8,9]],dg=pick(pools[Math.min(d,4)]),raw=DIG[dg],strokes=raw.map(s=>resample(s,6));let si=0,pi=0,down=false;
+function trace(d=S.round){const dg=Math.min(9,d);traceCore(DIG[dg],()=>speak(W[dg]),'Trace the number '+W[dg]+' with your finger!')}
+function traceL(d=S.round){const ch=String.fromCharCode(65+Math.min(25,d));traceCore(LET[ch],()=>speak(ch),'Trace the letter '+ch+'!')}
+function traceCore(raw,onDone,q){const strokes=raw.map(s=>resample(s,6));let si=0,pi=0,down=false;
  const P=s=>s.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');
  T.innerHTML=`<div class="trace"><svg id="tsv" viewBox="0 0 100 140">${raw.map(s=>`<polyline class="tguide" points="${P(s)}"/><polyline class="tline" points="${P(s)}"/>`).join('')}${raw.map((s,i)=>`<polyline class="tdone" id="td${i}" points=""/>`).join('')}<circle id="tdot" r="8" class="tdot"/></svg></div><p class="hint">Start at the yellow dot</p>`;
  const sv=$('#tsv'),dot=$('#tdot');
@@ -1141,9 +1170,9 @@ function trace(d=S.round){const pools=[[1,7],[4,0],[2,3],[5,6],[8,9]],dg=pick(po
  const move=e=>{if(!down||S.lock||si>=strokes.length)return;const [x,y]=loc(e),s=strokes[si];let moved=false;
   for(let k=pi+1;k<=Math.min(pi+4,s.length-1);k++){const p=s[k];if((p[0]-x)**2+(p[1]-y)**2<15*15){pi=k;moved=true}}
   if(moved&&pi%4===0)sfx.count(Math.min(12,1+(pi>>2)%8));upd();
-  if(pi>=s.length-1){si++;pi=0;sfx.star(si);if(si>=strokes.length){S.lock=true;down=false;dot.style.display='none';speak(W[dg]);setTimeout(good,500)}else upd()}};
+  if(pi>=s.length-1){si++;pi=0;sfx.star(si);if(si>=strokes.length){S.lock=true;down=false;dot.style.display='none';onDone();setTimeout(good,500)}else upd()}};
  sv.style.touchAction='none';sv.onpointerdown=e=>{down=true;try{sv.setPointerCapture(e.pointerId)}catch(_){}move(e)};sv.onpointermove=move;sv.onpointerup=sv.onpointercancel=()=>{down=false};
- ask('Trace the number '+W[dg]+' with your finger!')}
+ ask(q)}
 
 /* 12 Sort It: drag (or tap then tap basket) into the right basket */
 function sorter(d=S.round){const mode=d<2?'colour':d<4?'shape':'size';let items,icons,q;
