@@ -53,3 +53,8 @@ create policy "delete own kid" on public.kids
 grant usage on schema public to authenticated;
 grant select on public.purchases to authenticated;
 grant select, insert, update, delete on public.kids to authenticated;
+
+-- 4. Progress details and Poton's outfit (added with 9 stages).
+alter table public.kids add column if not exists stats jsonb not null default '{}'::jsonb;
+alter table public.kids add column if not exists outfit int not null default 0;
+alter table public.kids alter column stars set default '{0,0,0,0,0,0,0,0,0}';

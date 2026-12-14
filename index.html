@@ -57,6 +57,11 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
   <ellipse cx="13" cy="33" rx="4" ry="2.5" fill="#ff8cc6"/><ellipse cx="37" cy="33" rx="4" ry="2.5" fill="#ff8cc6"/>
   <path d="M20 34 Q25 39 30 34" fill="none" stroke="#2b2140" stroke-width="2.5" stroke-linecap="round"/>
  </symbol>
+ <symbol id="hat1" viewBox="0 0 120 132"><path d="M40 33 L60 5 L80 33 Z" fill="#ff5fa8" stroke="#2b2140" stroke-width="3" stroke-linejoin="round"/><path d="M47 23 L73 23 M52 15 L68 15" stroke="#ffd23f" stroke-width="4"/><circle cx="60" cy="6" r="6" fill="#3fb8ff" stroke="#2b2140" stroke-width="2.5"/></symbol>
+ <symbol id="hat2" viewBox="0 0 120 132"><g stroke="#2b2140" stroke-width="2"><circle cx="28" cy="44" r="7" fill="#ff5fa8"/><circle cx="41" cy="32" r="7" fill="#ffb020"/><circle cx="60" cy="27" r="8" fill="#a37bff"/><circle cx="79" cy="32" r="7" fill="#3fb8ff"/><circle cx="92" cy="44" r="7" fill="#ff5fa8"/></g><g fill="#fff6a0"><circle cx="28" cy="44" r="2.5"/><circle cx="41" cy="32" r="2.5"/><circle cx="60" cy="27" r="3"/><circle cx="79" cy="32" r="2.5"/><circle cx="92" cy="44" r="2.5"/></g></symbol>
+ <symbol id="hat3" viewBox="0 0 120 132"><path d="M36 36 L34 12 L48 24 L60 6 L72 24 L86 12 L84 36 Z" fill="#ffc21a" stroke="#2b2140" stroke-width="3" stroke-linejoin="round"/><circle cx="60" cy="27" r="4" fill="#ff5fa8"/><circle cx="46" cy="30" r="3" fill="#3fb8ff"/><circle cx="74" cy="30" r="3" fill="#5fd07a"/></symbol>
+ <symbol id="hat4" viewBox="0 0 120 132"><path d="M14 74 Q12 20 60 18 Q108 20 106 74" fill="none" stroke="#2b2140" stroke-width="9" stroke-linecap="round"/><path d="M14 74 Q12 20 60 18 Q108 20 106 74" fill="none" stroke="#3fb8ff" stroke-width="4" stroke-linecap="round"/><rect x="4" y="60" width="18" height="30" rx="8" fill="#ff5fa8" stroke="#2b2140" stroke-width="3"/><rect x="98" y="60" width="18" height="30" rx="8" fill="#ff5fa8" stroke="#2b2140" stroke-width="3"/></symbol>
+ <symbol id="hat5" viewBox="0 0 120 132"><circle cx="60" cy="70" r="56" fill="#bfe9ff" fill-opacity=".28" stroke="#fff" stroke-width="5"/><circle cx="60" cy="70" r="56" fill="none" stroke="#2b2140" stroke-width="2"/><path d="M26 44 Q34 26 54 20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><rect x="30" y="118" width="60" height="12" rx="6" fill="#d8dce6" stroke="#2b2140" stroke-width="2.5"/></symbol>
  <symbol id="cloud" viewBox="0 0 180 140">
   <g fill="#8ea3b5"><path d="M50 112 l-6 16 M80 112 l-6 18 M110 112 l-6 16 M140 112 l-6 14" stroke="#6f8ea8" stroke-width="5" stroke-linecap="round"/></g>
   <path d="M40 108 C14 108 8 78 30 70 C26 44 58 32 74 48 C82 22 126 18 132 50 C156 44 176 66 162 86 C176 104 156 112 144 108 Z" fill="#a9b4c2" stroke="#2b2140" stroke-width="4"/>
@@ -70,7 +75,10 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 
 <style>
 #title{align-items:center;justify-content:center;text-align:center;padding:24px;gap:4px}
-.hero{width:min(54vw,220px);aspect-ratio:120/132;animation:bob 2.4s ease-in-out infinite}
+.pw{position:relative;display:inline-block;height:100px;flex:none}
+.pw img{height:100%;width:auto;display:block;user-select:none;-webkit-user-drag:none}
+.pw .hat{position:absolute;height:auto;pointer-events:none}
+.hero{height:min(30vh,250px);animation:bob 2.4s ease-in-out infinite}.hero2{height:min(26vh,210px)}.pw.sm{height:120px}
 h1{font-size:clamp(38px,10vw,52px);line-height:1.05;margin:10px 0 6px;color:var(--ink)}
 h1 span{color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
 .lead{max-width:30ch;margin:0 auto 18px;font-size:18px;font-weight:500}
@@ -79,7 +87,7 @@ h1 span{color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
 .note{font-size:14px;margin:14px 0 0;font-weight:700;opacity:.75}
 </style>
 <section id="title" class="scr on">
- <svg class="hero" viewBox="0 0 120 132"><use href="#poton"/></svg>
+<span class="pw hero" data-pose="wave"></span>
  <h1>Poton's<br><span>Number Quest</span></h1>
  <p class="lead">The Gloomy Cloud washed the colours out of Rainbow Land! Help Poton, the alien genius, bring them back with numbers.</p>
  <button class="big" id="go">Play!</button>
@@ -109,7 +117,7 @@ h1 span{color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
 #pay.on{display:flex}
 </style>
 <section id="auth" class="scr panel">
- <svg class="hero" style="width:110px" viewBox="0 0 120 132"><use href="#poton"/></svg>
+ <span class="pw sm" data-pose="present"></span>
  <form class="card" id="loginf">
   <h2>Parent sign in</h2>
   <label>Email<input id="em" type="email" autocomplete="email" required></label>
@@ -126,7 +134,7 @@ h1 span{color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
 </section>
 
 <section id="setpw" class="scr panel">
- <svg class="hero" style="width:110px" viewBox="0 0 120 132"><use href="#poton"/></svg>
+ <span class="pw sm" data-pose="thumbs"></span>
  <form class="card" id="setf">
   <h2>Create your password</h2>
   <p class="small">You'll use your email and this password to sign in on any device.</p>
@@ -147,6 +155,7 @@ h1 span{color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
   <p class="small">Only a first name or nickname is saved.</p>
  </form>
  <div class="row"><button class="ghost" id="addk">+ Add child</button><button class="ghost" id="mng">Manage</button><button class="ghost" id="out">Sign out</button></div>
+ <button class="link" id="parentb">Parent corner</button>
 </section>
 
 <style>
@@ -155,7 +164,8 @@ h1 span{color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
 .bar h2,.ptitle{order:9;flex-basis:100%;margin:0;font-size:22px;line-height:1.1}
 .chip{background:var(--card);padding:6px 10px;border-radius:999px;font-weight:700;min-height:44px;font-size:15px;white-space:nowrap;border:2px solid var(--ink)}
 .chip.off{opacity:.45;text-decoration:line-through}
-#mapw{position:relative;flex:1;margin:0 8px}
+#mapscroll{flex:1;overflow-y:auto;overscroll-behavior:contain}
+#mapw{position:relative;height:1020px;margin:70px 8px 0}
 #mapw>svg:first-child{position:absolute;inset:0;width:100%;height:100%}
 #path{fill:none;stroke:#fff;stroke-width:5;stroke-dasharray:2 12;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .node{position:absolute;margin:-38px 0 0 -65px;width:130px;display:flex;flex-direction:column;align-items:center}
@@ -167,25 +177,26 @@ h1 span{color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
 .node i{font-style:normal;letter-spacing:2px;font-size:18px;line-height:1.2}
 em{font-style:normal;color:#ffffff;-webkit-text-stroke:1px #2b214055}em.on{color:var(--y);-webkit-text-stroke:1px var(--ink)}
 .node.lock{opacity:.5;cursor:default}
-#mapPoton{position:absolute;width:56px;height:62px;margin:-74px 0 0 -96px;transition:left .6s,top .6s;animation:bob 2s infinite;pointer-events:none}
+#mapPoton{position:absolute;height:86px;margin:-104px 0 0 -100px;transition:left .6s,top .6s;animation:bob 2s infinite;pointer-events:none}
 #land{display:block;width:100%;height:80px;transition:filter 1.2s}
 .mfoot{display:flex;justify-content:space-between;align-items:center;padding:4px 12px 10px;font-size:15px;gap:8px;background:#5fc46e;color:#fff;font-weight:700}
-#reset{font-size:14px;min-height:44px;padding:0 8px;opacity:.85}
+#reset{font-size:14px;min-height:44px;padding:0 8px;opacity:.85;margin-left:auto}
+.fbtn{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:4px 14px;min-height:44px;font-weight:800;font-size:15px}
 </style>
 <section id="map" class="scr">
  <div class="bar"><button class="chip" id="who">‹ Players</button><h2 id="mapname">Rainbow Land</h2><span class="chip">★ <span id="total">0 / 18</span></span><button class="chip snd">Sound</button><button class="chip mus">Music</button></div>
- <div id="mapw">
+ <div id="mapscroll"><div id="mapw">
   <svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline id="path"/></svg>
   <div id="nodes"></div>
-  <svg id="mapPoton" viewBox="0 0 120 132"><use href="#poton"/></svg>
- </div>
+  <span class="pw" id="mapPoton" data-pose="stand"></span>
+ </div></div>
  <svg id="land" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true">
   <g fill="none" stroke-width="7"><path d="M40 80 A160 70 0 0 1 360 80" stroke="#ff5fa8"/><path d="M47 80 A153 63 0 0 1 353 80" stroke="#ffb020"/><path d="M54 80 A146 56 0 0 1 346 80" stroke="#ffd23f"/><path d="M61 80 A139 49 0 0 1 339 80" stroke="#5fd07a"/><path d="M68 80 A132 42 0 0 1 332 80" stroke="#3fb8ff"/><path d="M75 80 A125 35 0 0 1 325 80" stroke="#a37bff"/></g>
   <path d="M0 52 Q70 24 150 50 T300 46 T400 40 V80 H0 Z" fill="#7ad86a"/>
   <path d="M0 64 Q90 44 200 62 T400 58 V80 H0 Z" fill="#5fc46e"/>
   <g stroke="#2b2140" stroke-width="1.5"><circle cx="40" cy="60" r="5" fill="#ff5fa8"/><circle cx="96" cy="56" r="5" fill="#ffd23f"/><circle cx="170" cy="64" r="5" fill="#a37bff"/><circle cx="240" cy="62" r="5" fill="#ff8a3f"/><circle cx="310" cy="58" r="5" fill="#3fb8ff"/><circle cx="370" cy="62" r="5" fill="#ff5fa8"/></g>
  </svg>
- <div class="mfoot"><span>Colours back: <span id="wc">0</span> / 6</span><button id="reset">Start over</button></div>
+ <div class="mfoot"><button class="fbtn" id="bookb">Stickers</button><button class="fbtn" id="closetb">Poton's closet</button><button id="reset">Start over</button></div>
 </section>
 
 <style>
@@ -228,6 +239,16 @@ em{font-style:normal;color:#ffffff;-webkit-text-stroke:1px #2b214055}em.on{color
 .grp .obj{width:38px;height:42px}
 .sum>b{font-size:44px}
 .eq{font-size:34px;font-weight:800;margin:0;line-height:1}
+.shp{width:56px;height:56px;display:block}
+.shbtn{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:10px;box-shadow:0 6px 0 #2b214033}.shbtn .shp{width:70px;height:70px}
+.shbtn.right{background:#8ee86f}
+.train{display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap;justify-content:center;max-width:420px}
+.car{width:58px;height:58px;background:#fff;border:3px solid var(--ink);border-radius:12px;display:grid;place-items:center;position:relative;margin-bottom:12px}
+.car::before,.car::after{content:'';position:absolute;bottom:-12px;width:14px;height:14px;border-radius:50%;background:var(--ink)}.car::before{left:7px}.car::after{right:7px}
+.car .shp{width:40px;height:40px}.car.q{background:var(--y);font-size:32px;font-weight:800}
+.engine{width:70px;height:70px;background:#ff5fa8;border:3px solid var(--ink);border-radius:12px 26px 12px 12px;margin-bottom:12px;position:relative}
+.engine::before{content:'';position:absolute;top:-18px;left:10px;width:16px;height:18px;background:var(--ink);border-radius:4px 4px 0 0}
+.bud2{width:46px;height:46px;transition:transform .8s,opacity .8s}.bud2.gone{transform:translate(40px,-30px) scale(.5);opacity:.15}
 .arena{display:flex;flex-direction:column;align-items:center;gap:6px}
 .boss{position:relative;width:150px;animation:hover 2s ease-in-out infinite}
 .boss svg{width:150px;height:117px;display:block;transition:filter .5s}
@@ -241,7 +262,7 @@ em{font-style:normal;color:#ffffff;-webkit-text-stroke:1px #2b214055}em.on{color
 #q .obj{width:30px;height:46px}#q .grp .obj{width:28px;height:32px}#q .isle{min-height:120px}#q .bud{width:28px;height:28px}
 #q .num{width:70px;height:70px;font-size:36px;border-radius:20px}#q .eq{font-size:28px}#q .field{padding:8px}
 #pbub{display:flex;align-items:flex-end;gap:8px;padding:4px 12px 14px;min-height:108px}
-.pt{width:84px;height:92px;flex:none}.pt svg{width:100%;height:100%}
+.pt{flex:none;padding:0}.pt .pw{height:124px}
 #bubble{flex:1;background:#fff;border:3px solid var(--ink);border-radius:20px 20px 20px 4px;padding:10px 14px;font-size:19px;font-weight:700;line-height:1.25;margin-bottom:30px}
 #pbub.pop .pt{animation:talk .4s}
 @keyframes talk{40%{transform:translateY(-8px) rotate(-5deg)}}
@@ -252,29 +273,78 @@ em{font-style:normal;color:#ffffff;-webkit-text-stroke:1px #2b214055}em.on{color
 <section id="play" class="scr">
  <div class="bar"><button class="chip" id="back">‹ Map</button><div class="ptitle"><h2 id="ptitle"></h2><div id="pips"></div></div><button class="chip snd">Sound</button><button class="chip mus">Music</button></div>
  <div id="stage"></div>
- <div id="pbub"><button class="pt" id="pt" aria-label="Hear again"><svg viewBox="0 0 120 132"><use href="#poton"/></svg></button><div id="bubble" aria-live="polite"></div></div>
+ <div id="pbub"><button class="pt" id="pt" aria-label="Hear again"><span class="pw" id="ptp" data-pose="point"></span></button><div id="bubble" aria-live="polite"></div></div>
  <div id="fx"></div>
 </section>
 
 <style>
 #done{align-items:center;justify-content:center;text-align:center;padding:24px;gap:8px}
-#done .hero{width:150px}
+
 .bigstars{font-size:64px;letter-spacing:6px;line-height:1}
 #dmsg{font-size:26px;font-weight:800;margin:0;line-height:1.15;max-width:18ch}
 .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
 .ghost{background:var(--card);border:2px solid var(--ink);padding:10px 22px;border-radius:999px;font-weight:700;min-height:48px}
 </style>
 <section id="done" class="scr">
- <svg class="hero" viewBox="0 0 120 132"><use href="#poton"/></svg>
+ <span class="pw hero2" data-pose="thumbs"></span>
  <div class="bigstars" id="dstars"></div>
  <p id="dmsg"></p>
+ <div id="dnew"></div>
  <div class="row"><button class="big" id="dnext">Next</button></div>
  <div class="row"><button class="ghost" id="dagain">Play again</button><button class="ghost" id="dmap">Map</button></div>
 </section>
 
+<style>
+.top{display:flex;align-items:center;gap:8px;width:min(100%,420px)}.top h1{flex:1;font-size:30px;margin:0;line-height:1.1}
+#stk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(100%,400px)}
+.stk{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:700;line-height:1.1;text-align:center}
+.stk svg{width:64px;height:64px}.stk.lock svg{filter:grayscale(1);opacity:.35}.stk.lock{color:#2b214088}
+.stk.gold{background:#fff3b8;box-shadow:inset 0 0 0 3px var(--y)}.stk small{font-size:12px;color:#b07800}
+#dnew{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.newb{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:6px 12px;display:flex;align-items:center;gap:8px;font-weight:800;animation:grow .5s cubic-bezier(.3,1.6,.5,1)}
+.newb svg{width:44px;height:44px}.newb .pw{height:56px}
+#cprev{height:210px;animation:bob 2.4s ease-in-out infinite}
+#outfits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(100%,400px)}
+.of{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:6px;display:flex;flex-direction:column;align-items:center;font-weight:700;font-size:13px;line-height:1.1}
+.of .pw{height:86px}.of.sel{box-shadow:inset 0 0 0 4px var(--pink)}.of.lock{opacity:.5}.of small{font-size:12px}
+.pcard{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:14px;width:min(100%,440px);display:flex;flex-direction:column;gap:8px;text-align:left}
+.pcard h2{margin:0;font-size:24px;line-height:1.1}
+.sum2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}.sum2 b{display:block;font-size:26px;line-height:1}.sum2 span{font-size:13px}
+.note2{background:#eef9ff;border-radius:14px;padding:8px 10px;font-size:15px;line-height:1.35}.note2.warm{background:#fff1f6}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:8px 0;border-top:1.5px solid #2b214022;font-size:15px}
+.srow b{line-height:1.15}.srow .st{color:#d9a500;letter-spacing:1px}.srow .meta{grid-column:1/-1;font-size:13px;opacity:.8}
+.acc{grid-column:1/-1;height:8px;border-radius:4px;background:#eee;overflow:hidden}.acc span{display:block;height:100%;background:#5fd07a}
+.danger{color:#c0245c;font-weight:700;min-height:44px;text-decoration:underline;align-self:flex-start}
+#gate{position:absolute;inset:0;background:#2b214099;display:none;align-items:center;justify-content:center;padding:20px;z-index:6}#gate.on{display:flex}
+</style>
+<section id="book" class="scr panel">
+ <div class="top"><button class="chip bk">‹ Map</button><h1>Sticker book</h1></div>
+ <p class="small" style="margin:0">Finish a stage to win its sticker. Get 3 stars to make it gold!</p>
+ <div id="stk"></div>
+</section>
+<section id="closet" class="scr panel">
+ <div class="top"><button class="chip bk">‹ Map</button><h1>Poton's closet</h1></div>
+ <span class="pw" id="cprev" data-pose="smile"></span>
+ <p class="small" style="margin:0" id="ctxt"></p>
+ <div id="outfits"></div>
+</section>
+<section id="parent" class="scr panel" style="justify-content:flex-start">
+ <div class="top"><button class="chip" id="pback">‹ Players</button><h1>Parent corner</h1></div>
+ <div id="plist" style="display:flex;flex-direction:column;gap:12px;align-items:center;width:100%"></div>
+</section>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateh">
+ <form class="card" id="gatef" style="text-align:center">
+  <h2 id="gateh">For grown-ups</h2>
+  <label style="text-align:left"><span id="gq"></span><input id="ga" type="number" inputmode="numeric" required></label>
+  <button class="big" type="submit">Enter</button>
+  <p class="msg" id="gmsg"></p>
+  <button class="ghost" type="button" id="gclose">Cancel</button>
+ </form>
+</div>
+
 <div id="pay" role="dialog" aria-modal="true" aria-labelledby="payh">
  <div class="card" style="text-align:center">
-  <svg class="hero" style="width:90px;margin:0 auto" viewBox="0 0 120 132"><use href="#poton"/></svg>
+  <span class="pw sm" style="margin:0 auto" data-pose="point"></span>
   <h2 id="payh">Unlock all 6 stages!</h2>
   <p id="paytxt" style="margin:0">Help Poton bring every colour back to Rainbow Land.</p>
   <a class="buy buylink" href="#" target="_blank" rel="noopener">Get the full game · RM39</a>
@@ -298,21 +368,28 @@ const CONFIG={
 const $=s=>document.querySelector(s);
 const W=['zero','one','two','three','four','five','six','seven','eight','nine','ten'];
 const COL=['#ff5fa8','#3fb8ff','#5fd07a','#ffb020','#a37bff','#ff7a5c'];
+/* Stages in map order. k = where its stars are saved (keeps old progress when stages are added). */
 const STAGES=[
- {name:'Count the Flowers',color:'#ff5fa8'},
- {name:'Pop the Balloons',color:'#3fb8ff'},
- {name:'Star Steps',color:'#ffd23f'},
- {name:'Which Has More?',color:'#5fd07a'},
- {name:'Add the Apples',color:'#ff7a5c'},
- {name:'Gloomy Cloud',color:'#a37bff'}];
-const INTRO=["Let's count the flowers! Tap each one to count.","Pop the balloon with the number I say!","Tap the stars in number order.","Look at the two islands.","Let's add! Count all the apples.","The Gloomy Cloud is here! Answer right to paint it with rainbows!"];
+ {k:0,name:'Count the Flowers',color:'#ff5fa8',intro:"Let's count the flowers! Tap each one to count.",skill:'Counting 1 to 10',tip:'Count everyday things together: stairs, buttons, grapes.'},
+ {k:1,name:'Pop the Balloons',color:'#3fb8ff',intro:"Pop the balloon with the number I say!",skill:'Recognising numbers 1 to 10',tip:'Spot numbers on signs, lifts, clocks and car plates.'},
+ {k:2,name:'Star Steps',color:'#ffd23f',intro:"Tap the stars in number order.",skill:'Number order',tip:'Count up and down together while climbing stairs.'},
+ {k:3,name:'Which Has More?',color:'#5fd07a',intro:"Look at the two islands.",skill:'More and fewer',tip:'Share snacks onto two plates and ask which has more.'},
+ {k:6,name:'Shape Hunt',color:'#ff9f40',intro:"Let's go on a shape hunt!",skill:'Naming shapes',tip:'Hunt for circles, squares and triangles around the house.'},
+ {k:7,name:'Pattern Train',color:'#3fd6c6',intro:"All aboard the pattern train!",skill:'Patterns',tip:'Make patterns with spoons, blocks or claps: clap, stomp, clap, stomp.'},
+ {k:4,name:'Add the Apples',color:'#ff7a5c',intro:"Let's add! Count all the apples.",skill:'Adding within 10',tip:'Use toys: two cars, then three more cars. How many now?'},
+ {k:8,name:'Take Away',color:'#ff6fd8',intro:"Some friends are going home. Let's see who stays!",skill:'Taking away within 10',tip:'Eat snacks one at a time and count how many are left.'},
+ {k:5,name:'Gloomy Cloud',color:'#a37bff',boss:1,intro:"The Gloomy Cloud is here! Answer right to paint it with rainbows!",skill:'Mixed review',tip:'Mix all the skills in short, playful chats.'}];
+const N=STAGES.length,MAXSTARS=N*3;
 const PRAISE=['Correct! Genius!','Amazing!','So smart!','Perfect!','Great job!','Wonderful!'];
 const TRY=['Hmm, try again!','So close! Try again.',"That's okay, count again."];
-const POS=[[24,86],[72,72],[30,57],[72,42],[30,27],[64,11]];
+const POS=[[25,93],[70,82],[30,71],[72,60],[28,49],[70,38],[30,27],[70,16],[46,6]];
+const OUTFITS=[{name:'Just Poton',need:0},{name:'Party hat',need:3},{name:'Flower crown',need:8},{name:'Royal crown',need:14},{name:'Headphones',need:20},{name:'Space helmet',need:27}];
+const norm=a=>{a=Array.isArray(a)?a:[];while(a.length<9)a.push(0);return a};
 const RANGE=[[1,3],[2,5],[3,6],[4,8],[5,10]];
 const KEY='poton-misi-nombor';
-let save={stars:[0,0,0,0,0,0],sound:true,music:true};
+let save={stars:[0,0,0,0,0,0,0,0,0],stats:{},outfit:0,sound:true,music:true};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.stars))save={...save,...s}}catch(e){}
+save.stars=norm(save.stars);save.stats=save.stats||{};
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[rnd(0,a.length-1)];
@@ -372,8 +449,8 @@ const CUTE=[/aria/i,/jenny/i,/ana\b/i,/samantha/i,/google us english/i,/google u
 function pickVoice(){try{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));voice=null;for(const r of CUTE){voice=v.find(x=>r.test(x.name));if(voice)break}voice=voice||v[0]||null}catch(e){}}
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
 function speak(t){if(!save.sound)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:'en-US';if(voice)u.voice=voice;u.rate=1.05;u.pitch=1.9;speechSynthesis.speak(u)}catch(e){}}
-function say(t){$('#bubble').textContent=t;const p=$('#pbub');p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop');sfx.chirp();setTimeout(()=>speak(t),260)}
-function ask(q){lastQ=q;say(S.round===0&&!S.introDone?(S.introDone=true,INTRO[S.st]+' '+q):q)}
+function say(t,pose){setPose($('#ptp'),pose||'point');$('#bubble').textContent=t;const p=$('#pbub');p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop');sfx.chirp();setTimeout(()=>speak(t),260)}
+function ask(q){lastQ=q;S.round===0&&!S.introDone?(S.introDone=true,say(STAGES[S.st].intro+' '+q,'read')):say(q)}
 
 function toggles(){document.querySelectorAll('.snd').forEach(b=>b.classList.toggle('off',!save.sound));document.querySelectorAll('.mus').forEach(b=>b.classList.toggle('off',!save.music))}
 document.querySelectorAll('.snd').forEach(b=>b.onclick=()=>{save.sound=!save.sound;store();toggles();if(!save.sound)try{speechSynthesis.cancel()}catch(e){};sfx.tap()});
@@ -390,8 +467,8 @@ function demoBackend(){
   eq(_,v){id=v;return q},insert(r){op='insert';row=r;return q},update(r){op='update';row=r;return q},delete(){op='delete';return q},
   then(ok,bad){let data=null,error=null;const me=db.session&&db.session.email;
    if(t==='purchases')data=me&&!/^nobuy/i.test(me)?[{order_number:'DEMO'}]:[];
-   else if(op==='select')data=db.kids.filter(k=>k.owner===me).map(k=>({...k,stars:[...k.stars]}));
-   else if(op==='insert'){if(db.kids.filter(k=>k.owner===me).length>=5)error={message:'max 5'};else{const k={id:String(Date.now()),owner:me,color:0,stars:[0,0,0,0,0,0],...row};db.kids.push(k);put();data=one?{...k}:[k]}}
+   else if(op==='select')data=db.kids.filter(k=>k.owner===me).map(k=>JSON.parse(JSON.stringify(k)));
+   else if(op==='insert'){if(db.kids.filter(k=>k.owner===me).length>=5)error={message:'max 5'};else{const k={id:String(Date.now()),owner:me,color:0,stars:[0,0,0,0,0,0,0,0,0],stats:{},outfit:0,...row};db.kids.push(k);put();data=one?{...k}:[k]}}
    else if(op==='update'){const k=db.kids.find(k=>k.id===id&&k.owner===me);if(k){Object.assign(k,row);put()}}
    else if(op==='delete'){db.kids=db.kids.filter(k=>!(k.id===id&&k.owner===me));put()}
    return Promise.resolve({data,error}).then(ok,bad)}};return q};
@@ -407,35 +484,53 @@ let mode='guest',full=false,player=null,kids=[],pickColor=0;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.querySelectorAll('.buylink').forEach(a=>{if(CONFIG.BUY_URL)a.href=CONFIG.BUY_URL;else a.style.display='none'});
 const ST=()=>player?player.stars:save.stars;
+const STATS=()=>player?(player.stats=player.stats||{}):save.stats;
+const totalStars=a=>a.reduce((x,y)=>x+y,0);
 const paywalled=i=>!full&&i>0;
-const unlocked=i=>!paywalled(i)&&(i===0||ST()[i-1]>0);
-function saveStars(){if(player&&sb){sb.from('kids').update({stars:player.stars}).eq('id',player.id).then(({error})=>{if(error)console.warn(error)})}else store()}
+const unlocked=i=>!paywalled(i)&&(i===0||ST()[STAGES[i-1].k]>0);
+let noExtra=false;
+function saveStars(){if(player&&sb){sb.from('kids').update({stars:player.stars}).eq('id',player.id).then(({error})=>{if(error)console.warn(error)});
+  if(!noExtra)sb.from('kids').update({stats:player.stats||{}}).eq('id',player.id).then(({error})=>{if(error)console.warn('stats',error)})}else store()}
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+function curOutfit(){if(!player)return save.outfit||0;if(typeof player.outfit==='number'&&!noExtra)return player.outfit;return +(lsGet('pnq-outfit-'+player.id)||0)}
+function setOutfit(o){if(!player){save.outfit=o;store()}else{player.outfit=o;lsSet('pnq-outfit-'+player.id,o);if(!noExtra)sb.from('kids').update({outfit:o}).eq('id',player.id).then(({error})=>{if(error)console.warn(error)})}applyOutfit()}
+const HATPOS={"wave": "left:-10.6%;top:-13.8%;width:103.2%", "point": "left:-9.9%;top:-13.7%;width:94.1%", "read": "left:-11.7%;top:-13.6%;width:125.1%", "stand": "left:-14.4%;top:-13.7%;width:127.7%", "idea": "left:-11.0%;top:-10.4%;width:105.6%", "smile": "left:-12.8%;top:-13.2%;width:125.7%", "present": "left:8.7%;top:-13.7%;width:91.1%", "thumbs": "left:5.1%;top:-13.8%;width:106.0%"};
+function pw(pose,cls,hat){return `<span class="pw ${cls||''}" data-pose="${pose}">${pwInner(pose,hat)}</span>`}
+function pwInner(pose,hat){return `<img src="assets/poton-${pose}.webp" alt="" draggable="false"><svg class="hat" viewBox="0 0 120 132" style="${HATPOS[pose]};${hat?'':'display:none'}"><use href="#hat${hat||1}"/></svg>`}
+function setPose(el,pose){if(!el||el.dataset.pose===pose&&el.firstChild)return;el.dataset.pose=pose;el.innerHTML=pwInner(pose,curOutfit())}
+function applyOutfit(){const o=curOutfit();document.querySelectorAll('.pw:not(.fx)').forEach(el=>{if(!el.firstChild)el.innerHTML=pwInner(el.dataset.pose,o);const h=el.querySelector('.hat');h.style.display=o?'':'none';h.querySelector('use').setAttribute('href','#hat'+(o||1))})}
 
 function renderMap(){
- const stars=ST(),total=stars.reduce((a,b)=>a+b,0),done=stars.filter(Boolean).length;
+ const stars=ST(),total=totalStars(stars),done=stars.filter(Boolean).length;
  $('#mapname').textContent=player?player.name+"'s map":'Rainbow Land';
  $('#who').style.display=mode==='dev'?'none':'';$('#who').textContent=mode==='user'?'‹ Players':'‹ Sign in';
- $('#total').textContent=total+' / 18';$('#wc').textContent=done;
- $('#land').style.filter=`grayscale(${1-done/6})`;
+ $('#reset').style.display=player?'none':'';
+ $('#total').textContent=total+' / '+MAXSTARS;
+ $('#land').style.filter=`grayscale(${1-done/N})`;
  $('#path').setAttribute('points',POS.map(p=>p.join(',')).join(' '));
- let cur=STAGES.findIndex((s,i)=>unlocked(i)&&!stars[i]);if(cur<0)cur=0;
- $('#nodes').innerHTML=STAGES.map((s,i)=>{const u=unlocked(i),pw=paywalled(i),st=stars[i];return `<button class="node${u?'':' lock'}${st?' done':''}${i===cur?' cur':''}" style="left:${POS[i][0]}%;top:${POS[i][1]}%;--c:${s.color}" data-i="${i}" data-pw="${pw?1:''}"${u||pw?'':' disabled'}><span class="pl">${i+1}</span><b>${s.name}</b><i>${[1,2,3].map(n=>`<em class="${n<=st?'on':''}">★</em>`).join('')}</i></button>`}).join('');
- document.querySelectorAll('.node').forEach(b=>b.onclick=()=>{if(b.dataset.pw){sfx.tap();return showPay()}sfx.whoosh();startStage(+b.dataset.i)});
+ let cur=STAGES.findIndex((s,i)=>unlocked(i)&&!stars[s.k]);if(cur<0)cur=Math.max(0,STAGES.map((s,i)=>unlocked(i)?i:0).reduce((a,b)=>Math.max(a,b),0));
+ $('#nodes').innerHTML=STAGES.map((s,i)=>{const u=unlocked(i),pw=paywalled(i),st=stars[s.k];return `<button class="node${u?'':' lock'}${st?' done':''}${i===cur?' cur':''}" style="left:${POS[i][0]}%;top:${POS[i][1]}%;--c:${s.color}" data-i="${i}" data-pw="${pw?1:''}"${u||pw?'':' disabled'}><span class="pl">${s.boss?'!':i+1}</span><b>${s.name}</b><i>${[1,2,3].map(n=>`<em class="${n<=st?'on':''}">★</em>`).join('')}</i></button>`}).join('');
+ let walking=false;
+ document.querySelectorAll('.node').forEach(b=>b.onclick=()=>{if(walking)return;if(b.dataset.pw){sfx.tap();return showPay()}
+  const i=+b.dataset.i;walking=true;sfx.whoosh();const mp=$('#mapPoton');mp.style.left=POS[i][0]+'%';mp.style.top=POS[i][1]+'%';
+  setTimeout(()=>{walking=false;startStage(i)},matchMedia('(prefers-reduced-motion:reduce)').matches?0:650)});
  const mp=$('#mapPoton');mp.style.left=POS[cur][0]+'%';mp.style.top=POS[cur][1]+'%';
- show('map');
+ applyOutfit();show('map');
+ const sc=$('#mapscroll');sc.scrollTop=70+1020*POS[cur][1]/100-sc.clientHeight/2;
 }
 let armed=false;
 $('#reset').onclick=()=>{sfx.tap();if(!armed){armed=true;$('#reset').textContent='Tap again to clear';setTimeout(()=>{armed=false;$('#reset').textContent='Start over'},3000);return}armed=false;ST().fill(0);saveStars();$('#reset').textContent='Start over';renderMap()};
 $('#go').onclick=()=>{audio();music();sfx.ok();if(mode==='dev')return renderMap();enter()};
 
 let S={},T;
-function startStage(i){S={st:i,round:0,rounds:i===5?6:5,miss:0,lock:false,dots:'',introDone:false};$('#ptitle').textContent=STAGES[i].name;show('play');next()}
+const FN={0:count,1:balloons,2:stars,3:compare,4:add,5:boss,6:shapes,7:pattern,8:takeaway};
+function startStage(i){const g=STAGES[i];S={st:i,k:g.k,boss:!!g.boss,round:0,rounds:g.boss?6:5,miss:0,lock:false,dots:'',introDone:false};$('#ptitle').textContent=g.name;applyOutfit();show('play');next()}
 function pips(){$('#pips').innerHTML=Array.from({length:S.rounds},(_,i)=>`<span class="${i<S.round?'on':''}"></span>`).join('')}
-function next(){S.lock=false;pips();if(S.round>=S.rounds)return finish();T=$('#stage');[count,balloons,stars,compare,add,boss][S.st]()}
-const win=()=>S.st===5?hit():good();
-function good(){S.lock=true;sfx.ok();S.round++;pips();say(pick(PRAISE));burst();setTimeout(next,1500)}
+function next(){S.lock=false;pips();if(S.round>=S.rounds)return finish();T=$('#stage');FN[S.k]()}
+const win=()=>S.boss?hit():good();
+function good(){S.lock=true;sfx.ok();S.round++;pips();say(pick(PRAISE),'thumbs');burst();setTimeout(next,1500)}
 function bad(el){if(S.lock)return;S.miss++;if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
- if(S.st===5){const c=$('#cloudy');c.classList.remove('huff');void c.offsetWidth;c.classList.add('huff');sfx.rumble();say('Oops! Try again, Poton!')}else{sfx.no();say(pick(TRY))}}
+ if(S.boss){const c=$('#cloudy');c.classList.remove('huff');void c.offsetWidth;c.classList.add('huff');sfx.rumble();say('Oops! Try again, Poton!','idea')}else{sfx.no();say(pick(TRY),'idea')}}
 function burst(){const fx=$('#fx');fx.innerHTML=Array.from({length:18},(_,i)=>{const a=i/18*6.283,d=rnd(90,170);return `<span class="cf" style="background:${COL[i%6]};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px"></span>`}).join('');setTimeout(()=>fx.innerHTML='',950)}
 
 function opts(ans,lo,hi){const s=new Set([ans]);while(s.size<3){const v=ans+rnd(-3,3);if(v>=lo&&v<=hi)s.add(v)}return shuffle([...s])}
@@ -458,25 +553,106 @@ function compare(d=S.round){const gap=d<2?3:1;let a=rnd(1,8),b;do{b=rnd(1,8)}whi
  T.querySelectorAll('.isle').forEach(p=>p.onclick=()=>{if(S.lock)return;if(+p.dataset.i===ans){p.classList.add('right');win()}else bad(p)});
  ask(more?'Which island has more friends?':'Which island has fewer friends?')}
 function add(d=S.round){const m=d<2?3:5,a=rnd(1,m),b=rnd(1,m),n=a+b;
- T.innerHTML=`<div class="sum"><div class="grp">${things(a,'apple','#ff4d5e')}</div><b>+</b><div class="grp">${things(b,'apple','#8ee86f')}</div></div><p class="eq">${a} + ${b} = ?</p>`+choiceRow(n,2,10);countable();bindChoices(n);ask(W[a]+' plus '+W[b]+'. How many?')}
+ T.innerHTML=`<div class="sum"><div class="grp">${things(a,'apple','#ff4d5e')}</div><b>+</b><div class="grp">${things(b,'apple','#8ee86f')}</div></div><p class="eq">${a} + ${b} = ?</p>`+choiceRow(n,2,10);countable();bindChoices(n);ask(W[a][0].toUpperCase()+W[a].slice(1)+' plus '+W[b]+'. How many?')}
 function boss(){const hp=S.rounds-S.round;
  $('#stage').innerHTML=`<div class="arena"><div class="boss" id="cloudy"><svg viewBox="0 0 180 140" style="filter:saturate(${1+S.round})"><use href="#cloud"/></svg><div id="dots">${S.dots}</div></div><div class="hp"><span id="hpb" style="width:${hp/S.rounds*100}%"></span></div></div><div id="q"></div>`;
- T=$('#q');[count,add,compare][rnd(0,2)](rnd(0,2))}
+ T=$('#q');[count,add,compare,shapes,takeaway][rnd(0,4)](rnd(0,2))}
 function hit(){S.lock=true;sfx.hit();S.round++;pips();
  S.dots+=`<span class="dot" style="background:${COL[S.round%6]};left:${rnd(10,110)}px;top:${rnd(15,70)}px"></span>`;
  $('#dots').innerHTML=S.dots;const c=$('#cloudy');c.classList.remove('hit');void c.offsetWidth;c.classList.add('hit');
- $('#hpb').style.width=(S.rounds-S.round)/S.rounds*100+'%';say(S.round>=S.rounds?'Rainbow splash! The cloud is happy now!':pick(PRAISE)+' Rainbow splash!');burst();setTimeout(next,1600)}
+ $('#hpb').style.width=(S.rounds-S.round)/S.rounds*100+'%';say(S.round>=S.rounds?'Rainbow splash! The cloud is happy now!':pick(PRAISE)+' Rainbow splash!','thumbs');burst();setTimeout(next,1600)}
 
-function finish(){const st=S.miss<=1?3:S.miss<=3?2:1;const ss=ST();ss[S.st]=Math.max(ss[S.st],st);saveStars();sfx.win();
+function finish(){const st=S.miss<=1?3:S.miss<=3?2:1,ss=ST(),before=ss[S.k],oldTotal=totalStars(ss);ss[S.k]=Math.max(before,st);
+ const stt=STATS(),r=stt[S.k]||{p:0,c:0,m:0};r.p++;r.c+=S.rounds;r.m+=S.miss;r.t=Date.now();stt[S.k]=r;
+ saveStars();sfx.win();
  $('#dstars').innerHTML=[1,2,3].map(n=>`<em class="${n<=st?'on':''}">★</em>`).join('');
- const last=S.st===5||(!full&&S.st===0);$('#dmsg').textContent=S.st===5?'You did it! Rainbow Land is bright again!':STAGES[S.st].name+' complete!';if(!full&&S.st===0)setTimeout(showPay,1800);
- $('#dnext').style.display=last?'none':'';show('done');speak($('#dmsg').textContent)}
-$('#dnext').onclick=()=>{sfx.whoosh();startStage(Math.min(S.st+1,5))};
+ const last=S.boss||(!full&&S.st===0);$('#dmsg').textContent=S.boss?'You did it! Rainbow Land is bright again!':STAGES[S.st].name+' complete!';
+ let nw='';if(!before)nw+=`<div class="newb"><svg viewBox="0 0 80 80">${stickerArt(S.st)}</svg>New sticker!</div>`;else if(before<3&&st===3)nw+=`<div class="newb"><svg viewBox="0 0 80 80">${stickerArt(S.st)}</svg>Gold sticker!</div>`;
+ const nt=totalStars(ss);OUTFITS.forEach((o,i)=>{if(i&&o.need>oldTotal&&o.need<=nt)nw+=`<div class="newb">${pw('smile','fx',i)}New outfit: ${o.name}!</div>`});
+ $('#dnew').innerHTML=nw;
+ if(!full&&S.st===0)setTimeout(showPay,1800);
+ $('#dnext').style.display=last?'none':'';applyOutfit();show('done');speak($('#dmsg').textContent+(nw?' You won a prize!':''))}
+$('#dnext').onclick=()=>{sfx.whoosh();startStage(Math.min(S.st+1,N-1))};
 $('#dagain').onclick=()=>{sfx.whoosh();startStage(S.st)};
 $('#dmap').onclick=()=>{sfx.tap();renderMap()};
 $('#back').onclick=()=>{sfx.tap();try{speechSynthesis.cancel()}catch(e){}renderMap()};
 $('#pt').onclick=()=>{if(lastQ)say(lastQ)};
 
+
+/* ---------- New stages: shapes, patterns, take away ---------- */
+const SHAPES={circle:'<circle cx="30" cy="30" r="24"/>',square:'<rect x="8" y="8" width="44" height="44" rx="4"/>',triangle:'<path d="M30 5 L56 52 H4 Z" stroke-linejoin="round"/>',rectangle:'<rect x="3" y="15" width="54" height="30" rx="4"/>',star:'<path d="M30 3 L37 22 L57 22 L41 34 L47 54 L30 42 L13 54 L19 34 L3 22 L23 22 Z" stroke-linejoin="round"/>',heart:'<path d="M30 54 C6 38 2 24 10 14 C18 5 28 9 30 17 C32 9 42 5 50 14 C58 24 54 38 30 54 Z"/>'};
+const SHN=Object.keys(SHAPES);
+const shp=(n,c)=>`<svg class="shp" viewBox="0 0 60 60"><g fill="${c}" stroke="#2b2140" stroke-width="3">${SHAPES[n]}</g></svg>`;
+function shapes(d=S.round){
+ if(d<3){const pool=d<1?['circle','square','triangle']:SHN,t=pick(pool),set=new Set([t]);while(set.size<(d<1?3:4))set.add(pick(SHN));
+  const arr=shuffle([...set]);T.innerHTML=`<div class="ch" style="flex-wrap:wrap">${arr.map((n,i)=>`<button class="shbtn" data-n="${n}" aria-label="${n}">${shp(n,COL[(i+d)%6])}</button>`).join('')}</div>`;
+  T.querySelectorAll('.shbtn').forEach(b=>b.onclick=()=>{if(S.lock)return;if(b.dataset.n===t){b.classList.add('right');win()}else bad(b)});
+  return ask('Find the '+t+'!')}
+ const t=pick(['circle','square','triangle','star']),n=rnd(2,5),others=rnd(2,4),items=shuffle([...Array(n).fill(t),...Array.from({length:others},()=>pick(SHN.filter(x=>x!==t)))]);
+ T.innerHTML=`<div class="field">${items.map((x,i)=>`<span class="cw" data-s="${x}">${shp(x,COL[i%6])}</span>`).join('')}</div><p class="hint">Tap the ${t}s to count</p>`+choiceRow(n,1,9);
+ let c=0;T.querySelectorAll('.cw').forEach(el=>el.onclick=()=>{if(el.classList.contains('ct'))return;if(el.dataset.s!==t){sfx.no();return}el.classList.add('ct');c++;el.dataset.n=c;sfx.count(c);speak(W[c])});
+ bindChoices(n);ask('How many '+t+'s can you see?')}
+function pattern(d=S.round){
+ const units=d<2?[[0,1]]:d<4?[[0,0,1],[0,1,1]]:[[0,1,2]],u=pick(units),kinds=shuffle(SHN.slice()).slice(0,3),cols=shuffle(COL.slice()).slice(0,3);
+ const item=j=>({n:kinds[j],c:cols[j]}),seq=Array.from({length:5},(_,i)=>item(u[i%u.length])),ans=u[5%u.length];
+ const optIdx=shuffle([0,1,2].filter(j=>j===ans||u.includes(j)||j===2)).slice(0,3);if(!optIdx.includes(ans))optIdx[0]=ans;
+ T.innerHTML=`<div class="train"><div class="engine"></div>${seq.map(x=>`<div class="car">${shp(x.n,x.c)}</div>`).join('')}<div class="car q" id="qcar">?</div></div><div class="ch">${shuffle(optIdx).map(j=>`<button class="shbtn" data-j="${j}">${shp(kinds[j],cols[j])}</button>`).join('')}</div>`;
+ T.querySelectorAll('.shbtn').forEach(b=>b.onclick=()=>{if(S.lock)return;if(+b.dataset.j===ans){b.classList.add('right');$('#qcar').innerHTML=shp(kinds[ans],cols[ans]);$('#qcar').classList.remove('q');win()}else bad(b)});
+ ask('What comes next on the train?')}
+function takeaway(d=S.round){const n=d<2?rnd(2,5):rnd(4,9),m=rnd(1,Math.min(n-1,d<2?2:5)),left=n-m;
+ T.innerHTML=`<div class="field">${Array.from({length:n},(_,i)=>`<svg class="bud2${i>=left?' leave':''}" style="color:${COL[i%6]}" viewBox="0 0 50 50"><use href="#buddy"/></svg>`).join('')}</div><p class="eq">${n} − ${m} = ?</p>`+choiceRow(left,0,9);
+ bindChoices(left);ask(W[n][0].toUpperCase()+W[n].slice(1)+' friends are playing. '+W[m]+(m>1?' go':' goes')+' home. How many are left?');
+ setTimeout(()=>{T.querySelectorAll('.leave').forEach(e=>e.classList.add('gone'));sfx.whoosh()},2400)}
+
+/* ---------- Sticker book ---------- */
+function stickerArt(i){const g=STAGES[i],bg=`<circle cx="40" cy="40" r="36" fill="${g.color}" stroke="#fff" stroke-width="5"/><circle cx="40" cy="40" r="38" fill="none" stroke="#2b2140" stroke-width="2"/>`;
+ const art=[`<use href="#flower" x="24" y="10" width="32" height="56" style="color:#fff"/>`,
+  `<ellipse cx="40" cy="34" rx="15" ry="18" fill="#fff" stroke="#2b2140" stroke-width="2.5"/><path d="M40 52 Q36 60 42 68" stroke="#2b2140" stroke-width="2" fill="none"/>`,
+  `<path d="M40 14 L47 32 L66 32 L51 43 L57 62 L40 50 L23 62 L29 43 L14 32 L33 32 Z" fill="#fff" stroke="#2b2140" stroke-width="2.5" stroke-linejoin="round"/>`,
+  `<use href="#buddy" x="18" y="18" width="44" height="44" style="color:#fff"/>`,
+  `<g stroke="#2b2140" stroke-width="2.5" fill="#fff"><circle cx="28" cy="30" r="11"/><rect x="42" y="20" width="20" height="20" rx="2"/><path d="M40 44 L54 64 H26 Z"/></g>`,
+  `<g stroke="#2b2140" stroke-width="2.5" fill="#fff"><rect x="14" y="30" width="24" height="22" rx="4"/><rect x="42" y="34" width="22" height="18" rx="4"/></g><g fill="#2b2140"><circle cx="20" cy="56" r="4"/><circle cx="32" cy="56" r="4"/><circle cx="47" cy="56" r="4"/><circle cx="59" cy="56" r="4"/></g>`,
+  `<use href="#apple" x="20" y="18" width="40" height="44" style="color:#fff"/>`,
+  `<use href="#buddy" x="14" y="22" width="36" height="36" style="color:#fff"/><path d="M52 26 h12 v26 h-12 z" fill="#fff" stroke="#2b2140" stroke-width="2.5"/>`,
+  `<g fill="none" stroke-width="5"><path d="M14 58 A26 26 0 0 1 66 58" stroke="#ff5fa8"/><path d="M20 58 A20 20 0 0 1 60 58" stroke="#ffd23f"/><path d="M26 58 A14 14 0 0 1 54 58" stroke="#3fb8ff"/></g>`][i];
+ return bg+art}
+function renderBook(){const ss=ST();$('#stk').innerHTML=STAGES.map((g,i)=>{const st=ss[g.k];return `<div class="stk${st?'':' lock'}${st===3?' gold':''}"><svg viewBox="0 0 80 80">${stickerArt(i)}</svg>${st?esc(g.name):'?'}${st===3?'<small>Gold!</small>':''}</div>`}).join('');show('book')}
+$('#bookb').onclick=()=>{sfx.ok();renderBook()};
+document.querySelectorAll('.bk').forEach(b=>b.onclick=()=>{sfx.tap();renderMap()});
+
+/* ---------- Poton's closet ---------- */
+function renderCloset(){const tot=totalStars(ST()),cur=curOutfit();
+ $('#ctxt').textContent='You have ★ '+tot+'. Collect stars to unlock new outfits!';
+ $('#outfits').innerHTML=OUTFITS.map((o,i)=>{const ok=tot>=o.need;return `<button class="of${ok?'':' lock'}${i===cur?' sel':''}" data-o="${i}"${ok?'':' disabled'}>${pw('smile','fx',i)}${o.name}${ok?'':`<small>★ ${o.need} needed</small>`}</button>`}).join('');
+ document.querySelectorAll('.of').forEach(b=>b.onclick=()=>{setOutfit(+b.dataset.o);sfx.ok();say&&speak(OUTFITS[+b.dataset.o].name+'!');renderCloset()});
+ applyOutfit();show('closet')}
+$('#closetb').onclick=()=>{sfx.ok();renderCloset()};
+
+/* ---------- Parent corner ---------- */
+let gateAns=0;
+$('#parentb').onclick=()=>{sfx.tap();const a=rnd(6,9),b=rnd(6,9);gateAns=a*b;$('#gq').textContent=`What is ${a} × ${b}?`;$('#ga').value='';$('#gmsg').textContent='';$('#gate').classList.add('on');setTimeout(()=>$('#ga').focus(),50)};
+$('#gclose').onclick=()=>$('#gate').classList.remove('on');
+$('#gatef').onsubmit=e=>{e.preventDefault();if(+$('#ga').value===gateAns){$('#gate').classList.remove('on');renderParent()}else $('#gmsg').textContent='Not quite. Try again.'};
+function ago(t){if(!t)return 'not yet';const d=Math.floor((Date.now()-t)/864e5);return d<1?'today':d<2?'yesterday':d+' days ago'}
+function renderParent(){
+ $('#plist').innerHTML=kids.length?kids.map((k,ki)=>{const st=k.stats||{},rows=STAGES.map(g=>{const r=st[g.k],acc=r&&r.c?Math.round(100*r.c/(r.c+r.m)):null;return {g,r,acc,stars:k.stars[g.k]}});
+  const played=rows.filter(x=>x.r),best=played.slice().sort((a,b)=>b.acc-a.acc)[0],weak=played.filter(x=>x.acc<85).sort((a,b)=>a.acc-b.acc)[0];
+  const nextUp=rows.find(x=>!x.stars);
+  return `<div class="pcard"><h2>${esc(k.name)}</h2>
+  <div class="sum2"><div><b>★ ${totalStars(k.stars)}</b><span>of ${MAXSTARS} stars</span></div><div><b>${k.stars.filter(Boolean).length}/${N}</b><span>stages done</span></div><div><b>${played.reduce((a,x)=>a+x.r.p,0)}</b><span>games played</span></div></div>
+  ${best?`<div class="note2"><b>Strong at:</b> ${esc(best.g.skill)} (${best.acc}% correct)</div>`:''}
+  ${weak?`<div class="note2 warm"><b>Practise together:</b> ${esc(weak.g.skill)} (${weak.acc}% correct). ${esc(weak.g.tip)}</div>`:nextUp?`<div class="note2 warm"><b>Up next:</b> ${esc(nextUp.g.skill)}. ${esc(nextUp.g.tip)}</div>`:''}
+  ${rows.map(x=>`<div class="srow"><b>${esc(x.g.name)}<br><span style="font-weight:500;font-size:13px">${esc(x.g.skill)}</span></b><span class="st">${'★'.repeat(x.stars)}${'☆'.repeat(3-x.stars)}</span>
+   <span class="meta">${x.r?`Played ${x.r.p}× · ${x.acc}% correct · ${ago(x.r.t)}`:'Not played yet'}</span>${x.r?`<span class="acc"><span style="width:${x.acc}%"></span></span>`:''}</div>`).join('')}
+  <button class="danger" data-reset="${ki}">Reset ${esc(k.name)}'s progress</button></div>`}).join('')
+  :'<div class="pcard"><p style="margin:0">Add a child first, then their progress shows here.</p></div>';
+ $('#plist').insertAdjacentHTML('beforeend',noExtra?'<p class="small">Tip: run the latest SQL in Supabase to save detailed progress.</p>':'');
+ document.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to reset';return}
+  const k=kids[+b.dataset.reset];k.stars=norm([]);k.stats={};const prev=player;player=k;saveStars();player=prev;sfx.tap();renderParent()});
+ show('parent')}
+$('#pback').onclick=()=>{sfx.tap();renderKids();show('kids')};
+
+applyOutfit();
 /* ---------- Store: sign in, purchase check, child profiles ---------- */
 function showPay(){$('#paytxt').textContent=mode==='user'?"We couldn't find a purchase for this email yet. If you just paid, wait a minute, then sign out and sign in again.":'Help Poton bring every colour back to Rainbow Land.';$('#paysign').style.display=mode==='user'?'none':'';$('#pay').classList.add('on')}
 $('#payclose').onclick=()=>{sfx.tap();$('#pay').classList.remove('on')};
@@ -485,9 +661,11 @@ async function enter(){const {data}=await sb.auth.getSession();if(!data.session)
 async function afterLogin(){mode='user';player=null;
  const {data:p,error}=await sb.from('purchases').select('order_number').limit(1);if(error)console.warn(error);full=!!(p&&p.length);
  await loadKids();show('kids')}
-async function loadKids(){const {data,error}=await sb.from('kids').select('id,name,color,stars').order('created_at');if(error)console.warn(error);kids=data||[];renderKids()}
+async function loadKids(){let {data,error}=await sb.from('kids').select('id,name,color,stars,stats,outfit').order('created_at');
+ if(error){noExtra=true;console.warn('Run the new SQL to add stats/outfit columns',error);({data,error}=await sb.from('kids').select('id,name,color,stars').order('created_at'))}else noExtra=false;
+ if(error)console.warn(error);kids=(data||[]).map(k=>({...k,stars:norm(k.stars),stats:k.stats||{}}));renderKids()}
 function renderKids(){
- $('#kidlist').innerHTML=kids.map((k,i)=>`<button class="kid" data-i="${i}"><span class="rm" data-rm="${i}">Remove</span><span class="av" style="background:${COL[k.color%6]}">${esc(k.name.charAt(0).toUpperCase())}</span><b>${esc(k.name)}</b><span>★ ${k.stars.reduce((a,b)=>a+b,0)}</span><span class="bars">${k.stars.map(s=>`<span style="${s?'background:'+COL[k.color%6]:''}"></span>`).join('')}</span></button>`).join('');
+ $('#kidlist').innerHTML=kids.map((k,i)=>`<button class="kid" data-i="${i}"><span class="rm" data-rm="${i}">Remove</span><span class="av" style="background:${COL[k.color%6]}">${esc(k.name.charAt(0).toUpperCase())}</span><b>${esc(k.name)}</b><span>★ ${totalStars(k.stars)}</span><span class="bars">${STAGES.map(g=>`<span style="${k.stars[g.k]?'background:'+COL[k.color%6]:''}"></span>`).join('')}</span></button>`).join('');
  $('#addf').hidden=kids.length>0;$('#addk').style.display=kids.length>=5?'none':'';$('#kmsg').textContent='';
  document.querySelectorAll('.kid').forEach(b=>b.onclick=async e=>{const rm=e.target.closest('.rm');const k=kids[+b.dataset.i];
   if(rm&&$('#kids').classList.contains('manage')){if(rm.textContent!=='Sure?'){rm.textContent='Sure?';return}
@@ -500,9 +678,9 @@ $('#addk').onclick=()=>{sfx.tap();$('#addf').hidden=!$('#addf').hidden;if(!$('#a
 $('#mng').onclick=()=>{sfx.tap();$('#kids').classList.toggle('manage');$('#mng').textContent=$('#kids').classList.contains('manage')?'Done':'Manage';renderKids()};
 $('#addf').onsubmit=async e=>{e.preventDefault();const name=$('#kname').value.trim();if(!name)return;
  if(kids.length>=5){$('#kmsg').textContent='You can have up to 5 children.';return}
- const {data,error}=await sb.from('kids').insert({name,color:pickColor}).select('id,name,color,stars').single();
+ const {data,error}=await sb.from('kids').insert({name,color:pickColor}).select(noExtra?'id,name,color,stars':'id,name,color,stars,stats,outfit').single();
  if(error){$('#kmsg').textContent='Could not add. Try again. ('+(error.message||error.code||'error')+')';console.warn(error);return}
- kids.push(data);$('#kname').value='';sfx.ok();renderKids()};
+ kids.push({...data,stars:norm(data.stars),stats:data.stats||{}});$('#kname').value='';sfx.ok();renderKids()};
 $('#out').onclick=async()=>{sfx.tap();await sb.auth.signOut();player=null;kids=[];mode='guest';full=false;$('#kids').classList.remove('manage');$('#mng').textContent='Manage';show('auth')};
 $('#who').onclick=()=>{sfx.tap();if(mode==='user'){player=null;renderKids();show('kids')}else show('auth')};
 $('#guest').onclick=()=>{sfx.ok();mode='guest';player=null;full=false;renderMap()};
