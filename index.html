@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Planet Poton (preview)</title>
 <meta name="claude:search" content="Planet Poton, a round crayon-drawn planet map with four tappable zones (meadow, village, forest, mountain) leading to learning games for children aged 2 to 9 in English, hosted by Poton, a yellow alien teacher in a purple vest. Little Explorers games for toddlers: letters and numbers, colour balloons, shape puzzles, animal sounds, peekaboo, counting to three, colouring and music pads. Big Explorers: Number Quest 1 and Number Quest 2, two ten-level maths adventure maps. Forest Explorers for ages 7 to 9: animated times tables and dividing for tables 1 to 12, with timed practice and a one-minute speed run. Crayon-drawn sky and meadow background, sticker book, outfit closet and parent progress corner. Kids educational games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +15,7 @@ body{margin:0;background:#5fc4ee;color:var(--ink);font:500 17px/1.4 "Fredoka",sy
 button{font:inherit;color:inherit;border:0;cursor:pointer;background:none;padding:0}
 button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 #app{position:relative;max-width:520px;height:100dvh;margin:0 auto;overflow:hidden;background:#d6f0fa}
-#app::before{content:'';position:absolute;inset:0;background:url(assets/bg.webp) center bottom/cover no-repeat;filter:grayscale(var(--gs,0));transition:filter 1.2s}
+#app::before{content:'';position:fixed;inset:0;background:url(assets/bg.webp) center bottom/cover no-repeat;filter:grayscale(var(--gs,0));transition:filter 1.2s}
 .scr{position:absolute;inset:0;display:none;flex-direction:column;z-index:1}
 .scr.on{display:flex}
 @keyframes bob{50%{transform:translateY(-10px)}}
@@ -666,6 +666,13 @@ em{font-style:normal;color:#ffffff;-webkit-text-stroke:3px var(--ink);paint-orde
 #book .bstick .top .bk{position:absolute;left:0;top:50%;transform:translateY(-50%)}
 #book .bstick .top h1{flex-basis:auto;margin:0;padding:0 88px;font-size:clamp(26px,7vw,34px)}
 #book .bstick{padding-top:2px}
+
+/* lock screen: no zoom, no select/copy, no long-press menu, bg fills screen */
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none}
+body{background:#5fc4ee url(assets/bg.webp) center bottom/cover no-repeat fixed;-webkit-touch-callout:none}
+*{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+img,svg,image{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 </style>
 <section id="book" class="scr panel">
  <div class="bstick">
@@ -1593,6 +1600,17 @@ if(sb){
  if(/type=(invite|recovery)/.test(startHash))sb.auth.getSession().then(({data})=>{if(data.session)show('setpw')});
 }
 }
+
+/* lock screen gestures */
+(()=>{const ed=t=>t&&t.closest&&t.closest('input,textarea,[contenteditable]');
+const no=e=>{if(!ed(e.target))e.preventDefault()};
+['contextmenu','selectstart','dragstart','copy','cut','paste'].forEach(t=>document.addEventListener(t,no));
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault()},{passive:false});
+document.addEventListener('dblclick',e=>e.preventDefault());
+document.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','-','=','0','a','c','x','v','s','p'].includes(e.key.toLowerCase())&&!ed(e.target))e.preventDefault()});
+})();
 </script>
 </body>
 </html>
