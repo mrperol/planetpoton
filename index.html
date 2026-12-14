@@ -1009,7 +1009,7 @@ function takeaway(d=S.round){const n=d<2?rnd(2,5):rnd(4,9),m=rnd(1,Math.min(n-1,
 
 
 /* ---------- Interaction helpers ---------- */
-const hitEl=(x,y,t)=>{const r=t.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom};
+const hitEl=(x,y,t)=>{const r=t.getBoundingClientRect();if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom)return true;try{return document.elementsFromPoint(x,y).some(e=>e===t||t.contains(e))}catch(_){return false}};
 function draggable(el,{onDrop,onTap}){let sx=0,sy=0,id=null,moved=false;el.style.touchAction='none';
  el.onpointerdown=e=>{if(S.lock||el.classList.contains('placed'))return;id=e.pointerId;try{el.setPointerCapture(id)}catch(_){}sx=e.clientX;sy=e.clientY;moved=false;el.classList.add('drag')};
  el.onpointermove=e=>{if(e.pointerId!==id)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>8)moved=true;el.style.transform=`translate(${dx/APPZ}px,${dy/APPZ}px) scale(1.15)`};
@@ -1628,7 +1628,9 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','-','=',
 var APPZ=1;
 (()=>{const app=document.getElementById('app'),r=document.documentElement.style;
 const fit=()=>{const w=innerWidth,h=innerHeight;let z=1;if(w>=700&&h>=560)z=Math.max(1,Math.min(w/520,h/760,1.7));APPZ=z;
- app.style.zoom=z>1?z:'';r.setProperty('--ah',(h/z)+'px');r.setProperty('--aw',Math.min(w/z,520)+'px')};
+ const aw=Math.min(w/z,520);r.setProperty('--ah',(h/z)+'px');r.setProperty('--aw',aw+'px');
+ if(z>1){Object.assign(app.style,{width:aw+'px',maxWidth:'none',margin:'0',marginLeft:((w-aw*z)/2)+'px',transformOrigin:'0 0',transform:`scale(${z})`})}
+ else Object.assign(app.style,{width:'',maxWidth:'',margin:'',marginLeft:'',transformOrigin:'',transform:''})};
 fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,200))})();
 </script>
 </body>
