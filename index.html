@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poton Misi Nombor</title>
+<meta name="claude:search" content="A cheerful maths learning game for preschool children aged 4 to 6, in English. Players help Poton, a yellow alien genius with glasses, travel a sunny map of six stages: counting flowers, popping number balloons, ordering stars, comparing groups, adding apples and a final stage against a grumpy grey cloud. Bright sky, rainbow hills, music-box sounds and gentle background music. Educational game, kids math, number game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#7fd6f9;--sky2:#c6f0ff;--y:#ffd23f;--pink:#ff5fa8;--ink:#2b2140;--grey:#b8bfcc;--card:#ffffffd9}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:#5fc4ee;color:var(--ink);font:17px/1.4 "Baloo 2",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none;padding:0}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+#app{position:relative;max-width:520px;height:100dvh;margin:0 auto;overflow:hidden;background:radial-gradient(circle at 86% 7%,#fff6b0 0 34px,#ffe76a 35px 46px,transparent 47px),radial-gradient(ellipse 60px 22px at 18% 16%,#fff 98%,transparent),radial-gradient(ellipse 44px 16px at 26% 13%,#fff 98%,transparent),radial-gradient(ellipse 70px 24px at 70% 34%,#ffffffcc 98%,transparent),linear-gradient(var(--sky),var(--sky2))}
+.scr{position:absolute;inset:0;display:none;flex-direction:column}
+.scr.on{display:flex}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="poton" viewBox="0 0 120 132">
+  <line x1="60" y1="30" x2="60" y2="10" stroke="#2b2140" stroke-width="4"/>
+  <circle cx="60" cy="9" r="7" fill="#ff5fa8" stroke="#2b2140" stroke-width="3"/>
+  <ellipse cx="44" cy="122" rx="13" ry="7" fill="#ffb800" stroke="#2b2140" stroke-width="3"/>
+  <ellipse cx="76" cy="122" rx="13" ry="7" fill="#ffb800" stroke="#2b2140" stroke-width="3"/>
+  <path d="M18 80 Q4 74 9 60" fill="none" stroke="#2b2140" stroke-width="9" stroke-linecap="round"/>
+  <path d="M18 80 Q4 74 9 60" fill="none" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="60" cy="74" rx="45" ry="49" fill="#ffd23f" stroke="#2b2140" stroke-width="4"/>
+  <ellipse cx="29" cy="90" rx="7" ry="4" fill="#ff8cc6"/><ellipse cx="91" cy="90" rx="7" ry="4" fill="#ff8cc6"/>
+  <circle cx="42" cy="64" r="16" fill="#fff" stroke="#2b2140" stroke-width="4"/>
+  <circle cx="78" cy="64" r="16" fill="#fff" stroke="#2b2140" stroke-width="4"/>
+  <line x1="58" y1="63" x2="62" y2="63" stroke="#2b2140" stroke-width="4"/>
+  <circle cx="45" cy="66" r="7" fill="#2b2140"/><circle cx="81" cy="66" r="7" fill="#2b2140"/>
+  <circle cx="47" cy="63" r="2.4" fill="#fff"/><circle cx="83" cy="63" r="2.4" fill="#fff"/>
+  <path d="M48 96 Q60 106 72 96" fill="none" stroke="#2b2140" stroke-width="4" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="flower" viewBox="0 0 40 64">
+  <path d="M20 30 V62" stroke="#3fae5a" stroke-width="4"/><path d="M20 50 q-12 -2 -14 -10 q10 0 14 8" fill="#5fd07a"/>
+  <g fill="currentColor" stroke="#2b2140" stroke-width="2"><circle cx="20" cy="8" r="8"/><circle cx="32" cy="17" r="8"/><circle cx="28" cy="30" r="8"/><circle cx="12" cy="30" r="8"/><circle cx="8" cy="17" r="8"/></g>
+  <circle cx="20" cy="20" r="7" fill="#ffd23f" stroke="#2b2140" stroke-width="2"/>
+ </symbol>
+ <symbol id="apple" viewBox="0 0 40 44">
+  <path d="M20 10 q-2 -6 2 -9" stroke="#6b4a2b" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M22 7 q8 -6 13 -1 q-6 6 -13 1" fill="#5fd07a" stroke="#2b2140" stroke-width="1.5"/>
+  <path d="M20 12 C8 4 0 14 2 26 C4 38 14 44 20 40 C26 44 36 38 38 26 C40 14 32 4 20 12 Z" fill="currentColor" stroke="#2b2140" stroke-width="2.5"/>
+  <ellipse cx="11" cy="20" rx="3" ry="6" fill="#fff" opacity=".45"/>
+ </symbol>
+ <symbol id="buddy" viewBox="0 0 50 50">
+  <circle cx="12" cy="12" r="7" fill="currentColor" stroke="#2b2140" stroke-width="2.5"/><circle cx="38" cy="12" r="7" fill="currentColor" stroke="#2b2140" stroke-width="2.5"/>
+  <circle cx="25" cy="28" r="19" fill="currentColor" stroke="#2b2140" stroke-width="3"/>
+  <circle cx="18" cy="25" r="3.5" fill="#2b2140"/><circle cx="32" cy="25" r="3.5" fill="#2b2140"/>
+  <ellipse cx="13" cy="33" rx="4" ry="2.5" fill="#ff8cc6"/><ellipse cx="37" cy="33" rx="4" ry="2.5" fill="#ff8cc6"/>
+  <path d="M20 34 Q25 39 30 34" fill="none" stroke="#2b2140" stroke-width="2.5" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="cloud" viewBox="0 0 180 140">
+  <g fill="#8ea3b5"><path d="M50 112 l-6 16 M80 112 l-6 18 M110 112 l-6 16 M140 112 l-6 14" stroke="#6f8ea8" stroke-width="5" stroke-linecap="round"/></g>
+  <path d="M40 108 C14 108 8 78 30 70 C26 44 58 32 74 48 C82 22 126 18 132 50 C156 44 176 66 162 86 C176 104 156 112 144 108 Z" fill="#a9b4c2" stroke="#2b2140" stroke-width="4"/>
+  <path d="M60 66 l18 6 M122 66 l-18 6" stroke="#2b2140" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="72" cy="80" r="6" fill="#2b2140"/><circle cx="108" cy="80" r="6" fill="#2b2140"/>
+  <path d="M76 100 Q90 92 104 100" fill="none" stroke="#2b2140" stroke-width="4" stroke-linecap="round"/>
+ </symbol>
+</svg>
+
+<main id="app">
+
+<style>
+#title{align-items:center;justify-content:center;text-align:center;padding:24px;gap:4px}
+.hero{width:min(54vw,220px);aspect-ratio:120/132;animation:bob 2.4s ease-in-out infinite}
+h1{font-size:clamp(38px,10vw,52px);line-height:1.05;margin:10px 0 6px;color:var(--ink)}
+h1 span{color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
+.lead{max-width:30ch;margin:0 auto 18px;font-size:18px;font-weight:500}
+.big{background:var(--y);color:var(--ink);font-weight:800;font-size:26px;padding:10px 52px;border-radius:999px;box-shadow:0 6px 0 #d9a500;border:3px solid var(--ink)}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #d9a500}
+.note{font-size:14px;margin:14px 0 0;font-weight:700;opacity:.75}
+</style>
+<section id="title" class="scr on">
+ <svg class="hero" viewBox="0 0 120 132"><use href="#poton"/></svg>
+ <h1>Poton's<br><span>Number Quest</span></h1>
+ <p class="lead">The Gloomy Cloud washed the colours out of Rainbow Land! Help Poton, the alien genius, bring them back with numbers.</p>
+ <button class="big" id="go">Play!</button>
+ <p class="note">Early maths · ages 4 to 6</p>
+</section>
+
+<style>
+.panel{align-items:center;justify-content:center;padding:20px;gap:10px;text-align:center;overflow-y:auto}
+.card{background:#fff;border:3px solid var(--ink);border-radius:24px;padding:18px;width:min(100%,380px);display:flex;flex-direction:column;gap:10px;text-align:left}
+.card h2{margin:0;font-size:26px;line-height:1.1;text-align:center}
+.card label{font-weight:700;font-size:15px;display:flex;flex-direction:column;gap:4px}
+.card input{font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;min-height:44px}
+.card .big{width:100%;padding:8px;font-size:22px}
+.link{text-decoration:underline;font-weight:700;min-height:44px;font-size:15px}
+.msg{min-height:1.4em;margin:0;font-size:15px;font-weight:700;color:#c0245c;text-align:center}
+.buy{display:block;text-align:center;background:var(--pink);color:#fff;font-weight:800;font-size:20px;padding:10px;border-radius:999px;border:3px solid var(--ink);text-decoration:none}
+.small{font-size:13px;opacity:.75;margin:0;text-align:center}
+#kidlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(100%,380px)}
+.kid{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+.kid .av{width:54px;height:54px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-size:26px;font-weight:800}
+.kid b{font-size:18px;line-height:1.1}
+.kid .bars{display:flex;gap:3px}.kid .bars span{width:12px;height:12px;border-radius:3px;background:#e6e3f0;border:1.5px solid var(--ink)}
+.kid .rm{position:absolute;top:4px;right:6px;font-size:13px;font-weight:700;color:#c0245c;min-height:32px;display:none}
+#kids.manage .kid .rm{display:block}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}.swatches button{width:36px;height:36px;border-radius:50%;border:3px solid #fff;outline:2px solid var(--ink)}.swatches button.sel{border-color:var(--ink)}
+#pay{position:absolute;inset:0;background:#2b214099;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}
+#pay.on{display:flex}
+</style>
+<section id="auth" class="scr panel">
+ <svg class="hero" style="width:110px" viewBox="0 0 120 132"><use href="#poton"/></svg>
+ <form class="card" id="loginf">
+  <h2>Parent sign in</h2>
+  <label>Email<input id="em" type="email" autocomplete="email" required></label>
+  <label>Password<input id="pw" type="password" autocomplete="current-password" required></label>
+  <button class="big" type="submit">Sign in</button>
+  <p class="msg" id="amsg"></p>
+  <button class="link" type="button" id="forgot">Forgot password?</button>
+ </form>
+ <div class="card">
+  <button class="ghost" id="guest">Try Stage 1 free</button>
+  <a class="buy buylink" href="#" target="_blank" rel="noopener">Get the full game · RM39</a>
+  <p class="small">One payment, lifetime access, up to 5 children.</p>
+ </div>
+</section>
+
+<section id="setpw" class="scr panel">
+ <svg class="hero" style="width:110px" viewBox="0 0 120 132"><use href="#poton"/></svg>
+ <form class="card" id="setf">
+  <h2>Create your password</h2>
+  <p class="small">You'll use your email and this password to sign in on any device.</p>
+  <label>New password<input id="npw" type="password" autocomplete="new-password" minlength="6" required></label>
+  <button class="big" type="submit">Save</button>
+  <p class="msg" id="smsg"></p>
+ </form>
+</section>
+
+<section id="kids" class="scr panel">
+ <h1 style="font-size:36px;margin:0">Who's playing?</h1>
+ <div id="kidlist"></div>
+ <p class="msg" id="kmsg"></p>
+ <form class="card" id="addf" hidden>
+  <label>Child's first name or nickname<input id="kname" maxlength="20" required></label>
+  <div class="swatches" id="sw"></div>
+  <button class="big" type="submit">Add</button>
+  <p class="small">Only a first name or nickname is saved.</p>
+ </form>
+ <div class="row"><button class="ghost" id="addk">+ Add child</button><button class="ghost" id="mng">Manage</button><button class="ghost" id="out">Sign out</button></div>
+</section>
+
+<style>
+.bar{display:flex;align-items:center;gap:6px;padding:10px 10px 4px}
+.bar{flex-wrap:wrap}.bar>:first-child{margin-inline-end:auto}
+.bar h2,.ptitle{order:9;flex-basis:100%;margin:0;font-size:22px;line-height:1.1}
+.chip{background:var(--card);padding:6px 10px;border-radius:999px;font-weight:700;min-height:44px;font-size:15px;white-space:nowrap;border:2px solid var(--ink)}
+.chip.off{opacity:.45;text-decoration:line-through}
+#mapw{position:relative;flex:1;margin:0 8px}
+#mapw>svg:first-child{position:absolute;inset:0;width:100%;height:100%}
+#path{fill:none;stroke:#fff;stroke-width:5;stroke-dasharray:2 12;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.node{position:absolute;margin:-38px 0 0 -65px;width:130px;display:flex;flex-direction:column;align-items:center}
+.pl{width:76px;height:76px;border-radius:50%;background:var(--grey);display:grid;place-items:center;font-size:34px;font-weight:800;color:var(--ink);border:3px solid var(--ink);box-shadow:inset -10px -8px 0 #0002,0 5px 0 #0002}
+.node.done .pl{background:var(--c)}
+.node.cur .pl{animation:pulse 1.4s infinite}
+@keyframes pulse{50%{box-shadow:inset -10px -8px 0 #0002,0 0 0 12px #ffffffaa}}
+.node b{font-size:15px;line-height:1.1;margin-top:4px;background:var(--card);padding:0 8px;border-radius:8px}
+.node i{font-style:normal;letter-spacing:2px;font-size:18px;line-height:1.2}
+em{font-style:normal;color:#ffffff;-webkit-text-stroke:1px #2b214055}em.on{color:var(--y);-webkit-text-stroke:1px var(--ink)}
+.node.lock{opacity:.5;cursor:default}
+#mapPoton{position:absolute;width:56px;height:62px;margin:-74px 0 0 -96px;transition:left .6s,top .6s;animation:bob 2s infinite;pointer-events:none}
+#land{display:block;width:100%;height:80px;transition:filter 1.2s}
+.mfoot{display:flex;justify-content:space-between;align-items:center;padding:4px 12px 10px;font-size:15px;gap:8px;background:#5fc46e;color:#fff;font-weight:700}
+#reset{font-size:14px;min-height:44px;padding:0 8px;opacity:.85}
+</style>
+<section id="map" class="scr">
+ <div class="bar"><button class="chip" id="who">‹ Players</button><h2 id="mapname">Rainbow Land</h2><span class="chip">★ <span id="total">0 / 18</span></span><button class="chip snd">Sound</button><button class="chip mus">Music</button></div>
+ <div id="mapw">
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline id="path"/></svg>
+  <div id="nodes"></div>
+  <svg id="mapPoton" viewBox="0 0 120 132"><use href="#poton"/></svg>
+ </div>
+ <svg id="land" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true">
+  <g fill="none" stroke-width="7"><path d="M40 80 A160 70 0 0 1 360 80" stroke="#ff5fa8"/><path d="M47 80 A153 63 0 0 1 353 80" stroke="#ffb020"/><path d="M54 80 A146 56 0 0 1 346 80" stroke="#ffd23f"/><path d="M61 80 A139 49 0 0 1 339 80" stroke="#5fd07a"/><path d="M68 80 A132 42 0 0 1 332 80" stroke="#3fb8ff"/><path d="M75 80 A125 35 0 0 1 325 80" stroke="#a37bff"/></g>
+  <path d="M0 52 Q70 24 150 50 T300 46 T400 40 V80 H0 Z" fill="#7ad86a"/>
+  <path d="M0 64 Q90 44 200 62 T400 58 V80 H0 Z" fill="#5fc46e"/>
+  <g stroke="#2b2140" stroke-width="1.5"><circle cx="40" cy="60" r="5" fill="#ff5fa8"/><circle cx="96" cy="56" r="5" fill="#ffd23f"/><circle cx="170" cy="64" r="5" fill="#a37bff"/><circle cx="240" cy="62" r="5" fill="#ff8a3f"/><circle cx="310" cy="58" r="5" fill="#3fb8ff"/><circle cx="370" cy="62" r="5" fill="#ff5fa8"/></g>
+ </svg>
+ <div class="mfoot"><span>Colours back: <span id="wc">0</span> / 6</span><button id="reset">Start over</button></div>
+</section>
+
+<style>
+.ptitle{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ptitle h2{flex-basis:auto}
+#pips{display:flex;gap:5px}#pips span{width:12px;height:12px;border-radius:50%;background:#ffffff99;border:2px solid var(--ink)}#pips span.on{background:var(--y)}
+#stage{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:8px 16px;overflow:hidden}
+.field{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:360px;background:var(--card);padding:12px;border-radius:24px}
+.cw{position:relative;cursor:pointer}
+.obj{width:44px;height:68px;display:block;animation:grow .45s backwards cubic-bezier(.3,1.6,.5,1)}
+.cw.ct .obj{transform:scale(.88);opacity:.75}
+.cw.ct::after{content:attr(data-n);position:absolute;top:-6px;right:-6px;background:var(--y);color:var(--ink);border:2px solid var(--ink);border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-weight:800;font-size:15px}
+@keyframes grow{from{transform:scale(0)}}
+.ch{display:flex;gap:14px;justify-content:center}
+.num{width:84px;height:84px;border-radius:24px;background:#fff;color:var(--ink);font-size:44px;font-weight:800;border:3px solid var(--ink);box-shadow:0 6px 0 #2b214033}
+.num.right{background:#8ee86f}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.hint{margin:0;font-size:14px;font-weight:700;opacity:.7}
+.sky{position:relative;width:100%;flex:1;min-height:280px}
+.bl{position:absolute;bottom:-130px;animation:fly linear infinite}
+@keyframes fly{from{bottom:-130px}to{bottom:100%}}
+.num.bb{width:72px;height:88px;border-radius:50% 50% 46% 46%;background:var(--b);font-size:38px;box-shadow:inset -8px -10px 0 #0002;position:relative}
+.bb::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:40px;background:var(--ink)}
+.num.bb.right{background:var(--b);animation:popb .3s forwards}
+@keyframes popb{to{transform:scale(1.7);opacity:0}}
+.word{font-size:32px;font-weight:800;margin:0;line-height:1;background:var(--card);padding:4px 18px;border-radius:16px}
+</style>
+<style>
+.grid9{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:10px;width:min(100%,330px);aspect-ratio:1}
+.star{font-size:30px;font-weight:800;color:var(--ink);display:grid;place-items:center;padding-top:8px;background:#fff;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.star.on{background:var(--y);animation:spin .5s}
+@keyframes spin{from{transform:rotate(-40deg) scale(.6)}}
+.tray{display:flex;gap:6px;min-height:40px}.tray span{background:var(--y);border:2px solid var(--ink);border-radius:12px;padding:0 12px;font-weight:800;font-size:24px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:440px}
+.isle{border-radius:40px 40px 28px 28px;min-height:230px;background:#fff8d8;border:3px solid var(--ink);box-shadow:inset 0 -26px 0 #7ad86a;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:4px;padding:10px 10px 30px}
+.isle.right{background:#e2ffd0}
+.bud{width:40px;height:40px;animation:grow .45s backwards cubic-bezier(.3,1.6,.5,1)}
+.sum{display:flex;align-items:center;gap:8px;justify-content:center}
+.grp{display:flex;flex-wrap:wrap;gap:6px;max-width:150px;justify-content:center;padding:10px;border-radius:20px;background:var(--card)}
+.grp .obj{width:38px;height:42px}
+.sum>b{font-size:44px}
+.eq{font-size:34px;font-weight:800;margin:0;line-height:1}
+.arena{display:flex;flex-direction:column;align-items:center;gap:6px}
+.boss{position:relative;width:150px;animation:hover 2s ease-in-out infinite}
+.boss svg{width:150px;height:117px;display:block;transition:filter .5s}
+.boss.hit{animation:hitr .45s}.boss.huff{animation:huff .5s}
+@keyframes hover{50%{transform:translateY(-6px)}}
+@keyframes hitr{30%{transform:translateX(12px) rotate(8deg)}60%{transform:translateX(-8px)}}
+@keyframes huff{50%{transform:scale(1.1)}}
+.dot{position:absolute;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);animation:grow .4s backwards}
+.hp{width:200px;height:16px;border-radius:9px;background:var(--card);border:2px solid var(--ink);overflow:hidden}.hp span{display:block;height:100%;background:linear-gradient(90deg,#ff5fa8,#ffb020,#ffd23f,#5fd07a,#3fb8ff,#a37bff);transition:width .4s}
+#q{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+#q .obj{width:30px;height:46px}#q .grp .obj{width:28px;height:32px}#q .isle{min-height:120px}#q .bud{width:28px;height:28px}
+#q .num{width:70px;height:70px;font-size:36px;border-radius:20px}#q .eq{font-size:28px}#q .field{padding:8px}
+#pbub{display:flex;align-items:flex-end;gap:8px;padding:4px 12px 14px;min-height:108px}
+.pt{width:84px;height:92px;flex:none}.pt svg{width:100%;height:100%}
+#bubble{flex:1;background:#fff;border:3px solid var(--ink);border-radius:20px 20px 20px 4px;padding:10px 14px;font-size:19px;font-weight:700;line-height:1.25;margin-bottom:30px}
+#pbub.pop .pt{animation:talk .4s}
+@keyframes talk{40%{transform:translateY(-8px) rotate(-5deg)}}
+#fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.cf{position:absolute;left:50%;top:45%;width:12px;height:12px;border-radius:50%;animation:cf .9s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+</style>
+<section id="play" class="scr">
+ <div class="bar"><button class="chip" id="back">‹ Map</button><div class="ptitle"><h2 id="ptitle"></h2><div id="pips"></div></div><button class="chip snd">Sound</button><button class="chip mus">Music</button></div>
+ <div id="stage"></div>
+ <div id="pbub"><button class="pt" id="pt" aria-label="Hear again"><svg viewBox="0 0 120 132"><use href="#poton"/></svg></button><div id="bubble" aria-live="polite"></div></div>
+ <div id="fx"></div>
+</section>
+
+<style>
+#done{align-items:center;justify-content:center;text-align:center;padding:24px;gap:8px}
+#done .hero{width:150px}
+.bigstars{font-size:64px;letter-spacing:6px;line-height:1}
+#dmsg{font-size:26px;font-weight:800;margin:0;line-height:1.15;max-width:18ch}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.ghost{background:var(--card);border:2px solid var(--ink);padding:10px 22px;border-radius:999px;font-weight:700;min-height:48px}
+</style>
+<section id="done" class="scr">
+ <svg class="hero" viewBox="0 0 120 132"><use href="#poton"/></svg>
+ <div class="bigstars" id="dstars"></div>
+ <p id="dmsg"></p>
+ <div class="row"><button class="big" id="dnext">Next</button></div>
+ <div class="row"><button class="ghost" id="dagain">Play again</button><button class="ghost" id="dmap">Map</button></div>
+</section>
+
+<div id="pay" role="dialog" aria-modal="true" aria-labelledby="payh">
+ <div class="card" style="text-align:center">
+  <svg class="hero" style="width:90px;margin:0 auto" viewBox="0 0 120 132"><use href="#poton"/></svg>
+  <h2 id="payh">Unlock all 6 stages!</h2>
+  <p id="paytxt" style="margin:0">Help Poton bring every colour back to Rainbow Land.</p>
+  <a class="buy buylink" href="#" target="_blank" rel="noopener">Get the full game · RM39</a>
+  <p class="small">One payment, lifetime access, up to 5 children.</p>
+  <button class="link" id="paysign">I already bought it · Sign in</button>
+  <button class="ghost" id="payclose">Not now</button>
+ </div>
+</div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+/* ---------- STORE SETTINGS: fill these in (see README) ---------- */
+const CONFIG={
+ SUPABASE_URL:'',        // e.g. https://abcd1234.supabase.co
+ SUPABASE_ANON_KEY:'',   // Supabase > Project Settings > API > anon public key
+ BUY_URL:''              // your BCL payment form link
+};
+const $=s=>document.querySelector(s);
+const W=['zero','one','two','three','four','five','six','seven','eight','nine','ten'];
+const COL=['#ff5fa8','#3fb8ff','#5fd07a','#ffb020','#a37bff','#ff7a5c'];
+const STAGES=[
+ {name:'Count the Flowers',color:'#ff5fa8'},
+ {name:'Pop the Balloons',color:'#3fb8ff'},
+ {name:'Star Steps',color:'#ffd23f'},
+ {name:'Which Has More?',color:'#5fd07a'},
+ {name:'Add the Apples',color:'#ff7a5c'},
+ {name:'Gloomy Cloud',color:'#a37bff'}];
+const INTRO=["Let's count the flowers! Tap each one to count.","Pop the balloon with the number I say!","Tap the stars in number order.","Look at the two islands.","Let's add! Count all the apples.","The Gloomy Cloud is here! Answer right to paint it with rainbows!"];
+const PRAISE=['Correct! Genius!','Amazing!','So smart!','Perfect!','Great job!','Wonderful!'];
+const TRY=['Hmm, try again!','So close! Try again.',"That's okay, count again."];
+const POS=[[24,86],[72,72],[30,57],[72,42],[30,27],[64,11]];
+const RANGE=[[1,3],[2,5],[3,6],[4,8],[5,10]];
+const KEY='poton-misi-nombor';
+let save={stars:[0,0,0,0,0,0],sound:true,music:true};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.stars))save={...save,...s}}catch(e){}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[rnd(0,a.length-1)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- Sound engine: music-box bells, marimba, soft pads, echo ---------- */
+let ac,fxBus,musBus,noiseBuf;
+const mtof=m=>440*2**((m-69)/12);
+function audio(){
+ if(ac){if(ac.state==='suspended')ac.resume();return true}
+ try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return false}
+ const comp=ac.createDynamicsCompressor(),out=ac.createGain();out.gain.value=.9;out.connect(comp).connect(ac.destination);
+ const dl=ac.createDelay(1),fb=ac.createGain(),lp=ac.createBiquadFilter();dl.delayTime.value=.28;fb.gain.value=.3;lp.type='lowpass';lp.frequency.value=2400;
+ dl.connect(lp);lp.connect(fb).connect(dl);lp.connect(out);
+ fxBus=ac.createGain();fxBus.connect(out);fxBus.connect(dl);
+ musBus=ac.createGain();musBus.gain.value=.55;musBus.connect(fxBus);
+ noiseBuf=ac.createBuffer(1,ac.sampleRate*.6,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ return true}
+function osc(type,f,t,dur,vol,bus,att=.004){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.exponentialRampToValueAtTime(.0006,t+dur);o.connect(g).connect(bus||fxBus);o.start(t);o.stop(t+dur+.05);return o}
+function bell(m,t,dur=.9,vol=.16,bus){const f=mtof(m);osc('sine',f,t,dur,vol,bus);osc('sine',f*2,t,dur*.6,vol*.3,bus);osc('sine',f*3.01,t,dur*.3,vol*.12,bus)}
+function marimba(m,t,vol=.22,bus){const f=mtof(m);osc('sine',f,t,.5,vol,bus);osc('sine',f*4,t,.08,vol*.25,bus)}
+function pad(ms,t,dur,vol,bus){ms.forEach(m=>osc('triangle',mtof(m),t,dur,vol,bus,.5))}
+function noise(t,dur,vol,type,f1,f2){const s=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noiseBuf;fl.type=type;fl.Q.value=1.2;fl.frequency.setValueAtTime(f1,t);fl.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0006,t+dur);s.connect(fl).connect(g).connect(fxBus);s.start(t);s.stop(t+dur)}
+const SCALE=[0,2,4,5,7,9,11,12,14,16,17,19];
+const sfx={
+ go(f){if(!save.sound||!audio())return;f(ac.currentTime+.01)},
+ tap(){this.go(t=>marimba(79,t,.16))},
+ chirp(){this.go(t=>{for(let i=0;i<3;i++){const s=t+i*.075,f=mtof(rnd(81,93)),o=osc('sine',f,s,.09,.1);o.frequency.exponentialRampToValueAtTime(f*(Math.random()<.5?1.5:.7),s+.07);osc('triangle',f*2,s,.05,.025)}})},
+ count(n){this.go(t=>{marimba(72+SCALE[(n-1)%12],t,.24);bell(84+SCALE[(n-1)%12],t+.02,.5,.04)})},
+ ok(){this.go(t=>{[72,76,79,84].forEach((m,i)=>bell(m,t+i*.08,1,.13));[96,100,103].forEach((m,i)=>bell(m,t+.34+i*.06,.5,.04))})},
+ no(){this.go(t=>{const o=osc('sine',330,t,.45,.16);o.frequency.exponentialRampToValueAtTime(196,t+.35);osc('sine',165,t+.02,.3,.06)})},
+ pop(){this.go(t=>{noise(t,.12,.35,'bandpass',2400,900);const o=osc('sine',500,t,.15,.18);o.frequency.exponentialRampToValueAtTime(1400,t+.08)})},
+ star(n){this.go(t=>{bell(84+SCALE[(n-1)%12],t,1.1,.13);bell(96+SCALE[(n-1)%12],t+.05,.6,.04)})},
+ whoosh(){this.go(t=>noise(t,.45,.22,'bandpass',500,4000))},
+ rumble(){this.go(t=>{noise(t,.8,.25,'lowpass',300,80);osc('sine',70,t,.6,.12)})},
+ hit(){this.go(t=>{noise(t,.4,.22,'bandpass',800,5000);[84,88,91,96,100].forEach((m,i)=>bell(m,t+.12+i*.05,.6,.06))})},
+ win(){this.go(t=>{pad([60,64,67,72],t,2.6,.04);[[72,0],[76,.18],[79,.36],[84,.54],[81,.9],[84,1.08],[88,1.26]].forEach(([m,d])=>bell(m,t+d,1.4,.14));[96,100,103,108].forEach((m,i)=>bell(m,t+1.5+i*.07,.8,.05))})}
+};
+/* gentle generative background music (C - Am - F - G, pentatonic bells) */
+const CH=[[48,60,64,67],[45,57,60,64],[41,57,60,65],[43,55,59,62]];
+const PENT=[72,74,76,79,81,84,86,88];
+let mTimer=null,nextT=0,step=0,mel=2;
+function tick(){const spb=60/92/2;while(nextT<ac.currentTime+.2){const bar=Math.floor(step/8)%4,s=step%8,ch=CH[bar];
+ if(s===0)pad(ch.slice(1),nextT,spb*8.5,.022,musBus);
+ if(s===0||s===4)osc('triangle',mtof(ch[0]),nextT,spb*3,.09,musBus,.01);
+ if(s===0){mel=PENT.indexOf(ch[2]+12)>-1?PENT.indexOf(ch[2]+12):mel;bell(PENT[mel],nextT,1.2,.06,musBus)}
+ else if(Math.random()<(s%2?.3:.6)){mel=Math.max(0,Math.min(7,mel+rnd(-2,2)));bell(PENT[mel],nextT,1,.05,musBus)}
+ nextT+=spb;step++}}
+function music(){const want=save.music&&document.visibilityState==='visible';
+ if(want&&!mTimer&&audio()){nextT=ac.currentTime+.15;mTimer=setInterval(tick,50)}
+ if(!want&&mTimer){clearInterval(mTimer);mTimer=null}}
+document.addEventListener('visibilitychange',()=>{if(ac)music()});
+
+/* ---------- Voice ---------- */
+let voice=null,lastQ='';
+const CUTE=[/aria/i,/jenny/i,/ana\b/i,/samantha/i,/google us english/i,/google uk english female/i,/karen/i,/tessa/i,/moira/i,/zira/i,/female/i];
+function pickVoice(){try{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));voice=null;for(const r of CUTE){voice=v.find(x=>r.test(x.name));if(voice)break}voice=voice||v[0]||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function speak(t){if(!save.sound)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:'en-US';if(voice)u.voice=voice;u.rate=1.05;u.pitch=1.9;speechSynthesis.speak(u)}catch(e){}}
+function say(t){$('#bubble').textContent=t;const p=$('#pbub');p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop');sfx.chirp();setTimeout(()=>speak(t),260)}
+function ask(q){lastQ=q;say(S.round===0&&!S.introDone?(S.introDone=true,INTRO[S.st]+' '+q):q)}
+
+function toggles(){document.querySelectorAll('.snd').forEach(b=>b.classList.toggle('off',!save.sound));document.querySelectorAll('.mus').forEach(b=>b.classList.toggle('off',!save.music))}
+document.querySelectorAll('.snd').forEach(b=>b.onclick=()=>{save.sound=!save.sound;store();toggles();if(!save.sound)try{speechSynthesis.cancel()}catch(e){};sfx.tap()});
+document.querySelectorAll('.mus').forEach(b=>b.onclick=()=>{save.music=!save.music;store();toggles();music()});
+toggles();
+
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
+/* Demo backend: used until SUPABASE_URL is filled in. Login is simulated and kept in this browser only.
+   Any email + password signs in. An email starting with "nobuy" acts like someone who hasn't paid. */
+function demoBackend(){
+ const K='pnq-demo';const load=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}};
+ let db=load();db.kids=db.kids||[];const put=()=>{try{localStorage.setItem(K,JSON.stringify(db))}catch(e){}};
+ const from=t=>{let op='select',row=null,id=null,one=false;const q={select(){return q},order(){return q},limit(){return q},single(){one=true;return q},
+  eq(_,v){id=v;return q},insert(r){op='insert';row=r;return q},update(r){op='update';row=r;return q},delete(){op='delete';return q},
+  then(ok,bad){let data=null,error=null;const me=db.session&&db.session.email;
+   if(t==='purchases')data=me&&!/^nobuy/i.test(me)?[{order_number:'DEMO'}]:[];
+   else if(op==='select')data=db.kids.filter(k=>k.owner===me).map(k=>({...k,stars:[...k.stars]}));
+   else if(op==='insert'){if(db.kids.filter(k=>k.owner===me).length>=5)error={message:'max 5'};else{const k={id:String(Date.now()),owner:me,color:0,stars:[0,0,0,0,0,0],...row};db.kids.push(k);put();data=one?{...k}:[k]}}
+   else if(op==='update'){const k=db.kids.find(k=>k.id===id&&k.owner===me);if(k){Object.assign(k,row);put()}}
+   else if(op==='delete'){db.kids=db.kids.filter(k=>!(k.id===id&&k.owner===me));put()}
+   return Promise.resolve({data,error}).then(ok,bad)}};return q};
+ return {demo:true,from,auth:{
+  getSession:async()=>({data:{session:db.session||null}}),
+  signInWithPassword:async({email})=>{db.session={email:email.toLowerCase()};put();return {error:null}},
+  signOut:async()=>{db.session=null;put()},
+  resetPasswordForEmail:async()=>({error:null}),updateUser:async()=>({error:null}),onAuthStateChange(){}}}}
+const sb=(CONFIG.SUPABASE_URL&&window.supabase)?window.supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY):demoBackend();
+const startHash=location.hash;
+if(sb.demo){const n=document.createElement('p');n.className='small';n.textContent='Demo mode: any email and password works. Nothing is sent or charged.';$('#loginf').appendChild(n)}
+let mode='guest',full=false,player=null,kids=[],pickColor=0;
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.querySelectorAll('.buylink').forEach(a=>{if(CONFIG.BUY_URL)a.href=CONFIG.BUY_URL;else a.style.display='none'});
+const ST=()=>player?player.stars:save.stars;
+const paywalled=i=>!full&&i>0;
+const unlocked=i=>!paywalled(i)&&(i===0||ST()[i-1]>0);
+function saveStars(){if(player&&sb){sb.from('kids').update({stars:player.stars}).eq('id',player.id).then(({error})=>{if(error)console.warn(error)})}else store()}
+
+function renderMap(){
+ const stars=ST(),total=stars.reduce((a,b)=>a+b,0),done=stars.filter(Boolean).length;
+ $('#mapname').textContent=player?player.name+"'s map":'Rainbow Land';
+ $('#who').style.display=mode==='dev'?'none':'';$('#who').textContent=mode==='user'?'‹ Players':'‹ Sign in';
+ $('#total').textContent=total+' / 18';$('#wc').textContent=done;
+ $('#land').style.filter=`grayscale(${1-done/6})`;
+ $('#path').setAttribute('points',POS.map(p=>p.join(',')).join(' '));
+ let cur=STAGES.findIndex((s,i)=>unlocked(i)&&!stars[i]);if(cur<0)cur=0;
+ $('#nodes').innerHTML=STAGES.map((s,i)=>{const u=unlocked(i),pw=paywalled(i),st=stars[i];return `<button class="node${u?'':' lock'}${st?' done':''}${i===cur?' cur':''}" style="left:${POS[i][0]}%;top:${POS[i][1]}%;--c:${s.color}" data-i="${i}" data-pw="${pw?1:''}"${u||pw?'':' disabled'}><span class="pl">${i+1}</span><b>${s.name}</b><i>${[1,2,3].map(n=>`<em class="${n<=st?'on':''}">★</em>`).join('')}</i></button>`}).join('');
+ document.querySelectorAll('.node').forEach(b=>b.onclick=()=>{if(b.dataset.pw){sfx.tap();return showPay()}sfx.whoosh();startStage(+b.dataset.i)});
+ const mp=$('#mapPoton');mp.style.left=POS[cur][0]+'%';mp.style.top=POS[cur][1]+'%';
+ show('map');
+}
+let armed=false;
+$('#reset').onclick=()=>{sfx.tap();if(!armed){armed=true;$('#reset').textContent='Tap again to clear';setTimeout(()=>{armed=false;$('#reset').textContent='Start over'},3000);return}armed=false;ST().fill(0);saveStars();$('#reset').textContent='Start over';renderMap()};
+$('#go').onclick=()=>{audio();music();sfx.ok();if(mode==='dev')return renderMap();enter()};
+
+let S={},T;
+function startStage(i){S={st:i,round:0,rounds:i===5?6:5,miss:0,lock:false,dots:'',introDone:false};$('#ptitle').textContent=STAGES[i].name;show('play');next()}
+function pips(){$('#pips').innerHTML=Array.from({length:S.rounds},(_,i)=>`<span class="${i<S.round?'on':''}"></span>`).join('')}
+function next(){S.lock=false;pips();if(S.round>=S.rounds)return finish();T=$('#stage');[count,balloons,stars,compare,add,boss][S.st]()}
+const win=()=>S.st===5?hit():good();
+function good(){S.lock=true;sfx.ok();S.round++;pips();say(pick(PRAISE));burst();setTimeout(next,1500)}
+function bad(el){if(S.lock)return;S.miss++;if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+ if(S.st===5){const c=$('#cloudy');c.classList.remove('huff');void c.offsetWidth;c.classList.add('huff');sfx.rumble();say('Oops! Try again, Poton!')}else{sfx.no();say(pick(TRY))}}
+function burst(){const fx=$('#fx');fx.innerHTML=Array.from({length:18},(_,i)=>{const a=i/18*6.283,d=rnd(90,170);return `<span class="cf" style="background:${COL[i%6]};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px"></span>`}).join('');setTimeout(()=>fx.innerHTML='',950)}
+
+function opts(ans,lo,hi){const s=new Set([ans]);while(s.size<3){const v=ans+rnd(-3,3);if(v>=lo&&v<=hi)s.add(v)}return shuffle([...s])}
+const choiceRow=(ans,lo,hi)=>`<div class="ch">${opts(ans,lo,hi).map(v=>`<button class="num" data-v="${v}">${v}</button>`).join('')}</div>`;
+function bindChoices(ans,onOk){T.querySelectorAll('.num').forEach(b=>b.onclick=()=>{if(S.lock)return;if(+b.dataset.v===ans){b.classList.add('right');(onOk||win)()}else bad(b)})}
+const things=(n,sym,col)=>Array.from({length:n},(_,i)=>`<span class="cw"><svg class="obj" style="color:${col||COL[i%6]};animation-delay:${i*.07}s"><use href="#${sym}"/></svg></span>`).join('');
+function countable(){let c=0;T.querySelectorAll('.cw').forEach(el=>el.onclick=()=>{if(el.classList.contains('ct'))return;el.classList.add('ct');c++;el.dataset.n=c;sfx.count(c);speak(W[c]||String(c))})}
+
+function count(d=S.round){const [a,b]=RANGE[d],n=rnd(a,b);T.innerHTML=`<div class="field">${things(n,'flower')}</div><p class="hint">Tap the flowers to count</p>`+choiceRow(n,1,10);countable();bindChoices(n);ask('How many flowers are there?')}
+function balloons(){const R=S.round<2?5:10,t=rnd(1,R),s=new Set([t]);while(s.size<5)s.add(rnd(1,R));const arr=shuffle([...s]);
+ T.innerHTML=`<p class="word">${W[t]}</p><div class="sky">${arr.map((v,i)=>`<div class="bl" style="left:${3+i*19.5}%;animation-duration:${6.5+rnd(0,30)/10}s;animation-delay:-${rnd(5,45)/10}s"><button class="num bb" data-v="${v}" style="--b:${COL[i]}">${v}</button></div>`).join('')}</div>`;
+ bindChoices(t,()=>{sfx.pop();good()});ask('Find number '+W[t]+'!')}
+function stars(){const n=[3,4,5,5,5][S.round],a=S.round<3?1:rnd(2,5),cells=shuffle([...Array(9).keys()]).slice(0,n);let exp=a;
+ T.innerHTML=`<div class="grid9">${cells.map((c,i)=>`<button class="star" data-v="${a+i}" style="grid-area:${Math.floor(c/3)+1}/${c%3+1}">${a+i}</button>`).join('')}</div><div class="tray" id="tray"></div>`;
+ T.querySelectorAll('.star').forEach(b=>b.onclick=()=>{if(S.lock||b.classList.contains('on'))return;if(+b.dataset.v===exp){b.classList.add('on');sfx.star(exp-a+1);speak(W[exp]);$('#tray').insertAdjacentHTML('beforeend',`<span>${exp}</span>`);exp++;if(exp===a+n){S.lock=true;setTimeout(good,650)}}else bad(b)});
+ ask(a===1?'Start from one, then keep going.':'Start from '+W[a]+', then keep going.')}
+function compare(d=S.round){const gap=d<2?3:1;let a=rnd(1,8),b;do{b=rnd(1,8)}while(Math.abs(a-b)<gap);const more=Math.random()<.5,ans=more?(a>b?0:1):(a<b?0:1);
+ const side=(n,c,i)=>`<button class="isle" data-i="${i}">${Array.from({length:n},(_,k)=>`<svg class="bud" style="color:${c};animation-delay:${k*.06}s"><use href="#buddy"/></svg>`).join('')}</button>`;
+ T.innerHTML=`<div class="two">${side(a,'#ff9ccf',0)}${side(b,'#8fd3ff',1)}</div>`;
+ T.querySelectorAll('.isle').forEach(p=>p.onclick=()=>{if(S.lock)return;if(+p.dataset.i===ans){p.classList.add('right');win()}else bad(p)});
+ ask(more?'Which island has more friends?':'Which island has fewer friends?')}
+function add(d=S.round){const m=d<2?3:5,a=rnd(1,m),b=rnd(1,m),n=a+b;
+ T.innerHTML=`<div class="sum"><div class="grp">${things(a,'apple','#ff4d5e')}</div><b>+</b><div class="grp">${things(b,'apple','#8ee86f')}</div></div><p class="eq">${a} + ${b} = ?</p>`+choiceRow(n,2,10);countable();bindChoices(n);ask(W[a]+' plus '+W[b]+'. How many?')}
+function boss(){const hp=S.rounds-S.round;
+ $('#stage').innerHTML=`<div class="arena"><div class="boss" id="cloudy"><svg viewBox="0 0 180 140" style="filter:saturate(${1+S.round})"><use href="#cloud"/></svg><div id="dots">${S.dots}</div></div><div class="hp"><span id="hpb" style="width:${hp/S.rounds*100}%"></span></div></div><div id="q"></div>`;
+ T=$('#q');[count,add,compare][rnd(0,2)](rnd(0,2))}
+function hit(){S.lock=true;sfx.hit();S.round++;pips();
+ S.dots+=`<span class="dot" style="background:${COL[S.round%6]};left:${rnd(10,110)}px;top:${rnd(15,70)}px"></span>`;
+ $('#dots').innerHTML=S.dots;const c=$('#cloudy');c.classList.remove('hit');void c.offsetWidth;c.classList.add('hit');
+ $('#hpb').style.width=(S.rounds-S.round)/S.rounds*100+'%';say(S.round>=S.rounds?'Rainbow splash! The cloud is happy now!':pick(PRAISE)+' Rainbow splash!');burst();setTimeout(next,1600)}
+
+function finish(){const st=S.miss<=1?3:S.miss<=3?2:1;const ss=ST();ss[S.st]=Math.max(ss[S.st],st);saveStars();sfx.win();
+ $('#dstars').innerHTML=[1,2,3].map(n=>`<em class="${n<=st?'on':''}">★</em>`).join('');
+ const last=S.st===5||(!full&&S.st===0);$('#dmsg').textContent=S.st===5?'You did it! Rainbow Land is bright again!':STAGES[S.st].name+' complete!';if(!full&&S.st===0)setTimeout(showPay,1800);
+ $('#dnext').style.display=last?'none':'';show('done');speak($('#dmsg').textContent)}
+$('#dnext').onclick=()=>{sfx.whoosh();startStage(Math.min(S.st+1,5))};
+$('#dagain').onclick=()=>{sfx.whoosh();startStage(S.st)};
+$('#dmap').onclick=()=>{sfx.tap();renderMap()};
+$('#back').onclick=()=>{sfx.tap();try{speechSynthesis.cancel()}catch(e){}renderMap()};
+$('#pt').onclick=()=>{if(lastQ)say(lastQ)};
+
+/* ---------- Store: sign in, purchase check, child profiles ---------- */
+function showPay(){$('#paytxt').textContent=mode==='user'?"We couldn't find a purchase for this email yet. If you just paid, wait a minute, then sign out and sign in again.":'Help Poton bring every colour back to Rainbow Land.';$('#paysign').style.display=mode==='user'?'none':'';$('#pay').classList.add('on')}
+$('#payclose').onclick=()=>{sfx.tap();$('#pay').classList.remove('on')};
+$('#paysign').onclick=()=>{$('#pay').classList.remove('on');show('auth')};
+async function enter(){const {data}=await sb.auth.getSession();if(!data.session)return show('auth');await afterLogin()}
+async function afterLogin(){mode='user';player=null;
+ const {data:p,error}=await sb.from('purchases').select('order_number').limit(1);if(error)console.warn(error);full=!!(p&&p.length);
+ await loadKids();show('kids')}
+async function loadKids(){const {data,error}=await sb.from('kids').select('id,name,color,stars').order('created_at');if(error)console.warn(error);kids=data||[];renderKids()}
+function renderKids(){
+ $('#kidlist').innerHTML=kids.map((k,i)=>`<button class="kid" data-i="${i}"><span class="rm" data-rm="${i}">Remove</span><span class="av" style="background:${COL[k.color%6]}">${esc(k.name.charAt(0).toUpperCase())}</span><b>${esc(k.name)}</b><span>★ ${k.stars.reduce((a,b)=>a+b,0)}</span><span class="bars">${k.stars.map(s=>`<span style="${s?'background:'+COL[k.color%6]:''}"></span>`).join('')}</span></button>`).join('');
+ $('#addf').hidden=kids.length>0;$('#addk').style.display=kids.length>=5?'none':'';$('#kmsg').textContent='';
+ document.querySelectorAll('.kid').forEach(b=>b.onclick=async e=>{const rm=e.target.closest('.rm');const k=kids[+b.dataset.i];
+  if(rm&&$('#kids').classList.contains('manage')){if(rm.textContent!=='Sure?'){rm.textContent='Sure?';return}
+   const {error}=await sb.from('kids').delete().eq('id',k.id);if(error){$('#kmsg').textContent='Could not remove. Try again.';return}kids.splice(+b.dataset.i,1);renderKids();return}
+  if($('#kids').classList.contains('manage'))return;
+  sfx.ok();player=k;renderMap()})}
+$('#sw').innerHTML=COL.map((c,i)=>`<button type="button" data-c="${i}" class="${i?'':'sel'}" style="background:${c}" aria-label="Colour ${i+1}"></button>`).join('');
+document.querySelectorAll('#sw button').forEach(b=>b.onclick=()=>{pickColor=+b.dataset.c;document.querySelectorAll('#sw button').forEach(x=>x.classList.toggle('sel',x===b));sfx.tap()});
+$('#addk').onclick=()=>{sfx.tap();$('#addf').hidden=!$('#addf').hidden;if(!$('#addf').hidden)$('#kname').focus()};
+$('#mng').onclick=()=>{sfx.tap();$('#kids').classList.toggle('manage');$('#mng').textContent=$('#kids').classList.contains('manage')?'Done':'Manage';renderKids()};
+$('#addf').onsubmit=async e=>{e.preventDefault();const name=$('#kname').value.trim();if(!name)return;
+ if(kids.length>=5){$('#kmsg').textContent='You can have up to 5 children.';return}
+ const {data,error}=await sb.from('kids').insert({name,color:pickColor}).select('id,name,color,stars').single();
+ if(error){$('#kmsg').textContent='Could not add. Try again.';console.warn(error);return}
+ kids.push(data);$('#kname').value='';sfx.ok();renderKids()};
+$('#out').onclick=async()=>{sfx.tap();await sb.auth.signOut();player=null;kids=[];mode='guest';full=false;$('#kids').classList.remove('manage');$('#mng').textContent='Manage';show('auth')};
+$('#who').onclick=()=>{sfx.tap();if(mode==='user'){player=null;renderKids();show('kids')}else show('auth')};
+$('#guest').onclick=()=>{sfx.ok();mode='guest';player=null;full=false;renderMap()};
+if(sb){
+ $('#loginf').onsubmit=async e=>{e.preventDefault();$('#amsg').textContent='Signing in…';
+  const {error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});
+  if(error){$('#amsg').textContent='Email or password is not right. Try again.';return}$('#amsg').textContent='';$('#pw').value='';await afterLogin()};
+ $('#forgot').onclick=async()=>{const em=$('#em').value.trim();if(!em){$('#amsg').textContent='Type your email first.';return}
+  const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});$('#amsg').textContent=error?'Could not send. Try again later.':'Check your email for a reset link.'};
+ $('#setf').onsubmit=async e=>{e.preventDefault();$('#smsg').textContent='Saving…';const {error}=await sb.auth.updateUser({password:$('#npw').value});
+  if(error){$('#smsg').textContent='Could not save. Use at least 6 characters.';return}$('#npw').value='';history.replaceState(null,'',location.pathname);await afterLogin()};
+ sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')show('setpw')});
+ if(/type=(invite|recovery)/.test(startHash))sb.auth.getSession().then(({data})=>{if(data.session)show('setpw')});
+}
+}
+</script>
+</body>
+</html>
