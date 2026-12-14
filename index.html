@@ -6,12 +6,12 @@
 <title>Poton Misi Nombor</title>
 <meta name="claude:search" content="A cheerful maths learning game for preschool children aged 4 to 6, in English. Players help Poton, a yellow alien genius with glasses, travel a sunny map of six stages: counting flowers, popping number balloons, ordering stars, comparing groups, adding apples and a final stage against a grumpy grey cloud. Bright sky, rainbow hills, music-box sounds and gentle background music. Educational game, kids math, number game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sniglet:wght@400;800&family=Mali:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--sky:#7fd6f9;--sky2:#c6f0ff;--y:#ffd23f;--pink:#ff5fa8;--ink:#2b2140;--grey:#b8bfcc;--card:#ffffffd9}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;background:#5fc4ee;color:var(--ink);font:17px/1.4 "Baloo 2",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+body{margin:0;background:#5fc4ee;color:var(--ink);font:600 17px/1.4 "Mali",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
 button{font:inherit;color:inherit;border:0;cursor:pointer;background:none;padding:0}
 button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 #app{position:relative;max-width:520px;height:100dvh;margin:0 auto;overflow:hidden;background:#d6f0fa}
@@ -19,11 +19,16 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 .scr{position:absolute;inset:0;display:none;flex-direction:column;z-index:1}
 .scr.on{display:flex}
 @keyframes bob{50%{transform:translateY(-10px)}}
+h1,h2,.big,.num,.word,.eq,.bigstars,#dmsg,.pl,.star,.tray span,.sum>b,.chip,.fbtn,.ghost,.node b,.kid b,.av,.newb,.sum2 b{font-family:"Sniglet","Mali",system-ui,sans-serif;font-weight:800}
+h1,h2,.word,.eq,#dmsg,.pl,.sum>b,.node b,.kid b,.av{filter:url(#crayon)}
+h1,h2,#dmsg{-webkit-text-stroke:1px var(--ink);paint-order:stroke fill}
+.remember{flex-direction:row!important;align-items:center;gap:10px!important;font-weight:600!important;min-height:44px}.remember input{width:24px;height:24px;min-height:0;accent-color:var(--pink);margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <filter id="crayon" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="8" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.75 0 0 0 1.3" result="gm"/><feComposite in="d" in2="gm" operator="in"/></filter>
  <symbol id="poton" viewBox="0 0 120 132">
   <line x1="60" y1="30" x2="60" y2="10" stroke="#2b2140" stroke-width="4"/>
   <circle cx="60" cy="9" r="7" fill="#ff5fa8" stroke="#2b2140" stroke-width="3"/>
@@ -123,6 +128,7 @@ h1 span{color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
   <h2>Parent sign in</h2>
   <label>Email<input id="em" type="email" autocomplete="email" required></label>
   <label>Password<input id="pw" type="password" autocomplete="current-password" required></label>
+  <label class="remember"><input type="checkbox" id="rem" checked>Remember me</label>
   <button class="big" type="submit">Sign in</button>
   <p class="msg" id="amsg"></p>
   <button class="link" type="button" id="forgot">Forgot password?</button>
@@ -454,6 +460,7 @@ toggles();
 function show(id){if(id!=='map')$('#app').style.setProperty('--gs',0);document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
 /* Demo backend: used until SUPABASE_URL is filled in. Login is simulated and kept in this browser only.
    Any email + password signs in. An email starting with "nobuy" acts like someone who hasn't paid. */
+function lsGetEarly(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function demoBackend(){
  const K='pnq-demo';const load=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}};
  let db=load();db.kids=db.kids||[];const put=()=>{try{localStorage.setItem(K,JSON.stringify(db))}catch(e){}};
@@ -473,6 +480,8 @@ function demoBackend(){
   resetPasswordForEmail:async()=>({error:null}),updateUser:async()=>({error:null}),onAuthStateChange(){}}}}
 const sb=(CONFIG.SUPABASE_URL&&window.supabase)?window.supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY):demoBackend();
 const startHash=location.hash;
+{const em=lsGetEarly('pnq-email');if(em)$('#em').value=em;let alive=null;try{alive=sessionStorage.getItem('pnq-alive')}catch(e){}
+ if(lsGetEarly('pnq-remember')==='0'&&!alive)sb.auth.signOut()}
 if(sb.demo){const n=document.createElement('p');n.className='small';n.textContent='Demo mode: any email and password works. Nothing is sent or charged.';$('#loginf').appendChild(n)}
 let mode='guest',full=false,player=null,kids=[],pickColor=0;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -681,7 +690,9 @@ $('#guest').onclick=()=>{sfx.ok();mode='guest';player=null;full=false;renderMap(
 if(sb){
  $('#loginf').onsubmit=async e=>{e.preventDefault();$('#amsg').textContent='Signing in…';
   const {error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});
-  if(error){$('#amsg').textContent='Email or password is not right. Try again.';return}$('#amsg').textContent='';$('#pw').value='';await afterLogin()};
+  if(error){$('#amsg').textContent='Email or password is not right. Try again.';return}$('#amsg').textContent='';$('#pw').value='';
+  if($('#rem').checked){lsSet('pnq-remember','1');lsSet('pnq-email',$('#em').value.trim())}else{lsSet('pnq-remember','0');lsSet('pnq-email','');try{sessionStorage.setItem('pnq-alive','1')}catch(e){}}
+  await afterLogin()};
  $('#forgot').onclick=async()=>{const em=$('#em').value.trim();if(!em){$('#amsg').textContent='Type your email first.';return}
   const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});$('#amsg').textContent=error?'Could not send. Try again later.':'Check your email for a reset link.'};
  $('#setf').onsubmit=async e=>{e.preventDefault();$('#smsg').textContent='Saving…';const {error}=await sb.auth.updateUser({password:$('#npw').value});
