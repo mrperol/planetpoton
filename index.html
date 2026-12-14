@@ -24,8 +24,8 @@ h1,h2,.big,.num,.word,.eq,.bigstars,#dmsg,.pl,.star,.tray span,.sum>b,.node b,.k
 /* pencil lines */
 :root{--line:#3e3a48}
 .big,.card,.buy,.kid,.chip,.pl,.fbtn,.num,.isle,.shbtn,#bubble,.ghost,.stk,.newb,.of,.pcard{border-color:transparent!important;position:relative}
-.big::before,.card::before,.buy::before,.kid::before,.chip::before,.pl::before,.fbtn::before,.num::before,.isle::before,.shbtn::before,#bubble::before,.ghost::before,.stk::before,.newb::before,.of::before,.pcard::before{content:'';position:absolute;inset:-3px;border:2.6px solid var(--line);border-radius:inherit;filter:url(#pencil);pointer-events:none}
-.chip::before,.fbtn::before,.ghost::before{inset:-2px;border-width:2.2px}
+.big::before,.card::before,.buy::before,.kid::before,.chip::before,.pl::before,.fbtn::before,.num::before,.isle::before,.shbtn::before,#bubble::before,.ghost::before,.stk::before,.newb::before,.of::before,.pcard::before{content:'';position:absolute;inset:-3px;border:2.2px solid var(--line);border-radius:inherit;filter:url(#pencil);pointer-events:none}
+.chip::before,.fbtn::before,.ghost::before{inset:-2px;border-width:1.8px}
 .obj,.shp,.bud,.bud2,.stk svg,.newb svg,.boss svg{filter:url(#wob)}
 .remember{flex-direction:row!important;align-items:center;gap:10px!important;font-weight:600!important;min-height:44px}.remember input{width:24px;height:24px;min-height:0;accent-color:var(--pink);margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -33,8 +33,8 @@ h1,h2,.big,.num,.word,.eq,.bigstars,#dmsg,.pl,.star,.tray span,.sum>b,.node b,.k
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <filter id="pencil" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="5" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="2" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.1 0 0 0 1.4" result="gm"/><feComposite in="d" in2="gm" operator="in"/></filter>
- <filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="9" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+ <filter id="pencil" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="1" seed="5" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.4" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="2" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.45 0 0 0 1.15" result="gm"/><feComposite in="d" in2="gm" operator="in"/></filter>
+ <filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="9" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.2" xChannelSelector="R" yChannelSelector="G"/></filter>
  <symbol id="poton" viewBox="0 0 120 132">
   <line x1="60" y1="30" x2="60" y2="10" stroke="#3e3a48" stroke-width="4"/>
   <circle cx="60" cy="9" r="7" fill="#ff5fa8" stroke="#3e3a48" stroke-width="3"/>
@@ -180,7 +180,7 @@ h1 span{color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
 #mapscroll{flex:1;overflow-y:auto;overscroll-behavior:contain}
 #mapw{position:relative;height:1020px;margin:70px 8px 0}
 #mapw>svg:first-child{position:absolute;inset:0;width:100%;height:100%;filter:url(#pencil)}
-#path{fill:none;stroke:#3e3a48;stroke-opacity:.55;stroke-width:3;stroke-dasharray:10 9;stroke-linecap:round;vector-effect:non-scaling-stroke}
+#path{fill:none;stroke:#3e3a48;stroke-opacity:.45;stroke-width:2.5;stroke-dasharray:8 9;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .node{position:absolute;margin:-38px 0 0 -65px;width:130px;display:flex;flex-direction:column;align-items:center}
 .pl{width:76px;height:76px;border-radius:50%;background:var(--grey);display:grid;place-items:center;font-size:34px;font-weight:800;color:var(--ink);border:3px solid var(--ink);box-shadow:inset -10px -8px 0 #0002,0 5px 0 #0002}
 .node.done .pl{background:var(--c)}
