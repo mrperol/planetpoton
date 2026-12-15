@@ -32,6 +32,14 @@ h1,h2,.big,.num,.word,.eq,.bigstars,#dmsg,.pl,.star,.tray span,.sum>b,.node b,.k
 .remember{flex-direction:row!important;align-items:center;gap:10px!important;font-weight:600!important;min-height:44px}.remember input{width:24px;height:24px;min-height:0;accent-color:var(--pink);margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+.langb{display:inline-flex;align-items:center;gap:2px;background:#fff;border-radius:999px;padding:3px;min-height:44px;font-weight:700;font-size:15px;box-shadow:0 0 0 2.5px var(--line),0 4px 0 #2b21401f}
+.langb span{padding:6px 11px;border-radius:999px;color:#2b214080;line-height:1}
+.langb span.on{background:var(--y);color:var(--ink)}
+.lfloat{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:4;display:none}
+#app:has(#title.on) .lfloat,#app:has(#auth.on) .lfloat,#app:has(#kids.on) .lfloat{display:inline-flex}
+#hub .top .langb{margin-inline-start:auto}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -72,6 +80,7 @@ h1,h2,.big,.num,.word,.eq,.bigstars,#dmsg,.pl,.star,.tray span,.sum>b,.node b,.k
 </svg>
 
 <main id="app">
+<button class="langb lfloat" type="button" aria-label="Language / Bahasa" data-notr><span data-l="en">EN</span><span data-l="ms">BM</span></button>
 
 <style>
 #title{align-items:center;justify-content:center;text-align:center;padding:24px;gap:4px}
@@ -120,9 +129,9 @@ h1 span{color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}
  <span class="pw sm" data-pose="present"></span>
  <form class="card" id="loginf">
   <h2>Parent sign in</h2>
-  <label>Email<input id="em" type="email" autocomplete="email" required></label>
-  <label>Password<input id="pw" type="password" autocomplete="current-password" required></label>
-  <label class="remember"><input type="checkbox" id="rem" checked>Remember me</label>
+  <label>Email<input id="em" name="username" type="email" autocomplete="username" required></label>
+  <label>Password<input id="pw" name="password" type="password" autocomplete="current-password" required></label>
+  <label class="remember"><input type="checkbox" id="rem" checked>Remember me <span style="font-weight:500;opacity:.7">(stay signed in on this device)</span></label>
   <button class="big" type="submit">Sign in</button>
   <p class="msg" id="amsg"></p>
   <button class="link" type="button" id="forgot">Forgot password?</button>
@@ -228,7 +237,7 @@ em{font-style:normal;color:#ffffff;-webkit-text-stroke:3px var(--ink);paint-orde
 .ztop .pw{height:72px;scale:-1 1}
 </style>
 <section id="hub" class="scr panel" style="justify-content:flex-start">
- <div class="top"><button class="chip" id="hwho">‹ Planet</button><h1 id="hubname">Planet Poton</h1></div>
+ <div class="top"><button class="chip" id="hwho">‹ Planet</button><button class="langb" type="button" aria-label="Language / Bahasa" data-notr><span data-l="en">EN</span><span data-l="ms">BM</span></button><h1 id="hubname">Planet Poton</h1></div>
  <div id="planetv">
   <p id="htip" aria-live="polite">Where shall we go?</p>
   <div id="planet"><div id="part"></div><div id="zones"></div><span class="pw hubp ppot r" id="ppot" data-pose="wave"></span></div>
@@ -736,6 +745,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 #play .palette.p16{grid-template-columns:repeat(8,minmax(0,1fr));gap:8px 8px;width:min(100%,460px)}
 #play .palette.p16 .pc{width:min(100%,48px)}
 #play .palette.p16 .pc[data-c="#ffffff"]:not(.on){box-shadow:0 0 0 2px var(--line),inset 0 0 0 2px #cfc8dc}
+.holes.six{display:grid;grid-template-columns:repeat(3,84px);gap:10px;justify-content:center}.holes.six .hole{width:84px;height:84px}.holes.six .hole .shp{width:62px;height:62px}.pieces.six{max-width:300px;gap:10px;margin-top:6px}.pieces.six .piece .shp{width:68px;height:68px}
 </style>
 <section id="book" class="scr panel">
  <div class="bstick">
@@ -781,6 +791,168 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 
 </main>
 
+<script>
+/* ---------- Bahasa: EN / BM switch. One dictionary + a few sentence patterns. ---------- */
+(function(){
+var LANG='ms';try{LANG=localStorage.getItem('pp-lang')==='en'?'en':'ms'}catch(e){}
+window.LANG=LANG;
+var NUM={zero:'kosong',one:'satu',two:'dua',three:'tiga',four:'empat',five:'lima',six:'enam',seven:'tujuh',eight:'lapan',nine:'sembilan',ten:'sepuluh',eleven:'sebelas',twelve:'dua belas'};
+var PLUR={ones:'one',twos:'two',threes:'three',fours:'four',fives:'five',sixes:'six',sevens:'seven',eights:'eight',nines:'nine',tens:'ten',elevens:'eleven',twelves:'twelve'};
+var ORDW={first:'pertama',second:'kedua',third:'ketiga',fourth:'keempat',fifth:'kelima'};
+var OBJ={flower:'bunga',apple:'epal',buddy:'kawan',friend:'kawan',star:'bintang',balloon:'belon',circle:'bulatan',square:'segi empat sama',triangle:'segi tiga',rectangle:'segi empat tepat',heart:'hati',cookie:'biskut',bubble:'buih'};
+var SND={meow:'meow',maa:'mbek',moo:'moo',quack:'kuek kuek',cluck:'kok kok','cluck cluck':'kok kok',baa:'mbek',roar:'aum','hop hop':'lompat lompat'};
+var D={
+oval:'bujur',diamond:'berlian',pentagon:'pentagon',hexagon:'heksagon',moon:'bulan',semicircle:'separuh bulatan',
+/* numbers, colours, shapes, animals, pictures */
+red:'merah',blue:'biru',yellow:'kuning',green:'hijau',pink:'merah jambu',orange:'oren',purple:'ungu','light green':'hijau muda',teal:'biru kehijauan','light blue':'biru muda',peach:'pic',brown:'coklat','dark brown':'coklat tua',grey:'kelabu',black:'hitam',white:'putih',
+circle:'bulatan',square:'segi empat sama',triangle:'segi tiga',rectangle:'segi empat tepat',star:'bintang',heart:'hati',
+cat:'kucing',goat:'kambing',cow:'lembu',duck:'itik',chicken:'ayam',sheep:'biri-biri',lion:'singa',rabbit:'arnab',
+house:'rumah',fish:'ikan',butterfly:'rama-rama',car:'kereta',rocket:'roket',turtle:'penyu',kampung:'kampung',playground:'taman permainan',fruits:'buah-buahan',towers:'menara',
+pencil:'pensel',friend:'kawan',bubble:'buih',box:'kotak',Remove:'Buang',
+MORE:'LEBIH',FEWER:'KURANG',LONGER:'LEBIH PANJANG',LONGEST:'PALING PANJANG',SHORTER:'LEBIH PENDEK',SHORTEST:'PALING PENDEK',Big:'Besar',Small:'Kecil',
+/* title, sign in, players */
+'Learning games with Poton, the friendly alien genius. Numbers, letters, colours, shapes and more!':'Permainan belajar bersama Poton, alien genius yang peramah. Nombor, huruf, warna, bentuk dan banyak lagi!',
+'Play!':'Main!','Ages 2 to 6':'Umur 2 hingga 6','Parent sign in':'Log masuk ibu bapa',Email:'E-mel',Password:'Kata laluan','Remember me':'Ingat saya','Sign in':'Log masuk','Forgot password?':'Lupa kata laluan?','Try Stage 1 free':'Cuba Peringkat 1 percuma','Get Planet Poton · RM39':'Dapatkan Planet Poton · RM39','One payment, lifetime access, up to 5 children.':'Bayar sekali, akses seumur hidup, sehingga 5 orang anak.',
+'Demo mode: any email and password works. Nothing is sent or charged.':'Mod demo: mana-mana e-mel dan kata laluan boleh guna. Tiada apa dihantar atau dicaj.',
+'Create your password':'Cipta kata laluan anda',"You'll use your email and this password to sign in on any device.":'Anda akan guna e-mel dan kata laluan ini untuk log masuk di mana-mana peranti.','New password':'Kata laluan baru',Save:'Simpan',
+"Who's playing?":'Siapa yang mahu bermain?',Manage:'Urus',Done:'Siap','Parent corner':'Sudut ibu bapa','Sign out':'Log keluar','New player':'Pemain baru',"Child's first name or nickname":'Nama pertama atau nama panggilan anak','Pick a colour':'Pilih warna',Age:'Umur',Add:'Tambah',Cancel:'Batal','Only a first name or nickname is saved.':'Hanya nama pertama atau nama panggilan disimpan.',
+'Add child':'Tambah anak','Add your child':'Tambah anak anda','Sure?':'Pasti?','Could not remove.':'Tidak dapat buang.','Try again.':'Cuba lagi.','You can have up to 5 children.':'Anda boleh tambah sehingga 5 orang anak.','Could not add.':'Tidak dapat tambah.',
+'Signing in…':'Sedang log masuk…','Email or password is not right.':'E-mel atau kata laluan tidak betul.','Type your email first.':'Taip e-mel anda dulu.','Could not send.':'Tidak dapat hantar.','Try again later.':'Cuba lagi nanti.','Check your email for a reset link.':'Semak e-mel anda untuk pautan tetapan semula.','Saving…':'Sedang simpan…','Could not save.':'Tidak dapat simpan.','Use at least 6 characters.':'Guna sekurang-kurangnya 6 aksara.',
+'Unlock all of Planet Poton!':'Buka semua Planet Poton!','Help Poton bring every colour back to Rainbow Land.':'Bantu Poton bawa semua warna kembali ke Tanah Pelangi.','I already bought it · Sign in':'Saya sudah beli · Log masuk','Not now':'Bukan sekarang',
+"We couldn't find a purchase for this email yet. If you just paid, wait a minute, then sign out and sign in again.":'Kami belum jumpa pembelian untuk e-mel ini. Kalau anda baru bayar, tunggu seminit, kemudian log keluar dan log masuk semula.',
+'Every game and every level, for up to 5 children.':'Semua permainan dan semua tahap, untuk sehingga 5 orang anak.',
+/* hub */
+'Planet Poton':'Planet Poton','Where shall we go?':'Kita mahu ke mana?','Tap the shaking sign!':'Tekan papan tanda yang bergoyang!',Stickers:'Pelekat',"Poton's closet":'Almari Poton',Players:'Pemain','‹ Planet':'‹ Planet','‹ Players':'‹ Pemain','‹ Map':'‹ Peta','‹ Forest':'‹ Hutan','‹ Tables':'‹ Sifir',
+Meadow:'Padang',Village:'Kampung',Forest:'Hutan',Mountain:'Gunung','Coming soon':'Akan datang','coming soon':'akan datang','Little Explorers':'Peneroka Cilik','Big Explorers':'Peneroka Besar','Forest Explorers':'Peneroka Hutan','Number Quest':'Misi Nombor','Hear again':'Dengar lagi',
+'Rainbow Land':'Tanah Pelangi','Start over':'Mula semula','Tap again to clear':'Tekan lagi untuk padam',Next:'Seterusnya','Play again':'Main lagi',Map:'Peta',Tables:'Sifir',
+'Sticker book':'Buku pelekat','Tap a sticker to stick it on the picture. Drag it anywhere you like!':'Tekan pelekat untuk lekat atas gambar. Tarik ke mana-mana kamu suka!',Clear:'Padam','Tap again':'Tekan lagi','Finish a game to win its sticker. Get 3 stars, or play 3 times, to make it gold!':'Habiskan permainan untuk menang pelekatnya. Dapat 3 bintang, atau main 3 kali, untuk jadikan ia emas!','Gold!':'Emas!','Your stickers go here':'Pelekat kamu di sini',
+'For grown-ups':'Untuk orang dewasa',Enter:'Masuk','Not quite.':'Belum betul.',
+'Collect stars to unlock new outfits!':'Kumpul bintang untuk buka baju baru!',
+'Just Poton':'Poton Biasa','Party hat':'Topi parti','Leaf crown':'Mahkota daun','Royal crown':'Mahkota diraja',Headphones:'Fon kepala','Space helmet':'Topi angkasa','Cowboy hat':'Topi koboi','Star cap':'Topi bintang','Graduation cap':'Topi graduasi',
+/* parent corner */
+'stages done':'peringkat selesai','games played':'permainan dimainkan','Strong at:':'Kuat dalam:','Practise together:':'Berlatih bersama:','Up next:':'Seterusnya:','Not played yet':'Belum dimainkan','not yet':'belum',today:'hari ini',yesterday:'semalam','Tap again to reset':'Tekan lagi untuk set semula','Add a child first, then their progress shows here.':'Tambah anak dulu, kemudian kemajuan mereka akan keluar di sini.',
+/* number stages */
+'Count the Flowers':'Kira Bunga','Pop the Balloons':'Pecah Belon','Star Steps':'Tangga Bintang','Feed the Monster':'Suap Raksasa','Which Has More?':'Mana Lebih Banyak?','Ten Frame':'Bingkai Sepuluh','Shape Hunt':'Cari Bentuk','Memory Match':'Cari Pasangan','Big and Small':'Besar dan Kecil','Trace the Numbers':'Surih Nombor','Pattern Train':'Kereta Api Corak','Sort It Out':'Asingkan','Frog Hop':'Lompat Katak','Add the Apples':'Tambah Epal','Dice Roll':'Baling Dadu','Long and Short':'Panjang dan Pendek','Take Away':'Tolak','Race Day':'Hari Lumba','Bubble Bath':'Mandi Buih','Gloomy Cloud':'Awan Muram','Trace the Letters':'Surih Huruf',
+"Let's count the flowers! Tap each one to count.":'Jom kira bunga! Tekan setiap satu untuk kira.','Counting 1 to 10':'Mengira 1 hingga 10','Count everyday things together: stairs, buttons, grapes.':'Kira benda harian bersama: anak tangga, butang, buah anggur.',
+'Pop the balloon with the number I say!':'Pecahkan belon dengan nombor yang saya sebut!','Recognising numbers 1 to 10':'Mengenal nombor 1 hingga 10','Spot numbers on signs, lifts, clocks and car plates.':'Cari nombor pada papan tanda, lif, jam dan nombor plat kereta.',
+'Tap the stars in number order.':'Tekan bintang ikut susunan nombor.','Number order':'Susunan nombor','Count up and down together while climbing stairs.':'Kira naik dan turun bersama semasa panjat tangga.',
+'This monster is hungry!':'Raksasa ini lapar!','Counting out a number':'Mengira ikut bilangan','Ask your child to hand you exactly 4 spoons, 3 socks, and so on.':'Minta anak beri tepat 4 sudu, 3 stokin, dan seterusnya.',
+'Look at the two islands.':'Lihat dua pulau ini.','More and fewer':'Lebih dan kurang','Share snacks onto two plates and ask which has more.':'Bahagikan snek ke dua pinggan dan tanya mana lebih banyak.',
+'This is a ten frame. It has ten boxes.':'Ini bingkai sepuluh. Ada sepuluh kotak di dalamnya.','Number bonds to 10':'Pasangan nombor hingga 10','Use an egg tray: fill some cups and ask how many more make ten.':'Guna bekas telur: isi beberapa lubang dan tanya berapa lagi untuk jadi sepuluh.',
+"Let's go on a shape hunt!":'Jom cari bentuk!','Naming shapes':'Menamakan bentuk','Hunt for circles, squares and triangles around the house.':'Cari bulatan, segi empat sama dan segi tiga di sekeliling rumah.',
+"Let's play a memory game!":'Jom main permainan ingatan!','Matching numbers to amounts':'Memadankan nombor dengan bilangan','Play snap with number cards and dot cards.':'Main padan kad nombor dengan kad titik.',
+"Let's look at big and small things.":'Jom lihat benda besar dan kecil.','Comparing size':'Membanding saiz','Line up shoes or toys from smallest to biggest.':'Susun kasut atau mainan dari paling kecil ke paling besar.',
+"Let's practise writing numbers!":'Jom berlatih tulis nombor!','Writing numbers 0 to 9':'Menulis nombor 0 hingga 9','Draw numbers in sand, rice or with a wet finger on a table.':'Lukis nombor atas pasir, beras atau dengan jari basah atas meja.',
+'All aboard the pattern train!':'Jom naik kereta api corak!',Patterns:'Corak','Make patterns with spoons, blocks or claps: clap, stomp, clap, stomp.':'Buat corak dengan sudu, blok atau tepukan: tepuk, hentak, tepuk, hentak.',
+'Time to tidy up!':'Masa untuk mengemas!','Sorting and grouping':'Mengasing dan mengumpul','Sort laundry by colour or toys by type together.':'Asingkan baju ikut warna atau mainan ikut jenis bersama-sama.',
+'Hop along the number line!':'Lompat sepanjang garis nombor!','Before, after and counting on':'Sebelum, selepas dan kira terus','Play hopscotch and call out the numbers you land on.':'Main ting-ting dan sebut nombor tempat kamu mendarat.',
+"Let's add! Count all the apples.":'Jom tambah! Kira semua epal.','Adding within 10':'Tambah dalam lingkungan 10','Use toys: two cars, then three more cars. How many now?':'Guna mainan: dua kereta, kemudian tiga kereta lagi. Berapa sekarang?',
+"Let's roll the dice!":'Jom baling dadu!','Counting dots and adding':'Mengira titik dan menambah','Play a board game with dice and count the dots together.':'Main permainan papan dengan dadu dan kira titik bersama.',
+"Let's measure some pencils!":'Jom ukur pensel!','Comparing and measuring length':'Membanding dan mengukur panjang','Measure a table with spoons or hand spans.':'Ukur meja dengan sudu atau jengkal tangan.',
+"Some friends are going home. Let's see who stays!":'Ada kawan yang mahu pulang. Jom lihat siapa yang tinggal!','Taking away within 10':'Tolak dalam lingkungan 10','Eat snacks one at a time and count how many are left.':'Makan snek satu-satu dan kira berapa yang tinggal.',
+"It's race day! The finish line is on the right.":'Hari perlumbaan! Garisan penamat di sebelah kanan.','First, second, third':'Pertama, kedua, ketiga','Line up toys for a race and ask who is first, second and third.':'Susun mainan untuk berlumba dan tanya siapa pertama, kedua dan ketiga.',
+'Bubble time!':'Masa buih!','Counting and taking away':'Mengira dan menolak','Blow bubbles and count how many you pop.':'Tiup buih dan kira berapa yang kamu pecahkan.',
+'The Gloomy Cloud is here! Answer right to paint it with rainbows!':'Awan Muram sudah datang! Jawab dengan betul untuk mewarnakannya dengan pelangi!','Mixed review':'Ulang kaji campuran','Mix all the skills in short, playful chats.':'Campurkan semua kemahiran dalam sembang pendek yang seronok.',
+"Let's practise writing letters!":'Jom berlatih tulis huruf!','Writing letters A to Z':'Menulis huruf A hingga Z','Draw letters in sand or on a foggy window, and say each letter name.':'Lukis huruf atas pasir atau tingkap berkabus, dan sebut nama setiap huruf.',
+/* number game lines */
+'Correct! Genius!':'Betul! Genius!','Amazing!':'Hebat!','So smart!':'Pandainya!','Perfect!':'Sempurna!','Great job!':'Bagus!','Wonderful!':'Syabas!',
+'Hmm, try again!':'Hmm, cuba lagi!','So close! Try again.':'Hampir betul! Cuba sekali lagi.',"That's okay, count again.":'Tidak mengapa, kira semula.',
+'Oops! Try again, Poton!':'Alamak! Cuba lagi, Poton!','Rainbow splash!':'Simbah pelangi!','The cloud is happy now!':'Awan sudah gembira!','You did it! Rainbow Land is bright again!':'Kamu berjaya! Tanah Pelangi ceria semula!',
+'New sticker!':'Pelekat baru!','Gold sticker!':'Pelekat emas!','You won a prize!':'Kamu menang hadiah!',
+'Tap the flowers to count':'Tekan bunga untuk kira','How many flowers are there?':'Ada berapa bunga?','Start from one, then keep going.':'Mula dari satu, kemudian teruskan.',
+'Which island has more friends?':'Pulau mana yang lebih ramai kawan?','Which island has fewer friends?':'Pulau mana yang kurang kawan?','How many?':'Berapa semuanya?','How many are left?':'Berapa yang tinggal?',
+'What comes next on the train?':'Apa yang seterusnya atas kereta api?','Too many! Tap me to spit some out.':'Terlalu banyak! Tekan saya untuk luahkan semula.','Then tap Done.':'Kemudian tekan Siap.','Eaten:':'Dimakan:','Done!':'Siap!',
+'How many more to make ten?':'Berapa lagi untuk jadi sepuluh?','Find the pairs! Match each number with its apples.':'Cari pasangan! Padankan setiap nombor dengan epalnya.',
+'Tap the biggest one!':'Tekan yang paling besar!','Tap the smallest one!':'Tekan yang paling kecil!','Tap them from smallest to biggest.':'Tekan dari yang paling kecil ke paling besar.','Start at the yellow dot':'Mula di titik kuning',
+'Red apples in the red basket, green apples in the green basket!':'Epal merah dalam bakul merah, epal hijau dalam bakul hijau!','Big flowers in one basket, small flowers in the other!':'Bunga besar dalam satu bakul, bunga kecil dalam bakul lagi satu!',
+'What number comes next?':'Nombor apa selepas itu?','What number comes just before?':'Nombor apa sebelum itu?','Where does it land?':'Di mana katak mendarat?',
+'Roll!':'Baling!','How many dots altogether?':'Berapa titik semuanya?','How many dots?':'Berapa titik?','Tap Roll to roll the dice!':'Tekan Baling untuk baling dadu!',
+'Which pencil is the longest?':'Pensel mana paling panjang?','Which pencil is longer?':'Pensel mana lebih panjang?','Which pencil is the shortest?':'Pensel mana paling pendek?','Which pencil is shorter?':'Pensel mana lebih pendek?','How many blocks long is the pencil?':'Berapa blok panjang pensel itu?',
+'The finish line is on the right →':'Garisan penamat di sebelah kanan →','How many bubbles are left?':'Berapa buih yang tinggal?',
+/* little explorers */
+'ABC 123':'ABC 123','Colour Pop':'Belon Warna','Shape Puzzle':'Teka-teki Bentuk','Animal Friends':'Kawan Haiwan','Peekaboo Poton':'Cak Cak Poton','Count to 3':'Kira hingga 3',Colouring:'Mewarna','Music Pads':'Pad Muzik','Colour Studio':'Studio Warna',
+"Let's learn letters and numbers!":'Jom belajar huruf dan nombor!','Letters A to Z and numbers 1 to 10':'Huruf A hingga Z dan nombor 1 hingga 10','Point out letters on signs, cereal boxes and books.':'Tunjuk huruf pada papan tanda, kotak bijirin dan buku.',
+"Let's pop some balloons!":'Jom pecahkan belon!','Naming colours':'Menamakan warna','Play "I spy something red" around the house.':'Main "Saya nampak sesuatu warna merah" di sekeliling rumah.',
+"Let's fit the shapes in their holes!":'Jom masukkan bentuk dalam lubangnya!','Matching shapes':'Memadankan bentuk','Use shape sorter toys or cut shapes from paper.':'Guna mainan susun bentuk atau gunting bentuk dari kertas.',
+"Let's meet some animal friends!":'Jom jumpa kawan-kawan haiwan!','Animal names and sounds':'Nama dan bunyi haiwan','Make animal sounds together and read animal books.':'Buat bunyi haiwan bersama dan baca buku haiwan.',
+"Let's play hide and seek!":'Jom main sorok-sorok!','Looking and remembering':'Melihat dan mengingat','Hide a toy under a cup and let your child find it.':'Sorok mainan bawah cawan dan biar anak cari.',
+"Let's count together!":'Jom kira sama-sama!','Counting 1 to 3':'Mengira 1 hingga 3','Count fingers, toes and snacks: one, two, three!':'Kira jari tangan, jari kaki dan snek: satu, dua, tiga!',
+"Let's colour a picture!":'Jom warnakan gambar!','Colours and hand control':'Warna dan kawalan tangan','Give chunky crayons and let your child scribble freely.':'Beri krayon besar dan biar anak conteng sesuka hati.',
+"Let's make music!":'Jom buat muzik!','Sound, rhythm and cause and effect':'Bunyi, rentak dan sebab-akibat','Clap and sing simple songs together.':'Tepuk tangan dan nyanyi lagu mudah bersama.',
+'Welcome to the colour studio!':'Selamat datang ke studio warna!','Colours, detail and hand control':'Warna, perincian dan kawalan tangan','Colour a picture together and talk about the colours you pick.':'Warnakan gambar bersama dan bual tentang warna yang dipilih.',
+'Oops! Try again.':'Alamak! Cuba lagi.','Let’s try another one!':'Jom cuba yang lain!','Almost!':'Hampir!','Great playing!':'Pandai bermain!','You did it!':'Kamu berjaya!','Hooray!':'Hore!','Well done!':'Syabas!',
+'Drag each shape into its hole!':'Tarik setiap bentuk ke dalam lubangnya!','I am here!':'Saya di sini!','Where is Poton?':'Mana Poton?','Peekaboo!':'Cak!','Not here!':'Bukan di sini!','Tap each one to count':'Tekan setiap satu untuk kira',"Let's count!":'Jom kira!',
+"I'm done!":'Sudah siap!',Pictures:'Gambar','Pick a picture to colour!':'Pilih gambar untuk diwarnakan!','Beautiful! What a lovely picture!':'Cantiknya! Indah sungguh gambar ini!','Pick a colour, then tap the picture to colour it!':'Pilih warna, kemudian tekan gambar untuk warnakan!','You are a music star!':'Kamu bintang muzik!','Tap the pads to make music!':'Tekan pad untuk buat muzik!',
+/* forest: times tables */
+'Times Tables':'Sifir Darab',Divide:'Bahagi','Speed Run':'Lumba Laju',Skip:'Langkau','Watch again':'Lihat lagi',Practise:'Berlatih','Now you try!':'Sekarang kamu cuba!','Yes!':'Ya!','Correct!':'Betul!','Great!':'Hebat!','You got it!':'Kamu dapat!',
+'Ready?':'Sedia?','Answer as many as you can in one minute':'Jawab seberapa banyak yang boleh dalam satu minit','Answer as many as you can in one minute.':'Jawab seberapa banyak yang boleh dalam satu minit.','Ready, go!':'Sedia, mula!','Go, go, go!':'Cepat, cepat, cepat!','New best score!':'Markah terbaik baru!',"Time's up!":'Masa tamat!',
+'Finish one table first, then try the Speed Run!':'Habiskan satu sifir dulu, kemudian cuba Lumba Laju!','Dividing is times tables backwards.':'Bahagi ialah sifir darab secara terbalik.',
+'There is just one moon.':'Bulan ada satu sahaja.','Cherries come in twos.':'Buah ceri datang berpasangan.','This ice cream has three scoops.':'Aiskrim ini ada tiga skop.','A lucky clover has four leaves.':'Daun semanggi bertuah ada empat helai.','A starfish has five arms.':'Tapak sulaiman ada lima lengan.','A dice has six dots.':'Dadu ada enam titik.','A rainbow has seven colours.':'Pelangi ada tujuh warna.','An octopus has eight legs.':'Sotong kurita ada lapan kaki.','This box has nine chocolates.':'Kotak ini ada sembilan coklat.','There are ten bowling pins.':'Ada sepuluh pin boling.','This caterpillar has eleven parts.':'Beluncas ini ada sebelas bahagian.','An egg box holds twelve eggs.':'Kotak telur ini memuatkan dua belas biji telur.',
+'Any number times 1 stays the same!':'Apa-apa nombor darab 1 kekal sama!','Times 2 is just doubling. Every answer is even.':'Darab 2 maksudnya gandakan. Semua jawapan nombor genap.','Count up in threes: 3, 6, 9, 12.':'Kira tiga-tiga: 3, 6, 9, 12.','Times 4 is double, then double again.':'Darab 4 ialah gandakan, kemudian gandakan lagi.','Times 5 answers always end in 5 or 0.':'Jawapan darab 5 sentiasa berakhir dengan 5 atau 0.','Times 6 is times 3, then double it.':'Darab 6 ialah darab 3, kemudian gandakan.','Remember 5, 6, 7, 8: 56 is 7 times 8!':'Ingat 5, 6, 7, 8: 56 ialah 7 darab 8!','Times 8 is double, double, then double again.':'Darab 8 ialah gandakan, gandakan, kemudian gandakan lagi.','In the 9 times table, the digits add up to 9: 18, 27, 36.':'Dalam sifir 9, digitnya kalau dicampur jadi 9: 18, 27, 36.','Times 10: just put a zero on the end!':'Darab 10: letak kosong di hujung sahaja!','Times 11 up to 9: write the number twice, like 22, 33, 44.':'Darab 11 hingga 9: tulis nombor itu dua kali, macam 22, 33, 44.','Times 12 is times 10 plus times 2: 12 × 3 is 30 + 6.':'Darab 12 ialah darab 10 tambah darab 2: 12 × 3 ialah 30 + 6.'
+};
+for(var k in NUM)D[k]=NUM[k];for(var sn in SND){D[sn.charAt(0).toUpperCase()+sn.slice(1)]=SND[sn].charAt(0).toUpperCase()+SND[sn].slice(1)}for(var o in ORDW)D[o]=ORDW[o];
+function cap(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s}
+function N(w){var l=(w||'').toLowerCase();if(NUM[l]===undefined)return w;return w.charAt(0)!==l.charAt(0)?cap(NUM[l]):NUM[l]}
+function O(w){var l=(w||'').toLowerCase();return OBJ[l]||D[l]||w}
+function Pl(w){var l=(w||'').toLowerCase();return O(l.replace(/s$/,''))}
+function T(w){var r=tr1(w);return r==null?w:r}
+var R=[
+[/^([^.!?]+), locked$/,function(m,a){return T(a)+', berkunci'}],
+[/^(\d+) times (\d+) is (\d+)$/,'$1 darab $2 ialah $3'],[/^(\d+) divided by (\d+) is (\d+)$/,'$1 bahagi $2 ialah $3'],[/^(\d+) times (\d+)$/,'$1 darab $2'],[/^(\d+) divided by (\d+)$/,'$1 bahagi $2'],
+[/^([^.!?]+), so ([^.!?]+)$/,function(m,a,b){return T(a)+', jadi '+T(b)}],
+[/^Let's count in (\w+)$/,function(m,a){var n=N(PLUR[a]||a);return 'Jom kira '+n+'-'+n}],[/^Count in (\w+)$/,function(m,a){var n=N(PLUR[a]||a);return 'Kira '+n+'-'+n}],
+[/^Let's share into groups of (\w+)$/,function(m,a){return 'Jom bahagi kepada kumpulan '+N(a)}],[/^How many groups of (\w+) make (\d+)$/,function(m,a,b){return 'Berapa kumpulan '+N(a)+' untuk jadi '+b}],
+[/^Times table of (\d+) done$/,'Sifir $1 selesai'],[/^Divide by (\d+) done$/,'Bahagi dengan $1 selesai'],[/^Times table of (\d+)$/,'Sifir $1'],[/^Divide by (\d+)$/,'Bahagi dengan $1'],[/^Times (\d+)$/,'Sifir $1'],[/^Speed Run (.)$/,'Lumba Laju $1'],
+[/^Your best: (\d+) right in one minute$/,'Terbaik kamu: $1 betul dalam satu minit'],[/^(\d+) right in one minute$/,'$1 betul dalam satu minit'],[/^(\d+) right, your old best was (\d+)$/,'$1 betul, terbaik lama kamu $2'],
+[/^Find (?:the )?number (\w+)$/,function(m,a){return 'Cari nombor '+N(a)}],[/^Find the letter (\w)$/,'Cari huruf $1'],[/^Find the (\w+)$/,function(m,a){return 'Cari '+O(a)}],
+[/^Start from (\w+), then keep going$/,function(m,a){return 'Mula dari '+N(a)+', kemudian teruskan'}],[/^(\w+) plus (\w+)$/,function(m,a,b){return N(a)+' tambah '+N(b)}],
+[/^([^.!?]+) complete$/,function(m,a){return T(a)+' selesai'}],[/^New outfit: ([^.!?]+)$/,function(m,a){return 'Baju baru: '+T(a)}],
+[/^Tap the (\w+)s to count$/,function(m,a){return 'Tekan '+O(a)+' untuk kira'}],[/^How many (\w+)s can you see$/,function(m,a){return 'Berapa '+O(a)+' yang kamu nampak'}],[/^How many (flowers|apples|friends|stars|balloons)$/,function(m,a){return a==='friends'?'Ada berapa orang kawan':'Ada berapa '+Pl(a)}],
+[/^Feed me (\w+) cookies?$/,function(m,a){return 'Suap saya '+N(a)+' biskut'}],[/^Put (\w+) counters in the ten frame, then tap Done$/,function(m,a){return 'Letak '+N(a)+' penanda dalam bingkai sepuluh, kemudian tekan Siap'}],
+[/^Trace the number (\w+) with your finger$/,function(m,a){return 'Surih nombor '+N(a)+' dengan jari kamu'}],[/^Trace the letter (\w)$/,'Surih huruf $1'],
+[/^Sort the shapes: (\w+)s and (\w+)s$/,function(m,a,b){return 'Asingkan bentuk: '+O(a)+' dan '+O(b)}],
+[/^The frog is on (\w+)$/,function(m,a){return 'Katak berada di nombor '+N(a)}],[/^It hops (\w+) more$/,function(m,a){return 'Katak melompat '+N(a)+' lagi'}],
+[/^Tap the (\w+) friend in the race$/,function(m,a){return 'Tekan kawan yang '+(ORDW[a]||a)+' dalam perlumbaan'}],
+[/^Pop (\w+) bubbles$/,function(m,a){return 'Pecahkan '+N(a)+' buih'}],[/^There are (\w+) bubbles$/,function(m,a){return 'Ada '+N(a)+' buih'}],[/^Pop (\w+)$/,function(m,a){return 'Pecahkan '+N(a)}],
+[/^(\w+) friends are playing$/,function(m,a){return cap(N(a))+' orang kawan sedang bermain'}],[/^(\w+) go(?:es)? home$/,function(m,a){return cap(N(a))+' orang pulang ke rumah'}],
+[/^This is ([^.!?]+)$/,function(m,a){return NUM[a.toLowerCase()]!==undefined?'Ini nombor '+N(a):/^[A-Z]$/.test(a)?'Ini huruf '+a:'Ini '+O(a)}],[/^(\w) is for ([^.!?]+)$/,'$1 untuk $2'],
+[/^Pop the ([^.!?]+) balloons$/,function(m,a){return 'Pecahkan belon '+O(a)}],[/^That one is ([^.!?]+)$/,function(m,a){return 'Yang itu warna '+O(a)}],[/^([^.!?]+) balloon$/,function(m,a){return 'belon '+O(a)}],
+[/^The (\w+) says ([^.!?]+)$/,function(m,a,b){return cap(O(a))+' berbunyi '+(SND[b.toLowerCase()]||b)}],[/^That's the (\w+)$/,function(m,a){return 'Itu '+O(a)}],[/^Where is the (\w+)$/,function(m,a){return 'Mana '+O(a)}],
+[/^The (\w+) is coming soon$/,function(m,a){return T(a)+' akan dibuka tidak lama lagi'}],[/^([^.!?]+)'s Planet$/,'Planet $1'],[/^Number Quest (\d)$/,'Misi Nombor $1'],
+[/^You have ★ (\d+)$/,'Kamu ada ★ $1'],[/^★ (\d+) needed$/,'★ $1 diperlukan'],[/^What is ([^.!?]+)$/,'Berapa $1'],[/^Age (\d+)$/,'Umur $1'],[/^Played (\d+)×$/,'Dimainkan $1×'],[/^(\d+)% correct$/,'$1% betul'],[/^(\d+) days ago$/,'$1 hari lalu'],[/^of (\d+) stars$/,'daripada $1 bintang'],
+[/^([^.!?]+) \((\d+)% correct\)$/,function(m,a,b){return T(a)+' ('+b+'% betul)'}],[/^Reset ([^.!?]+)'s progress$/,'Set semula kemajuan $1'],[/^([^.!?]+), locked$/,function(m,a){return T(a)+', berkunci'}],
+[/^([Aa])ges (\d+) to (\d+)$/,function(m,a,b,c){return (a==='A'?'Umur ':'umur ')+b+' hingga '+c}],[/^Year (\d+) to (\d+)$/,'Tahun $1 hingga $2'],[/^Colour (\d+)$/,'Warna $1'],[/^note (\d+)$/,'nota $1']
+];
+function rules(x){for(var i=0;i<R.length;i++){var m=x.match(R[i][0]);if(m)return x.replace(R[i][0],R[i][1])}return null}
+function tr1(x){
+ if(!x)return null;if(D.hasOwnProperty(x))return D[x];
+ var r=rules(x);if(r!=null)return r;
+ var pm=x.match(/^(.*?)([.!?…:]+)$/);if(pm&&pm[1]){var c=pm[1];if(D.hasOwnProperty(c))return D[c]+pm[2];r=rules(c);if(r!=null)return r+pm[2];
+  var lc=c.charAt(0).toLowerCase()+c.slice(1);if(lc!==c&&D.hasOwnProperty(lc))return cap(D[lc])+pm[2]}
+ var l2=x.charAt(0).toLowerCase()+x.slice(1);if(l2!==x&&D.hasOwnProperty(l2))return cap(D[l2]);
+ return null}
+function trCore(s){
+ var r=tr1(s);if(r!=null)return r;
+ var parts=s.match(/[^.!?]+[.!?]+["”]?|[^.!?]+$/g);
+ if(parts&&parts.length>1){parts=parts.map(function(p){return p.trim()});var out=[],i=0,hit=false;
+  while(i<parts.length){var done=false;for(var j=parts.length;j>i;j--){var c=parts.slice(i,j).join(' '),t=tr1(c);if(t!=null){out.push(t);i=j;hit=true;done=true;break}}if(!done){out.push(parts[i]);i++}}
+  if(hit)return out.join(' ')}
+ var seps=[' · ',', '];for(var q=0;q<seps.length;q++){if(s.indexOf(seps[q])>-1&&(q===0||!/[.!?]/.test(s))){var bits=s.split(seps[q]),any=false;bits=bits.map(function(b){var t=b?trCore(b):b;if(t!==b)any=true;return t});if(any)return bits.join(seps[q])}}
+ return s}
+window.TR=function(s){if(window.LANG!=='ms'||s==null)return s;s=String(s);var m=s.match(/^(\s*)([\s\S]*?)(\s*)$/);if(!m[2])return s;var t=trCore(m[2]);return t===m[2]?s:m[1]+t+m[3]};
+
+/* translate the page as it changes */
+var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,svg:1,SVG:1};
+function txt(n){var p=n.parentNode;if(!p||SKIP[p.nodeName])return;if(n.__tr!==undefined&&n.data===n.__tr)return;n.__en=n.data;n.__tr=undefined;if(window.LANG==='ms'){var t=TR(n.data);if(t!==n.data){n.__tr=t;n.data=t}}}
+function att(el){var v=el.getAttribute('aria-label');if(v==null)return;if(el.__trA!==undefined&&v===el.__trA)return;el.__enA=v;el.__trA=undefined;if(window.LANG==='ms'){var t=TR(v);if(t!==v){el.__trA=t;el.setAttribute('aria-label',t)}}}
+function walk(root){if(root.nodeType===3)return txt(root);if(root.nodeType!==1||SKIP[root.nodeName]||root.hasAttribute('data-notr'))return;att(root);var c=root.firstChild;while(c){var nx=c.nextSibling;walk(c);c=nx}}
+function undo(root){if(root.nodeType===3){if(root.__tr!==undefined&&root.data===root.__tr){root.__tr=undefined;root.data=root.__en}return}if(root.nodeType!==1||SKIP[root.nodeName])return;if(root.__trA!==undefined&&root.getAttribute('aria-label')===root.__trA){root.__trA=undefined;root.setAttribute('aria-label',root.__enA)}var c=root.firstChild;while(c){undo(c);c=c.nextSibling}}
+var mo=new MutationObserver(function(list){for(var i=0;i<list.length;i++){var r=list[i];if(r.type==='characterData')txt(r.target);else if(r.type==='attributes')att(r.target);else for(var j=0;j<r.addedNodes.length;j++){var n=r.addedNodes[j];var p=n.parentNode;if(n.nodeType===3||!p||!p.closest||!p.closest('svg,[data-notr]'))walk(n)}}});
+function paintBtns(){document.querySelectorAll('.langb span').forEach(function(s){s.classList.toggle('on',s.dataset.l===window.LANG)});document.documentElement.lang=window.LANG==='ms'?'ms':'en'}
+window.setLang=function(l){if(l===window.LANG)return;window.LANG=l;try{localStorage.setItem('pp-lang',l)}catch(e){}var app=document.getElementById('app');if(l==='ms')walk(app);else undo(app);paintBtns();if(window.__pickVoice)window.__pickVoice();try{speechSynthesis.cancel()}catch(e){}};
+window.initLang=function(){var app=document.getElementById('app');document.querySelectorAll('.langb').forEach(function(b){b.onclick=function(){window.setLang(window.LANG==='ms'?'en':'ms')}});paintBtns();walk(app);mo.observe(app,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-label']})};
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 {
@@ -892,12 +1064,12 @@ document.addEventListener('visibilitychange',()=>{if(ac)music()});
 /* ---------- Voice ---------- */
 let voice=null,lastQ='';
 const CUTE=[/aria/i,/jenny/i,/ana\b/i,/samantha/i,/google us english/i,/google uk english female/i,/karen/i,/tessa/i,/moira/i,/zira/i,/female/i];
-function pickVoice(){try{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));voice=null;for(const r of CUTE){voice=v.find(x=>r.test(x.name)&&/enhanced|premium|natural|neural/i.test(x.name))||v.find(x=>r.test(x.name));if(voice)break}voice=voice||v[0]||null}catch(e){}}
-try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function pickVoice(){try{if(window.LANG==='ms'){const a=speechSynthesis.getVoices(),ms=a.filter(x=>/^ms/i.test(x.lang.replace('_','-'))),my=ms.filter(x=>/my$/i.test(x.lang.replace('_','-'))),pool=my.length?my:ms,good=x=>/enhanced|premium|natural|neural|online|amira|yasmin|google/i.test(x.name);voice=pool.find(x=>good(x)&&/f(emale)?\b|amira|yasmin|wanita/i.test(x.name))||pool.find(good)||pool.find(x=>x.localService)||pool[0]||a.find(x=>/^id/i.test(x.lang))||null;return}const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));voice=null;for(const r of CUTE){voice=v.find(x=>r.test(x.name)&&/enhanced|premium|natural|neural/i.test(x.name))||v.find(x=>r.test(x.name));if(voice)break}voice=voice||v[0]||null}catch(e){}}
+window.__pickVoice=pickVoice;try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
 let talking=false,talkUntil=0,talkTok=0;
 function whenQuiet(fn,gap=350){const go=()=>{if(talking&&Date.now()<talkUntil)return setTimeout(go,150);setTimeout(fn,gap)};go()}
-function speak(t){if(!save.sound){talking=false;return}try{speechSynthesis.cancel();const tok=++talkTok;talking=true;talkUntil=Date.now()+1500+t.split(/\s+/).length*480;const u=new SpeechSynthesisUtterance(t);u.onend=u.onerror=()=>{if(tok===talkTok)talking=false};u.lang=voice?voice.lang:'en-US';if(voice)u.voice=voice;u.rate=1.12;u.pitch=2;u.volume=1;speechSynthesis.speak(u)}catch(e){talking=false}}
-function say(t,pose){setPose($('#ptp'),pose||'point');$('#bubble').textContent=t;const p=$('#pbub');p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop');sfx.chirp();if(save.sound){talking=true;talkUntil=Date.now()+1800+t.split(/\s+/).length*480}setTimeout(()=>speak(t),260)}
+function speak(t){t=TR(t);if(!save.sound){talking=false;return}try{speechSynthesis.cancel();const tok=++talkTok;talking=true;talkUntil=Date.now()+1500+t.split(/\s+/).length*480;const u=new SpeechSynthesisUtterance(t);u.onend=u.onerror=()=>{if(tok===talkTok)talking=false};u.lang=voice?voice.lang:(window.LANG==='ms'?'ms-MY':'en-US');if(voice)u.voice=voice;u.rate=1.12;u.pitch=2;u.volume=1;speechSynthesis.speak(u)}catch(e){talking=false}}
+function say(t,pose){t=TR(t);setPose($('#ptp'),pose||'point');$('#bubble').textContent=t;const p=$('#pbub');p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop');sfx.chirp();if(save.sound){talking=true;talkUntil=Date.now()+1800+t.split(/\s+/).length*480}setTimeout(()=>speak(t),260)}
 function ask(q){lastQ=q;const intro=S.tod?TOD[S.tod].intro:STAGES[S.st].intro;S.round===0&&!S.introDone?(S.introDone=true,say(intro+' '+q,'read')):say(q)}
 
 function toggles(){document.querySelectorAll('.snd').forEach(b=>b.classList.toggle('off',!save.sound));document.querySelectorAll('.mus').forEach(b=>b.classList.toggle('off',!save.music))}
@@ -930,7 +1102,7 @@ const sb=(CONFIG.SUPABASE_URL&&window.supabase)?window.supabase.createClient(CON
 const startHash=location.hash;
 {const em=lsGetEarly('pnq-email');if(em)$('#em').value=em;let alive=null;try{alive=sessionStorage.getItem('pnq-alive')}catch(e){}
  if(lsGetEarly('pnq-remember')==='0'&&!alive)sb.auth.signOut()}
-if(sb.demo){const n=document.createElement('p');n.className='small';n.textContent='Demo mode: any email and password works. Nothing is sent or charged.';$('#loginf').appendChild(n)}
+if(sb.demo){$('#pw').required=false;const n=document.createElement('p');n.className='small';n.textContent='Demo mode: any email and password works. Nothing is sent or charged.';$('#loginf').appendChild(n)}
 let mode='guest',full=false,player=null,kids=[],pickColor=0,pickAge=4;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.querySelectorAll('.buylink').forEach(a=>{if(CONFIG.BUY_URL)a.href=CONFIG.BUY_URL;else a.style.display='none'});
@@ -1045,8 +1217,8 @@ $('#pt').onclick=()=>{if(lastQ)say(lastQ)};
 
 
 /* ---------- New stages: shapes, patterns, take away ---------- */
-const SHAPES={circle:'<circle cx="30" cy="30" r="24"/>',square:'<rect x="8" y="8" width="44" height="44" rx="4"/>',triangle:'<path d="M30 5 L56 52 H4 Z" stroke-linejoin="round"/>',rectangle:'<rect x="3" y="15" width="54" height="30" rx="4"/>',star:'<path d="M30 3 L37 22 L57 22 L41 34 L47 54 L30 42 L13 54 L19 34 L3 22 L23 22 Z" stroke-linejoin="round"/>',heart:'<path d="M30 54 C6 38 2 24 10 14 C18 5 28 9 30 17 C32 9 42 5 50 14 C58 24 54 38 30 54 Z"/>'};
-const SHN=Object.keys(SHAPES);
+const SHAPES={circle:'<circle cx="30" cy="30" r="24"/>',square:'<rect x="8" y="8" width="44" height="44" rx="4"/>',triangle:'<path d="M30 5 L56 52 H4 Z" stroke-linejoin="round"/>',rectangle:'<rect x="3" y="15" width="54" height="30" rx="4"/>',star:'<path d="M30 3 L37 22 L57 22 L41 34 L47 54 L30 42 L13 54 L19 34 L3 22 L23 22 Z" stroke-linejoin="round"/>',heart:'<path d="M30 54 C6 38 2 24 10 14 C18 5 28 9 30 17 C32 9 42 5 50 14 C58 24 54 38 30 54 Z"/>',oval:'<ellipse cx="30" cy="30" rx="17" ry="26"/>',diamond:'<path d="M30 3 L54 30 L30 57 L6 30 Z" stroke-linejoin="round"/>',pentagon:'<path d="M30 5 L55.7 23.7 L45.9 53.8 H14.1 L4.3 23.7 Z" stroke-linejoin="round"/>',hexagon:'<path d="M16.5 6.6 H43.5 L57 30 L43.5 53.4 H16.5 L3 30 Z" stroke-linejoin="round"/>',moon:'<path d="M40 5 A25 25 0 1 0 40 55 A42 42 0 0 1 40 5 Z" stroke-linejoin="round"/>',semicircle:'<path d="M3 44 A27 27 0 0 1 57 44 Z" stroke-linejoin="round"/>'};
+const SHN=['circle','square','triangle','rectangle','star','heart'];
 const shp=(n,c)=>`<svg class="shp" viewBox="0 0 60 60"><g fill="${c}" stroke="#3e3a48" stroke-width="3">${SHAPES[n]}</g></svg>`;
 function shapes(d=S.round){
  if(d<3){const pool=d<1?['circle','square','triangle']:SHN,t=pick(pool),set=new Set([t]);while(set.size<(d<1?3:4))set.add(pick(SHN));
@@ -1496,8 +1668,8 @@ function colour(){const names=Object.keys(TCOL),t=pick(names),others=shuffle(nam
  T.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{if(S.lock||b.classList.contains('pop'))return;if(b.dataset.c===t){b.classList.add('pop');sfx.pop();left--;speak(cap(t)+'!');if(!left){S.lock=true;setTimeout(()=>tgood(),400)}}else{sfx.soft();speak('That one is '+b.dataset.c+'.')}});
  ask(`Pop the ${t} balloons!`)}
 /* Shape Puzzle */
-function puzzle(){const sh=shuffle(['circle','square','triangle','star','heart']).slice(0,3),cols=shuffle(COL.slice());let left=3,sel=null;
- T.innerHTML=`<div class="holes">${sh.map(n=>`<div class="hole" data-n="${n}"><svg class="shp" viewBox="0 0 60 60"><g fill="#efedf6" stroke="#b9b4c8" stroke-width="3" stroke-dasharray="5 4">${SHAPES[n]}</g></svg></div>`).join('')}</div><div class="tray2 pieces">${shuffle(sh.slice()).map(n=>`<span class="item piece" data-n="${n}">${shp(n,cols[sh.indexOf(n)])}</span>`).join('')}</div>`;
+function puzzle(){const sh=shuffle(Object.keys(SHAPES)).slice(0,6),cols=shuffle(COL.slice());let left=6,sel=null;
+ T.innerHTML=`<div class="holes six">${sh.map(n=>`<div class="hole" data-n="${n}"><svg class="shp" viewBox="0 0 60 60"><g fill="#efedf6" stroke="#b9b4c8" stroke-width="3" stroke-dasharray="5 4">${SHAPES[n]}</g></svg></div>`).join('')}</div><div class="tray2 pieces six">${shuffle(sh.slice()).map(n=>`<span class="item piece" data-n="${n}">${shp(n,cols[sh.indexOf(n)])}</span>`).join('')}</div>`;
  const holes=[...T.querySelectorAll('.hole')];
  const place=(p,h)=>{if(S.lock)return;if(p.dataset.n!==h.dataset.n){tbad(p,null);return}h.innerHTML=p.innerHTML;h.classList.add('filled');p.classList.add('placed');sfx.ok();speak(cap(h.dataset.n)+'!');sel=null;left--;if(!left){S.lock=true;setTimeout(()=>tgood(),500)}};
  T.querySelectorAll('.piece').forEach(p=>draggable(p,{onTap:()=>{T.querySelectorAll('.piece').forEach(x=>x.classList.remove('sel'));sel=p;p.classList.add('sel');sfx.tap();speak(p.dataset.n)},onDrop:(x,y)=>{const h=holes.find(h=>hitEl(x,y,h));if(h)place(p,h)}}));
@@ -1678,7 +1850,7 @@ function renderKids(){
  $('#kidlist').classList.toggle('one',!kids.length);$('#mng').style.display=kids.length?'':'none';$('#kmsg').textContent='';
  if($('#addk'))$('#addk').onclick=openAdd;applyOutfit();
  document.querySelectorAll('.kid').forEach(b=>b.onclick=async e=>{const rm=e.target.closest('.rm');const k=kids[+b.dataset.i];
-  if(rm&&$('#kids').classList.contains('manage')){if(rm.textContent!=='Sure?'){rm.textContent='Sure?';return}
+  if(rm&&$('#kids').classList.contains('manage')){if(!rm.dataset.sure){rm.dataset.sure=1;rm.textContent='Sure?';return}
    const {error}=await sb.from('kids').delete().eq('id',k.id);if(error){$('#kmsg').textContent='Could not remove. Try again.';return}kids.splice(+b.dataset.i,1);renderKids();return}
   if($('#kids').classList.contains('manage'))return;
   sfx.ok();player=k;renderHub()})}
@@ -1696,7 +1868,7 @@ $('#addf').onsubmit=async e=>{e.preventDefault();const name=$('#kname').value.tr
  const {data,error}=await sb.from('kids').insert(row).select(noExtra?'id,name,color,stars':'id,name,color,stars,stats,outfit').single();
  if(error){$('#amsg2').textContent='Could not add. Try again. ('+(error.message||error.code||'error')+')';console.warn(error);return}
  const kk={...data,stars:norm(data.stars),stats:data.stats||{}};kk.stats.by=kk.stats.by||by;lsSet('pnq-by-'+kk.id,by);kids.push(kk);$('#kname').value='';closeAdd();sfx.ok();renderKids()};
-$('#out').onclick=async()=>{sfx.tap();closeAdd();await sb.auth.signOut();player=null;kids=[];mode='guest';full=false;$('#kids').classList.remove('manage');$('#mng').textContent='Manage';show('auth')};
+$('#out').onclick=async()=>{sfx.tap();const ob=$('#out');if(!ob.dataset.sure){ob.dataset.sure=1;ob.textContent='Tap again to sign out';setTimeout(()=>{delete ob.dataset.sure;ob.textContent='Sign out'},3500);return}delete ob.dataset.sure;ob.textContent='Sign out';closeAdd();await sb.auth.signOut();player=null;kids=[];mode='guest';full=false;$('#kids').classList.remove('manage');$('#mng').textContent='Manage';show('auth')};
 $('#who').onclick=()=>{sfx.tap();renderHub()};
 $('#guest').onclick=()=>{sfx.ok();mode='guest';player=null;full=false;renderHub()};
 if(sb){
@@ -1734,5 +1906,6 @@ const fit=()=>{const w=innerWidth,h=innerHeight;let z=1;if(w>=700&&h>=560)z=Math
  else Object.assign(app.style,{width:'',maxWidth:'',margin:'',marginLeft:'',transformOrigin:'',transform:''})};
 fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,200))})();
 </script>
+<script>initLang()</script>
 </body>
 </html>
