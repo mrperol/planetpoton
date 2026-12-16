@@ -335,6 +335,18 @@ em{font-style:normal;color:#ffffff;-webkit-text-stroke:3px var(--ink);paint-orde
 .paintbox{background:#fff;border-radius:22px;padding:8px;width:min(100%,380px)}.paintbox svg{width:100%;height:auto;display:block}.rg{cursor:pointer;transition:fill .2s}
 .palette{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.pc{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line)}.pc.on{box-shadow:0 0 0 4px var(--ink);transform:scale(1.12)}
 .pads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(100%,380px)}
+.towerbox{flex:1 1 auto;align-self:center;width:min(100%,460px);min-height:240px;position:relative;border-radius:26px;overflow:hidden;background:linear-gradient(#bfe8ff,#e6f6ff 70%);box-shadow:0 0 0 3px var(--line),0 6px 0 #2b214022;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent;margin:4px 0 6px}
+.towerbox canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.popwrap{flex:1 1 0;align-self:stretch;min-height:120px;position:relative}
+.popc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;perspective:900px}
+.popit{padding:6px;display:grid;grid-template-columns:repeat(var(--cols),var(--cs,40px));grid-auto-rows:var(--cs,40px);touch-action:none;filter:drop-shadow(2.5px 0 0 #3e3a48) drop-shadow(-2.5px 0 0 #3e3a48) drop-shadow(0 2.5px 0 #3e3a48) drop-shadow(0 -2.5px 0 #3e3a48) drop-shadow(0 6px 0 #2b214022);animation:popin .5s ease-out}
+.popit .pk{position:relative;display:block;width:var(--cs,40px);height:var(--cs,40px);-webkit-tap-highlight-color:transparent}
+.popit .pb::before,.popit .eye::before{content:'';position:absolute;inset:-2px;background:var(--d);border-radius:32%}
+.popit .pb::after{content:'';position:absolute;inset:11%;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ffffffb0 0 13%,var(--c) 40%,var(--d) 100%);box-shadow:0 3px 0 #2b214040;transition:transform .12s}
+.popit .pb.on::after{background:radial-gradient(circle at 64% 70%,#ffffff70 0 9%,var(--c) 42%,var(--d) 100%);box-shadow:inset 0 4px 6px #2b214066;transform:scale(.84)}
+.popit .eye::after{content:'';position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle at 56% 58%,#3e3a48 0 36%,#fff 39%);box-shadow:0 0 0 2.5px #3e3a48}
+.popit.out{animation:popout .45s ease-in forwards}
+@keyframes popin{from{transform:rotateY(90deg) scale(.8);opacity:0}to{transform:none;opacity:1}}@keyframes popout{to{transform:rotateY(90deg) scale(.8);opacity:0}}
 .pad2{aspect-ratio:1;border-radius:22px;background:var(--b);box-shadow:inset 0 -8px 0 #0002,0 5px 0 #2b214022}.pad2.hit{animation:hitp .35s}@keyframes hitp{40%{transform:scale(.88);filter:brightness(1.25)}}
 .food,.item{display:inline-block;cursor:grab;transition:transform .2s;user-select:none}.food.placed,.item.placed{visibility:hidden}.item.sel{outline:3px dashed var(--pink);outline-offset:4px;border-radius:12px}
 .tray2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:380px}
@@ -570,7 +582,7 @@ em{font-style:normal;color:#ffffff;-webkit-text-stroke:3px var(--ink);paint-orde
 #hub.inzone .band{padding:12px}
 #hub.inzone .gcards.tall{gap:8px 14px}
 #hub.inzone .gcards.tall .gcard{padding:0!important;gap:2px}
-#hub.inzone .gcards.tall .gcard .gi{width:min(86%,clamp(64px,calc((var(--ah) - 400px) / 4),140px))}
+#hub.inzone .gcards.tall .gcard .gi{width:min(86%,clamp(52px,calc((var(--ah) - 440px) / 5),132px))}
 #hub.inzone .gcards.tall .gcard b{font-size:15px}
 
 /* sticker book: header + board stay on screen while the list scrolls */
@@ -883,6 +895,7 @@ Meadow:'Padang',Village:'Kampung',Forest:'Hutan',Mountain:'Gunung','Coming soon'
 'Oops! Try again.':'Alamak! Cuba lagi.','Let’s try another one!':'Jom cuba yang lain!','Almost!':'Hampir!','Great playing!':'Pandai bermain!','You did it!':'Kamu berjaya!','Hooray!':'Hore!','Well done!':'Syabas!',
 'Drag each shape into its hole!':'Tarik setiap bentuk ke dalam lubangnya!','I am here!':'Saya di sini!','Where is Poton?':'Mana Poton?','Peekaboo!':'Cak!','Not here!':'Bukan di sini!','Tap each one to count':'Tekan setiap satu untuk kira',"Let's count!":'Jom kira!',
 "I'm done!":'Sudah siap!',Pictures:'Gambar','Pick a picture to colour!':'Pilih gambar untuk diwarnakan!','Beautiful! What a lovely picture!':'Cantiknya! Indah sungguh gambar ini!','Pick a colour, then tap the picture to colour it!':'Pilih warna, kemudian tekan gambar untuk warnakan!','You are a music star!':'Kamu bintang muzik!','Tap the pads to make music!':'Tekan pad untuk buat muzik!',
+'Shape Tower':'Menara Bentuk',"Let's build a tall tower!":'Jom bina menara yang tinggi!','Shapes, counting and timing':'Bentuk, mengira dan ketepatan masa','Stack blocks or cups at home and count them together.':'Susun blok atau cawan di rumah dan kira bersama-sama.','Tap to drop the shape!':'Tekan untuk jatuhkan bentuk!','Tap to drop the shape':'Tekan untuk jatuhkan bentuk','Oops, it fell! Try again.':'Alamak, terjatuh! Cuba lagi.','What a tall tower!':'Tingginya menara kamu!',"Crash! Let's build again!":'Gedebuk! Jom bina lagi!','Crash!':'Gedebuk!',Circle:'Bulatan',Square:'Segi empat sama',Rectangle:'Segi empat tepat',Hexagon:'Heksagon',Star:'Bintang',Triangle:'Segi tiga',Heart:'Hati','Animal Pop It':'Pop It Haiwan',"Let's pop the bubbles!":'Jom pecahkan buih!','Finger control and focus':'Kawalan jari dan tumpuan','Pop bubble wrap together and count each pop.':'Pecahkan plastik gelembung bersama-sama dan kira setiap letupan.','Keep going!':'Teruskan!',Hooray:'Hore',
 /* forest: times tables */
 'Times Tables':'Sifir Darab',Divide:'Bahagi','Speed Run':'Lumba Laju',Skip:'Langkau','Watch again':'Lihat lagi',Practise:'Berlatih','Now you try!':'Sekarang kamu cuba!','Yes!':'Ya!','Correct!':'Betul!','Great!':'Hebat!','You got it!':'Kamu dapat!',
 'Ready?':'Sedia?','Answer as many as you can in one minute':'Jawab seberapa banyak yang boleh dalam satu minit','Answer as many as you can in one minute.':'Jawab seberapa banyak yang boleh dalam satu minit.','Ready, go!':'Sedia, mula!','Go, go, go!':'Cepat, cepat, cepat!','New best score!':'Markah terbaik baru!',"Time's up!":'Masa tamat!',
@@ -921,6 +934,7 @@ var R=[
 [/^The (\w+) is coming soon$/,function(m,a){return T(a)+' akan dibuka tidak lama lagi'}],[/^([^.!?]+)'s Planet$/,'Planet $1'],[/^Number Quest (\d)$/,'Misi Nombor $1'],
 [/^You have ★ (\d+)$/,'Kamu ada ★ $1'],[/^★ (\d+) needed$/,'★ $1 diperlukan'],[/^What is ([^.!?]+)$/,'Berapa $1'],[/^Age (\d+)$/,'Umur $1'],[/^Played (\d+)×$/,'Dimainkan $1×'],[/^(\d+)% correct$/,'$1% betul'],[/^(\d+) days ago$/,'$1 hari lalu'],[/^of (\d+) stars$/,'daripada $1 bintang'],
 [/^([^.!?]+) \((\d+)% correct\)$/,function(m,a,b){return T(a)+' ('+b+'% betul)'}],[/^Reset ([^.!?]+)'s progress$/,'Set semula kemajuan $1'],[/^([^.!?]+), locked$/,function(m,a){return T(a)+', berkunci'}],
+[/^Now put the (\w+) on top$/,function(m,a){return 'Sekarang letak '+O(a)+' di puncak'}],[/^Pop every bubble on the (\w+)$/,function(m,a){return 'Pecahkan semua buih pada '+O(a)}],[/^You popped the whole (\w+)$/,function(m,a){return 'Semua buih pada '+O(a)+' sudah pecah'}],
 [/^([Aa])ges (\d+) to (\d+)$/,function(m,a,b,c){return (a==='A'?'Umur ':'umur ')+b+' hingga '+c}],[/^Year (\d+) to (\d+)$/,'Tahun $1 hingga $2'],[/^Colour (\d+)$/,'Warna $1'],[/^note (\d+)$/,'nota $1']
 ];
 function rules(x){for(var i=0;i<R.length;i++){var m=x.match(R[i][0]);if(m)return x.replace(R[i][0],R[i][1])}return null}
@@ -1039,6 +1053,7 @@ const sfx={
  count(n){this.go(t=>{marimba(72+SCALE[(n-1)%12],t,.24);bell(84+SCALE[(n-1)%12],t+.02,.5,.04)})},
  ok(){this.go(t=>{[72,76,79,84].forEach((m,i)=>bell(m,t+i*.08,1,.13));[96,100,103].forEach((m,i)=>bell(m,t+.34+i*.06,.5,.04))})},
  no(){this.go(t=>{const o=osc('sine',330,t,.45,.16);o.frequency.exponentialRampToValueAtTime(196,t+.35);osc('sine',165,t+.02,.3,.06)})},
+ bop(k){this.go(t=>{noise(t,.06,.22,'bandpass',1400+(k%12)*90,500);const f=mtof(64+SCALE[k%12]),o=osc('sine',f*.6,t,.14,.2);o.frequency.exponentialRampToValueAtTime(f*1.3,t+.05)})},
  pop(){this.go(t=>{noise(t,.12,.35,'bandpass',2400,900);const o=osc('sine',500,t,.15,.18);o.frequency.exponentialRampToValueAtTime(1400,t+.08)})},
  star(n){this.go(t=>{bell(84+SCALE[(n-1)%12],t,1.1,.13);bell(96+SCALE[(n-1)%12],t+.05,.6,.04)})},
  whoosh(){this.go(t=>noise(t,.45,.22,'bandpass',500,4000))},
@@ -1424,6 +1439,8 @@ const TODS=[
  {id:'count3',name:'Count to 3',color:'#ff7a5c',free:false,rounds:5,intro:"Let's count together!",skill:'Counting 1 to 3',tip:'Count fingers, toes and snacks: one, two, three!'},
  {id:'paint',name:'Colouring',color:'#3fd6c6',free:false,rounds:1,intro:"Let's colour a picture!",skill:'Colours and hand control',tip:'Give chunky crayons and let your child scribble freely.'},
  {id:'music',name:'Music Pads',color:'#ff6fd8',free:false,rounds:1,intro:"Let's make music!",skill:'Sound, rhythm and cause and effect',tip:'Clap and sing simple songs together.'},
+ {id:'tower',name:'Shape Tower',color:'#ffb020',free:false,rounds:3,intro:"Let's build a tall tower!",skill:'Shapes, counting and timing',tip:'Stack blocks or cups at home and count them together.'},
+ {id:'popit',name:'Animal Pop It',color:'#ff7ab6',free:false,rounds:3,intro:"Let's pop the bubbles!",skill:'Finger control and focus',tip:'Pop bubble wrap together and count each pop.'},
  {id:'paint2',zone:2,name:'Colour Studio',color:'#ffc83d',free:false,rounds:1,intro:"Welcome to the colour studio!",skill:'Colours, detail and hand control',tip:'Colour a picture together and talk about the colours you pick.'}];
 const TOD=Object.fromEntries(TODS.map(t=>[t.id,t]));
 const todPlays=id=>((STATS().tod||{})[id]||0);
@@ -1749,7 +1766,91 @@ function music2(){let taps=0;const notes=[60,62,64,65,67,69,71,72];
  T.querySelectorAll('.pad2').forEach(b=>b.onpointerdown=()=>{sfx.note(+b.dataset.m);const dc=$('#dcat');if(dc){dc.src=`assets/cat-${[...b.parentNode.children].indexOf(b)+1}.webp`;dc.classList.remove('dance');void dc.offsetWidth;dc.classList.add('dance')}b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');taps++;setPose($('#ptp'),poses[taps%poses.length]);$('#pbub').classList.remove('pop');void $('#pbub').offsetWidth;$('#pbub').classList.add('pop');if(taps===20){say('You are a music star!','thumbs');burst()}});
  $('#done1').onclick=()=>{S.round=S.rounds;sfx.ok();next()};
  ask('Tap the pads to make music!')}
-const TODFN={abc,colour,puzzle,animals,peek,count3,paint:()=>paint(1),music:music2,paint2:()=>paint(2)};
+/* Shape Tower: tap to drop a shape, it falls and stacks into a tall tower */
+const TWR_SH=['square','rectangle','hexagon','circle'],TWR_TOP=['star','triangle','heart'],TWR_PER=6;
+function twrPath(c,t,w,h){c.beginPath();const x=-w/2;
+ if(t==='circle'){c.ellipse(0,-h/2,w/2,h/2,0,0,Math.PI*2);return}
+ if(t==='hexagon'){c.moveTo(x+w*.25,-h);c.lineTo(x+w*.75,-h);c.lineTo(w/2,-h/2);c.lineTo(x+w*.75,0);c.lineTo(x+w*.25,0);c.lineTo(x,-h/2);c.closePath();return}
+ if(t==='triangle'){const r=Math.min(w,h)*.08;c.moveTo(0,-h);c.lineTo(w/2,0);c.lineTo(x,0);c.closePath();return}
+ if(t==='star'){const R=h/1.809,cy=-h+R,k=w/2/(.951*R);for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?R*.45:R;c[i?'lineTo':'moveTo'](Math.cos(a)*r*k,cy+Math.sin(a)*r)}c.closePath();return}
+ if(t==='heart'){const P=(px,py)=>[(px-30)/56*w,(py-54)/49*h],m=(a,b,d,e,f,g)=>{const p1=P(a,b),p2=P(d,e),p3=P(f,g);c.bezierCurveTo(p1[0],p1[1],p2[0],p2[1],p3[0],p3[1])};c.moveTo(...P(30,54));m(6,38,2,24,10,14);m(18,5,28,9,30,17);m(32,9,42,5,50,14);m(58,24,54,38,30,54);c.closePath();return}
+ const r=Math.min(w,h)*.2;c.moveTo(x+r,-h);c.lineTo(x+w-r,-h);c.quadraticCurveTo(x+w,-h,x+w,-h+r);c.lineTo(x+w,-r);c.quadraticCurveTo(x+w,0,x+w-r,0);c.lineTo(x+r,0);c.quadraticCurveTo(x,0,x,-r);c.lineTo(x,-h+r);c.quadraticCurveTo(x,-h,x+r,-h);c.closePath()}
+function twrDraw(c,b,u){const{w,h}=b,sq=b.sq||1;c.save();c.scale(1+(1-sq)*.6,sq);twrPath(c,b.type,w,h);c.fillStyle=b.col;c.fill();c.lineWidth=3;c.lineJoin='round';c.strokeStyle='#3e3a48';c.stroke();
+ c.save();c.clip();c.fillStyle='#ffffff55';c.beginPath();c.ellipse(-w*.22,-h*.78,w*.16,h*.09,-.5,0,Math.PI*2);c.fill();c.restore();
+ const fy=b.type==='triangle'||b.type==='heart'?-h*.42:b.type==='star'?-h*.46:-h*.52,ex=Math.min(w*.15,u*.16),er=Math.max(2.4,u*.045);
+ c.fillStyle='#3e3a48';c.beginPath();c.arc(-ex,fy,er,0,Math.PI*2);c.arc(ex,fy,er,0,Math.PI*2);c.fill();
+ c.beginPath();c.arc(0,fy+er*1.2,er*1.5,.15*Math.PI,.85*Math.PI);c.lineWidth=2.4;c.lineCap='round';c.stroke();
+ c.fillStyle='#ff8cc666';c.beginPath();c.arc(-ex*1.75,fy+er*1.6,er*1.1,0,Math.PI*2);c.arc(ex*1.75,fy+er*1.6,er*1.1,0,Math.PI*2);c.fill();c.restore()}
+function tower(){const R=S.round;
+ T.innerHTML=`<div class="towerbox" id="twb" role="button" aria-label="Tap to drop the shape"><canvas id="twc"></canvas></div>`;
+ const box=$('#twb'),cv=$('#twc'),c=cv.getContext('2d'),cols=shuffle(COL.slice()),blocks=[],falls=[];
+ const CL=[[.2,240],[.75,430],[.3,640],[.7,860],[.22,1080],[.68,1300],[.3,1520]];
+ let bw=0,bh=0,dpr=1,u=60,gy=0,cur=null,cam=0,phase=Math.random()*6,wob=0,wobT=9,state='wait',miss=0,lt=performance.now();
+ const size=()=>{const w=box.clientWidth,h=box.clientHeight,d=(devicePixelRatio||1)*(APPZ||1);if(w===bw&&h===bh&&d===dpr)return;bw=w;bh=h;dpr=d;cv.width=Math.round(w*d);cv.height=Math.round(h*d);u=Math.max(36,Math.min(w/4.4,h/6.4,82));gy=h-30};
+ const dims=t=>t==='rectangle'?[u*1.6,u*.8]:t==='hexagon'?[u*1.2,u*.95]:t==='circle'?[u,u]:t==='star'||t==='heart'?[u*1.15,u*1.05]:t==='triangle'?[u*1.15,u*1]:[u,u];
+ const topY=()=>blocks.reduce((a,b)=>a+b.h,0);
+ const live=()=>cv.isConnected&&$('#play').classList.contains('on');
+ const moverY=()=>cam+gy-18-(cur?cur.h:u);
+ const spawn=()=>{if(!live())return;const last=blocks.length===TWR_PER-1,type=last?pick(TWR_TOP):pick(TWR_SH),[w,h]=dims(type);
+  cur={type,w,h,x:bw/2,y:0,vy:0,col:cols[blocks.length%cols.length],sq:1};cur.y=moverY();state='move';if(last)say(`Now put the ${type} on top!`,'point')};
+ const land=()=>{const n=blocks.length,base=n?blocks[n-1]:{x:bw/2,w:bw*2},dx=cur.x-base.x,lim=(base.w+cur.w)/2;
+  if(n&&Math.abs(dx)>lim){state='miss';falls.push({...cur,vx:Math.sign(dx||1)*240,vr:Math.sign(dx||1)*4.5,r:0});cur=null;miss++;sfx.soft();say('Oops, it fell! Try again.','idea');setTimeout(spawn,1000);return}
+  miss=0;const off=n?Math.max(-base.w*.32,Math.min(base.w*.32,dx))*.55:dx*.25;cur.x=base.x+off;cur.y=topY();cur.vy=0;cur.sq=.68;blocks.push(cur);
+  wob=n?.025+Math.min(1,Math.abs(off)/(base.w*.3))*.05:0;wobT=0;const k=blocks.length,t=cur.type;cur=null;
+  sfx.count(k);speak(`${cap(W[k])}! ${cap(t)}!`);
+  if(k<TWR_PER){state='wait';return setTimeout(spawn,450)}
+  state='done';S.lock=true;setTimeout(()=>{if(!live())return;sfx.ok();burst(box);say('What a tall tower!','thumbs');
+   setTimeout(()=>whenQuiet(()=>{if(!live())return;blocks.forEach(b=>falls.push({...b,vx:rnd(-280,280),vy:-rnd(250,520),vr:rnd(-60,60)/10,r:0}));blocks.length=0;sfx.rumble();sfx.whoosh();
+    const more=S.round+1<S.rounds;say(more?"Crash! Let's build again!":'Crash!','smile');
+    setTimeout(()=>{if(!live())return;S.round++;pips();next()},1500)},200),900)},500)};
+ box.onpointerdown=e=>{e.preventDefault();if(state!=='move'||!cur)return;state='fall';cur.vy=0;sfx.tap()};
+ const step=dt=>{
+  const ht=topY(),ch=cur?cur.h:u,want=Math.max(0,ht+u*1.55-(gy-18-ch));cam+=(want-cam)*Math.min(1,dt*4);
+  if(cur&&state==='move'){const om=(R===0?1.25:1.6)/(1+Math.min(miss,3)*.2),amp=Math.max(0,Math.min((bw-cur.w)/2-14,u*(R===0?1:1.25)*Math.pow(.55,miss)));phase+=dt*om;cur.x=bw/2+amp*Math.sin(phase);cur.y=moverY()}
+  if(cur&&state==='fall'){cur.vy+=2600*dt;cur.y-=cur.vy*dt;if(cur.y<=ht)land()}
+  blocks.forEach(b=>{b.sq+=(1-b.sq)*Math.min(1,dt*14)});
+  for(let i=falls.length-1;i>=0;i--){const f=falls[i];f.vy+=2400*dt;f.y-=f.vy*dt;f.x+=f.vx*dt;f.r+=f.vr*dt;if(gy-(f.y-cam)>bh+u*3)falls.splice(i,1)}
+  wobT+=dt};
+ const draw=()=>{c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,bw,bh);const sy=y=>gy-(y-cam);
+  c.lineWidth=2.5;c.strokeStyle='#3e3a48';
+  CL.forEach(([fx,wy])=>{const y=sy(wy*u/60),x=fx*bw;if(y<-60||y>bh+60)return;c.fillStyle='#fff';c.beginPath();c.ellipse(x,y,u*.55,u*.22,0,0,Math.PI*2);c.ellipse(x-u*.3,y-u*.08,u*.28,u*.2,0,0,Math.PI*2);c.ellipse(x+u*.22,y-u*.14,u*.3,u*.24,0,0,Math.PI*2);c.fill()});
+  const g=sy(0);if(g<bh){c.fillStyle='#8fdc7a';c.beginPath();c.moveTo(0,g+6);c.quadraticCurveTo(bw/2,g-10,bw,g+6);c.lineTo(bw,bh+4);c.lineTo(-4,bh+4);c.closePath();c.fill();c.stroke();
+   c.fillStyle='#2b214022';c.beginPath();c.ellipse(bw/2,g+4,u*.9,u*.12,0,0,Math.PI*2);c.fill()}
+  if(blocks.length){const bx=blocks[0].x,a=wob*Math.sin(wobT*13)*Math.exp(-wobT*2.6);c.save();c.translate(bx,sy(0));c.rotate(a);
+   blocks.forEach(b=>{c.save();c.translate(b.x-bx,-(b.y));twrDraw(c,b,u);c.restore()});c.restore()}
+  falls.forEach(f=>{c.save();c.translate(f.x,sy(f.y)-f.h/2);c.rotate(f.r);c.translate(0,f.h/2);twrDraw(c,f,u);c.restore()});
+  if(cur){if(state==='move'){c.save();c.setLineDash([4,8]);c.strokeStyle='#3e3a4855';c.lineWidth=2;c.beginPath();c.moveTo(cur.x,sy(cur.y)+6);c.lineTo(cur.x,sy(topY())-4);c.stroke();c.restore()}
+   c.save();c.translate(cur.x,sy(cur.y));twrDraw(c,cur,u);c.restore()}};
+ const frame=now=>{if(!cv.isConnected||!$('#play').classList.contains('on'))return;const dt=Math.min(.04,(now-lt)/1000);lt=now;size();step(dt);draw();requestAnimationFrame(frame)};
+ size();requestAnimationFrame(frame);
+ ask('Tap to drop the shape!');setTimeout(spawn,300)}
+
+/* Animal Pop It: bubbles in the shape of a cute animal, pop them one by one */
+const POPIT={
+ cat:['o.......o','oo.....oo','ooooooooo','ooeoooeoo','ooooooooo','ooooooooo','.ooooooo.','..ooooo..'],
+ rabbit:['.oo...oo.','.oo...oo.','.oo...oo.','.oo...oo.','ooooooooo','ooeoooeoo','ooooooooo','ooooooooo','.ooooooo.','..ooooo..'],
+ duck:['......ooo...','.....ooooo..','.....ooeoooo','.....ooooo..','o.....ooo...','oo.ooooooo..','ooooooooooo.','ooooooooooo.','.ooooooooo..','..ooooooo...'],
+ fish:['....ooo.....','..oooooo...o','.ooeooooo.oo','oooooooooooo','.oooooooo.oo','..oooooo...o','....ooo.....'],
+ butterfly:['.o.....o.','..o...o..','ooo.o.ooo','ooooooooo','ooooooooo','.ooo.ooo.','oooo.oooo','.oo...oo.']};
+const PROW=['#ff5a5f','#ff9f43','#ffd23f','#5fd36a','#3fb8ff','#7b7bff','#b77bff','#ff8fc8'];
+const shade=(h,k=.72)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
+let popFit=null;addEventListener('resize',()=>popFit&&popFit());
+function popit(){const order=S.popOrder||(S.popOrder=shuffle(Object.keys(POPIT))),a=order[S.round%order.length],m=POPIT[a],rows=m.length,cols=Math.max(...m.map(r=>r.length));
+ let html='';m.forEach((r,y)=>{const col=PROW[y%PROW.length],st=`style="--c:${col};--d:${shade(col)}"`;for(let x=0;x<cols;x++){const ch=r[x]||'.';html+=ch==='.'?'<i class="pk pe"></i>':ch==='e'?`<i class="pk eye" ${st}></i>`:`<button class="pk pb" ${st} aria-label="bubble"></button>`}});
+ T.innerHTML=`<div class="popwrap" id="popw"><div class="popc"><div class="popit" id="popit" style="--cols:${cols};--cs:1px" aria-label="${a}">${html}</div></div></div>`;
+ const board=$('#popit'),bs=[...board.querySelectorAll('.pb')];let left=bs.length,down=false,n=0;
+ const wrap=$('#popw');popFit=()=>{if(!board.isConnected)return popFit=null;const w=wrap.clientWidth-28,h=wrap.clientHeight-28;if(w<40||h<40)return;board.style.setProperty('--cs',Math.max(18,Math.floor(Math.min(w/cols,h/rows,60)))+'px')};popFit();
+ try{const ro=new ResizeObserver(()=>{if(!board.isConnected){ro.disconnect();return}popFit()});ro.observe(wrap)}catch(e){}setTimeout(()=>popFit&&popFit(),60);
+ const pop=b=>{if(!b||S.lock||b.classList.contains('on'))return;b.classList.add('on');left--;n++;sfx.bop(n);try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}
+  if(left&&n===Math.ceil(bs.length/2))say('Keep going!','smile');
+  if(!left){S.lock=true;setTimeout(()=>{if(!board.isConnected)return;sfx.ok();burst(board);say(`Hooray! You popped the whole ${a}!`,'thumbs');
+   setTimeout(()=>{if(!board.isConnected)return;board.classList.add('out');S.round++;pips();setTimeout(next,450)},1400)},250)}};
+ const at=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);return el&&el.closest?el.closest('.pb'):null};
+ board.onpointerdown=e=>{e.preventDefault();down=true;try{board.setPointerCapture(e.pointerId)}catch(_){}pop(at(e))};
+ board.onpointermove=e=>{if(down)pop(at(e))};
+ board.onpointerup=board.onpointercancel=()=>{down=false};
+ ask(`Pop every bubble on the ${a}!`)}
+const TODFN={abc,colour,puzzle,animals,peek,count3,paint:()=>paint(1),music:music2,tower,popit,paint2:()=>paint(2)};
 
 /* toddler sticker art */
 const TODIMG={colour:'bal-pink',animals:'animal-cat',peek:'prop-bush',count3:'item-star',music:'abc-xylophone'};
@@ -1763,6 +1864,8 @@ function todSticker(id){if(BADGES.includes(id))return `<image href="assets/badge
  peek:`<g transform="translate(10 28) scale(.5)"><g fill="#fff" ${L}><circle cx="30" cy="55" r="28"/><circle cx="60" cy="40" r="32"/><circle cx="90" cy="55" r="28"/><rect x="10" y="55" width="100" height="32" rx="14"/></g></g><g fill="#2b2140"><circle cx="34" cy="38" r="3"/><circle cx="46" cy="38" r="3"/></g>`,
  count3:`<text x="40" y="54" font-size="34" font-weight="700" text-anchor="middle" fill="#fff" stroke="#3e3a48" stroke-width="4" stroke-linejoin="round" paint-order="stroke">3</text>`,
  paint:`<path d="M22 58 L50 22 L58 28 L30 64 Z" fill="#fff" ${L}/><path d="M22 58 L18 66 L30 64 Z" fill="#ff5fa8" ${L}/>`,
+ tower:`<rect x="25" y="48" width="30" height="18" rx="4" fill="#3fb8ff" ${L}/><rect x="29" y="31" width="22" height="17" rx="4" fill="#ffd23f" ${L}/><path d="M40 12 L52 31 H28 Z" fill="#ff5fa8" ${L} stroke-linejoin="round"/><circle cx="36" cy="56" r="1.8" fill="#3e3a48"/><circle cx="44" cy="56" r="1.8" fill="#3e3a48"/>`,
+ popit:`<rect x="17" y="17" width="46" height="46" rx="14" fill="#fff" ${L}/>${[['#ff5a5f',0],['#ffd23f',1],['#3fb8ff',2]].map(([c,r])=>[0,1,2].map(k=>`<circle cx="${28+k*12}" cy="${28+r*12}" r="5" fill="${c}" stroke="#3e3a48" stroke-width="1.8"/>`).join('')).join('')}`,
  music:`<path d="M34 54 V24 L58 18 V48" fill="none" ${L} stroke-width="4"/><ellipse cx="28" cy="56" rx="8" ry="6" fill="#fff" ${L}/><ellipse cx="52" cy="50" rx="8" ry="6" fill="#fff" ${L}/>`}[id];
  return bg+(TODIMG[id]?artImg(TODIMG[id]):a)}
 
