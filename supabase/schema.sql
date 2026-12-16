@@ -58,3 +58,29 @@ grant select, insert, update, delete on public.kids to authenticated;
 alter table public.kids add column if not exists stats jsonb not null default '{}'::jsonb;
 alter table public.kids add column if not exists outfit int not null default 0;
 alter table public.kids alter column stars set default '{0,0,0,0,0,0,0,0,0}';
+
+-- 5. Child limit: 3 per parent by default. The admin can raise it (up to 5) per parent email
+--    in Table Editor > kid_limits (email = parent's account email, max_kids = 4 or 5).
+create table if not exists public.kid_limits (
+  email      text primary key,
+  max_kids   int  not null default 3 check (max_kids between 1 and 5),
+  updated_at timestamptz not null default now()
+);
+alter table public.kid_limits enable row level security;
+
+drop policy if exists "read own kid limit" on public.kid_limits;
+create policy "read own kid limit" on public.kid_limits
+  for select to authenticated
+  using (lower(email) = lower(auth.jwt() ->> 'email'));
+grant select on public.kid_limits to authenticated;
+
+drop policy if exists "add kid (max 5)" on public.kids;
+drop policy if exists "add kid (limit)" on public.kids;
+create policy "add kid (limit)" on public.kids
+  for insert to authenticated
+  with check (
+    user_id = auth.uid()
+    and (select count(*) from public.kids k where k.user_id = auth.uid())
+        < least(5, coalesce((select l.max_kids from public.kid_limits l
+                             where lower(l.email) = lower(auth.jwt() ->> 'email')), 3))
+  );
