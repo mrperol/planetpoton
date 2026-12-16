@@ -165,3 +165,10 @@ grant execute on function public.admin_senarai_ahli() to authenticated;
 -- 6. Jadikan akaun anda admin: tukar e-mel di bawah kepada e-mel akaun Supabase anda
 --    (akaun yang anda guna untuk log masuk), kemudian jalankan baris ini.
 -- insert into public.admins (email) values (lower('e-mel-anda@contoh.com')) on conflict do nothing;
+
+-- 7. Kebenaran untuk fungsi daftar-ahli (kunci rahsia) baca dan tulis jadual.
+--    Perlu bagi projek yang tidak dedahkan jadual baharu secara automatik.
+grant usage on schema public to service_role;
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+grant execute on all functions in schema public to service_role;
