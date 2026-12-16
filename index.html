@@ -332,6 +332,7 @@ em{font-style:normal;color:#ffffff;-webkit-text-stroke:3px var(--ink);paint-orde
 .pk{position:absolute;left:50%;bottom:16px;transform:translate(-50%,40px);transition:transform .45s cubic-bezier(.3,1.6,.5,1);z-index:0}.pk img{height:100px;display:block}
 .bush.peeking .pk{transform:translate(-50%,-26px)}.bush.empty .bushsv{opacity:.55}.bush.glow{border-radius:20px}
 .big3 .obj{width:70px;height:100px}
+.field.big3.many{max-width:340px;gap:4px 6px}.big3.many .obj{width:54px;height:74px}
 .paintbox{background:#fff;border-radius:22px;padding:8px;width:min(100%,380px)}.paintbox svg{width:100%;height:auto;display:block}.rg{cursor:pointer;transition:fill .2s}
 .palette{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.pc{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line)}.pc.on{box-shadow:0 0 0 4px var(--ink);transform:scale(1.12)}
 .pads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(100%,380px)}
@@ -342,8 +343,9 @@ em{font-style:normal;color:#ffffff;-webkit-text-stroke:3px var(--ink);paint-orde
 .popit{padding:6px;display:grid;grid-template-columns:repeat(var(--cols),var(--cs,40px));grid-auto-rows:var(--cs,40px);touch-action:none;filter:drop-shadow(2.5px 0 0 #3e3a48) drop-shadow(-2.5px 0 0 #3e3a48) drop-shadow(0 2.5px 0 #3e3a48) drop-shadow(0 -2.5px 0 #3e3a48) drop-shadow(0 6px 0 #2b214022);animation:popin .5s ease-out}
 .popit .pk{position:relative;display:block;width:var(--cs,40px);height:var(--cs,40px);-webkit-tap-highlight-color:transparent}
 .popit .pb::before,.popit .eye::before{content:'';position:absolute;inset:-2px;background:var(--d);border-radius:32%}
-.popit .pb::after{content:'';position:absolute;inset:11%;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ffffffb0 0 13%,var(--c) 40%,var(--d) 100%);box-shadow:0 3px 0 #2b214040;transition:transform .12s}
-.popit .pb.on::after{background:radial-gradient(circle at 64% 70%,#ffffff70 0 9%,var(--c) 42%,var(--d) 100%);box-shadow:inset 0 4px 6px #2b214066;transform:scale(.84)}
+.popit .pb::after{content:'';position:absolute;inset:9%;border-radius:50%;background:radial-gradient(circle at 34% 28%,#ffffffcc 0 12%,var(--c) 38%,var(--d) 100%);box-shadow:0 calc(var(--cs) * .08) 0 #2b214055,0 0 0 1.5px #2b214033;transition:transform .12s}
+.popit .pb.on::after{inset:13%;background:radial-gradient(circle at 50% 58%,var(--d) 0 45%,var(--c) 78%,#ffffff99 100%);box-shadow:inset 0 calc(var(--cs) * .16) calc(var(--cs) * .14) #2b2140b0,inset 0 calc(var(--cs) * -.05) calc(var(--cs) * .06) #ffffff80,0 0 0 2px #2b214066;transform:none;animation:dimple .22s ease-out}
+@keyframes dimple{0%{transform:scale(1)}45%{transform:scale(.78)}100%{transform:scale(1)}}
 .popit .eye::after{content:'';position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle at 56% 58%,#3e3a48 0 36%,#fff 39%);box-shadow:0 0 0 2.5px #3e3a48}
 .popit.out{animation:popout .45s ease-in forwards}
 @keyframes popin{from{transform:rotateY(90deg) scale(.8);opacity:0}to{transform:none;opacity:1}}@keyframes popout{to{transform:rotateY(90deg) scale(.8);opacity:0}}
@@ -882,13 +884,13 @@ Meadow:'Padang',Village:'Kampung',Forest:'Hutan',Mountain:'Gunung','Coming soon'
 'Which pencil is the longest?':'Pensel mana paling panjang?','Which pencil is longer?':'Pensel mana lebih panjang?','Which pencil is the shortest?':'Pensel mana paling pendek?','Which pencil is shorter?':'Pensel mana lebih pendek?','How many blocks long is the pencil?':'Berapa blok panjang pensel itu?',
 'The finish line is on the right →':'Garisan penamat di sebelah kanan →','How many bubbles are left?':'Berapa buih yang tinggal?',
 /* little explorers */
-'ABC 123':'ABC 123','Colour Pop':'Belon Warna','Shape Puzzle':'Teka-teki Bentuk','Animal Friends':'Kawan Haiwan','Peekaboo Poton':'Cak Cak Poton','Count to 3':'Kira hingga 3',Colouring:'Mewarna','Music Pads':'Pad Muzik','Colour Studio':'Studio Warna',
+'ABC 123':'ABC 123','Colour Pop':'Belon Warna','Shape Puzzle':'Teka-teki Bentuk','Animal Friends':'Kawan Haiwan','Peekaboo Poton':'Cak Cak Poton','Count to 3':'Kira hingga 3','Count to 10':'Kira hingga 10',Colouring:'Mewarna','Music Pads':'Pad Muzik','Colour Studio':'Studio Warna',
 "Let's learn letters and numbers!":'Jom belajar huruf dan nombor!','Letters A to Z and numbers 1 to 10':'Huruf A hingga Z dan nombor 1 hingga 10','Point out letters on signs, cereal boxes and books.':'Tunjuk huruf pada papan tanda, kotak bijirin dan buku.',
 "Let's pop some balloons!":'Jom pecahkan belon!','Naming colours':'Menamakan warna','Play "I spy something red" around the house.':'Main "Saya nampak sesuatu warna merah" di sekeliling rumah.',
 "Let's fit the shapes in their holes!":'Jom masukkan bentuk dalam lubangnya!','Matching shapes':'Memadankan bentuk','Use shape sorter toys or cut shapes from paper.':'Guna mainan susun bentuk atau gunting bentuk dari kertas.',
 "Let's meet some animal friends!":'Jom jumpa kawan-kawan haiwan!','Animal names and sounds':'Nama dan bunyi haiwan','Make animal sounds together and read animal books.':'Buat bunyi haiwan bersama dan baca buku haiwan.',
 "Let's play hide and seek!":'Jom main sorok-sorok!','Looking and remembering':'Melihat dan mengingat','Hide a toy under a cup and let your child find it.':'Sorok mainan bawah cawan dan biar anak cari.',
-"Let's count together!":'Jom kira sama-sama!','Counting 1 to 3':'Mengira 1 hingga 3','Count fingers, toes and snacks: one, two, three!':'Kira jari tangan, jari kaki dan snek: satu, dua, tiga!',
+"Let's count together!":'Jom kira sama-sama!','Counting 1 to 3':'Mengira 1 hingga 3','Count fingers, toes and snacks: one, two, three!':'Kira jari tangan, jari kaki dan snek: satu, dua, tiga!','Count fingers, toes and snacks, all the way to ten!':'Kira jari tangan, jari kaki dan snek sampai sepuluh!',
 "Let's colour a picture!":'Jom warnakan gambar!','Colours and hand control':'Warna dan kawalan tangan','Give chunky crayons and let your child scribble freely.':'Beri krayon besar dan biar anak conteng sesuka hati.',
 "Let's make music!":'Jom buat muzik!','Sound, rhythm and cause and effect':'Bunyi, rentak dan sebab-akibat','Clap and sing simple songs together.':'Tepuk tangan dan nyanyi lagu mudah bersama.',
 'Welcome to the colour studio!':'Selamat datang ke studio warna!','Colours, detail and hand control':'Warna, perincian dan kawalan tangan','Colour a picture together and talk about the colours you pick.':'Warnakan gambar bersama dan bual tentang warna yang dipilih.',
@@ -1436,10 +1438,10 @@ const TODS=[
  {id:'puzzle',name:'Shape Puzzle',color:'#ffb020',free:false,rounds:4,intro:"Let's fit the shapes in their holes!",skill:'Matching shapes',tip:'Use shape sorter toys or cut shapes from paper.'},
  {id:'animals',name:'Animal Friends',color:'#5fd07a',free:false,rounds:5,intro:"Let's meet some animal friends!",skill:'Animal names and sounds',tip:'Make animal sounds together and read animal books.'},
  {id:'peek',name:'Peekaboo Poton',color:'#a37bff',free:false,rounds:5,intro:"Let's play hide and seek!",skill:'Looking and remembering',tip:'Hide a toy under a cup and let your child find it.'},
- {id:'count3',name:'Count to 3',color:'#ff7a5c',free:false,rounds:5,intro:"Let's count together!",skill:'Counting 1 to 3',tip:'Count fingers, toes and snacks: one, two, three!'},
+ {id:'count3',name:'Count to 10',color:'#ff7a5c',free:false,rounds:5,intro:"Let's count together!",skill:'Counting 1 to 10',tip:'Count fingers, toes and snacks, all the way to ten!'},
  {id:'paint',name:'Colouring',color:'#3fd6c6',free:false,rounds:1,intro:"Let's colour a picture!",skill:'Colours and hand control',tip:'Give chunky crayons and let your child scribble freely.'},
  {id:'music',name:'Music Pads',color:'#ff6fd8',free:false,rounds:1,intro:"Let's make music!",skill:'Sound, rhythm and cause and effect',tip:'Clap and sing simple songs together.'},
- {id:'tower',name:'Shape Tower',color:'#ffb020',free:false,rounds:3,intro:"Let's build a tall tower!",skill:'Shapes, counting and timing',tip:'Stack blocks or cups at home and count them together.'},
+ {id:'tower',name:'Shape Tower',color:'#ffb020',free:false,rounds:5,intro:"Let's build a tall tower!",skill:'Shapes, counting and timing',tip:'Stack blocks or cups at home and count them together.'},
  {id:'popit',name:'Animal Pop It',color:'#ff7ab6',free:false,rounds:3,intro:"Let's pop the bubbles!",skill:'Finger control and focus',tip:'Pop bubble wrap together and count each pop.'},
  {id:'paint2',zone:2,name:'Colour Studio',color:'#ffc83d',free:false,rounds:1,intro:"Welcome to the colour studio!",skill:'Colours, detail and hand control',tip:'Colour a picture together and talk about the colours you pick.'}];
 const TOD=Object.fromEntries(TODS.map(t=>[t.id,t]));
@@ -1720,9 +1722,9 @@ function peek(){const at=rnd(0,2),showFirst=S.round<3;
  else{S.lock=false;ask('Where is Poton?')}
  T.querySelectorAll('.bush').forEach(b=>b.onclick=()=>{if(S.lock)return;if(b===right){b.classList.add('peeking','right');S.lock=true;say('Peekaboo!','thumbs');sfx.ok();burst();S.round++;S.tries=0;pips();setTimeout(next,2000)}
   else{b.classList.add('empty');tbad(b,right,'Not here!')}})}
-/* Count to 3 */
-function count3(){const max=S.round<2?3:4,n=rnd(1,max),sym=pick(['apple','flower','buddy','star','balloon']);let o;do{o=rnd(1,max)}while(o===n);
- T.innerHTML=`<div class="field big3">${things(n,sym)}</div><p class="hint">Tap each one to count</p><div class="tpair">${shuffle([n,o]).map(v=>tcard(`<b class="glyph">${v}</b>`,`data-v="${v}"`)).join('')}</div>`;
+/* Count to 10 */
+function count3(){const max=[3,5,7,10,10][Math.min(S.round,4)],n=S.round>=3&&Math.random()<.6?rnd(6,10):rnd(1,max),sym=pick(['apple','flower','buddy','star','balloon']);let o;do{o=rnd(1,max)}while(o===n);
+ T.innerHTML=`<div class="field big3${n>5?' many':''}">${things(n,sym)}</div><p class="hint">Tap each one to count</p><div class="tpair">${shuffle([n,o]).map(v=>tcard(`<b class="glyph">${v}</b>`,`data-v="${v}"`)).join('')}</div>`;
  countable();const right=T.querySelector(`.tcard[data-v="${n}"]`);
  T.querySelectorAll('.tcard').forEach(b=>b.onclick=()=>{if(S.lock)return;if(+b.dataset.v===n){b.classList.add('right');tgood()}else tbad(b,right)});
  ask(`How many ${sym==='buddy'?'friends':sym+'s'}? Let's count!`)}
@@ -1862,7 +1864,7 @@ function todSticker(id){if(BADGES.includes(id))return `<image href="assets/badge
  puzzle:`<g fill="#fff" ${L}><circle cx="28" cy="32" r="10"/><path d="M50 22 L62 44 H38 Z" transform="translate(4 0)"/><rect x="22" y="48" width="18" height="16" rx="2"/></g><path d="M48 50 L56 58 L48 66 L40 58 Z" fill="#ffd23f" ${L}/>`,
  animals:`<image href="${ANIMG('cat')}" x="18" y="14" width="44" height="52" preserveAspectRatio="xMidYMid meet"/>`,
  peek:`<g transform="translate(10 28) scale(.5)"><g fill="#fff" ${L}><circle cx="30" cy="55" r="28"/><circle cx="60" cy="40" r="32"/><circle cx="90" cy="55" r="28"/><rect x="10" y="55" width="100" height="32" rx="14"/></g></g><g fill="#2b2140"><circle cx="34" cy="38" r="3"/><circle cx="46" cy="38" r="3"/></g>`,
- count3:`<text x="40" y="54" font-size="34" font-weight="700" text-anchor="middle" fill="#fff" stroke="#3e3a48" stroke-width="4" stroke-linejoin="round" paint-order="stroke">3</text>`,
+ count3:`<text x="40" y="54" font-size="34" font-weight="700" text-anchor="middle" fill="#fff" stroke="#3e3a48" stroke-width="4" stroke-linejoin="round" paint-order="stroke">10</text>`,
  paint:`<path d="M22 58 L50 22 L58 28 L30 64 Z" fill="#fff" ${L}/><path d="M22 58 L18 66 L30 64 Z" fill="#ff5fa8" ${L}/>`,
  tower:`<rect x="25" y="48" width="30" height="18" rx="4" fill="#3fb8ff" ${L}/><rect x="29" y="31" width="22" height="17" rx="4" fill="#ffd23f" ${L}/><path d="M40 12 L52 31 H28 Z" fill="#ff5fa8" ${L} stroke-linejoin="round"/><circle cx="36" cy="56" r="1.8" fill="#3e3a48"/><circle cx="44" cy="56" r="1.8" fill="#3e3a48"/>`,
  popit:`<rect x="17" y="17" width="46" height="46" rx="14" fill="#fff" ${L}/>${[['#ff5a5f',0],['#ffd23f',1],['#3fb8ff',2]].map(([c,r])=>[0,1,2].map(k=>`<circle cx="${28+k*12}" cy="${28+r*12}" r="5" fill="${c}" stroke="#3e3a48" stroke-width="1.8"/>`).join('')).join('')}`,
