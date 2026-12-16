@@ -128,7 +128,7 @@ h1 span{color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}
  <span class="pw sm" data-pose="present"></span>
  <form class="card" id="loginf">
   <h2>Parent sign in</h2>
-  <label>Email<input id="em" name="username" type="email" autocomplete="username" required></label>
+  <label>Email or username<input id="em" name="username" type="text" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" required></label>
   <label>Password<input id="pw" name="password" type="password" autocomplete="current-password" required></label>
   <label class="remember"><input type="checkbox" id="rem" checked>Remember me <span style="font-weight:500;opacity:.7">(stay signed in on this device)</span></label>
   <button class="big" type="submit">Sign in</button>
@@ -140,6 +140,7 @@ h1 span{color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}
   <a class="buy buylink" href="#" target="_blank" rel="noopener">Get Planet Poton · RM39</a>
   <p class="small">One payment, lifetime access, up to 3 children.</p>
  </div>
+ <button class="link" type="button" id="admLink" style="font-size:14px;opacity:.55;min-height:36px">Admin</button>
 </section>
 
 <section id="setpw" class="scr panel">
@@ -806,6 +807,106 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 </div>
 
 </main>
+<style>
+#adm{position:fixed;inset:0;z-index:50;overflow:auto;background:#f3efff;color:#2b2140;font:500 16px/1.45 "Fredoka",system-ui,sans-serif;-webkit-user-select:text;user-select:text;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#adm[hidden],#adm [hidden]{display:none!important}
+#adMain{display:grid;gap:16px}
+#adm *{box-sizing:border-box;min-width:0}
+#adm .ah{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px max(16px,env(safe-area-inset-left));background:#2b2140;color:#fff}
+#adm .ah img{width:40px;height:40px;object-fit:contain}
+#adm .ah b{font-size:21px;font-weight:700;margin-right:auto}
+#adm .ah b em{font-style:normal;color:#ffd23f}
+#adm .wrap{max-width:1180px;margin:0 auto;padding:18px 16px 60px;display:grid;gap:16px}
+#adm .cd{background:#fff;border:2px solid #e3dcf7;border-radius:20px;padding:18px;display:grid;gap:12px;align-content:start}
+#adm h2{margin:0;font-size:22px;font-weight:700}
+#adm label{display:grid;gap:4px;font-weight:600;font-size:15px}
+#adm input[type=text],#adm input[type=email],#adm input[type=password],#adm input[type=search]{font:inherit;font-size:16px;padding:11px 12px;border:2px solid #cfc6ea;border-radius:12px;background:#fff;color:#2b2140;width:100%}
+#adm input:focus{outline:3px solid #ff5fa8;outline-offset:1px}
+#adm .ck{display:flex;align-items:center;gap:8px;font-weight:600}
+#adm .ck input{width:22px;height:22px;accent-color:#5a3fb0}
+#adm button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 16px;font-weight:600}
+#adm .pri{background:#ff5fa8;color:#fff;font-size:17px}
+#adm .sec{background:#efeafc;color:#2b2140}
+#adm .ah button{background:#ffffff1f;color:#fff}
+#adm .row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+#adm .row>label{flex:1 1 200px}
+#adm .msg{margin:0;min-height:1.3em;font-weight:600;color:#c0245c}
+#adm .msg.ok{color:#1d8a4a}
+#adm .note{margin:0;font-size:14px;color:#6a6185}
+#adm .warn{margin:0;padding:10px 12px;border-radius:12px;background:#fff4cc;border:2px solid #ffd23f;font-size:15px}
+#adm .login{max-width:420px;width:100%;margin:40px auto 0}
+#adm .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+#adm .st{background:#fff;border:2px solid #e3dcf7;border-radius:18px;padding:12px 16px}
+#adm .st b{display:block;font-size:34px;line-height:1.1;font-weight:700}
+#adm .st span{font-size:14px;color:#6a6185}
+#adm .st.on b{color:#1d8a4a}
+#adm .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;align-items:start}
+#adm canvas{width:100%;height:auto;border-radius:16px;box-shadow:0 6px 22px #2b214033}
+#adm .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#adm .tools input{flex:1 1 220px}
+#adm .scroll{overflow-x:auto}
+#adm table{width:100%;border-collapse:collapse;font-size:15px}
+#adm th{text-align:left;font-size:13px;color:#6a6185;font-weight:600;padding:8px;border-bottom:2px solid #e3dcf7;white-space:nowrap}
+#adm td{padding:10px 8px;border-bottom:1px solid #eee8fb;vertical-align:top}
+#adm td small{display:block;color:#6a6185;font-size:13px}
+#adm .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#c8c2d8;margin-right:6px;vertical-align:middle}
+#adm .dot.on{background:#22c55e;box-shadow:0 0 0 3px #22c55e33}
+#adm .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:20px;background:#efeafc;margin-top:2px}
+#adm details summary{cursor:pointer;color:#5a3fb0;font-weight:600}
+#adm details ul{margin:6px 0 0;padding-left:18px;font-size:13px}
+#adm .empty{color:#6a6185;text-align:center;padding:18px}
+@media(max-width:640px){#adm thead{display:none}#adm tr{display:grid;padding:10px 0;border-bottom:1px solid #eee8fb}#adm td{display:flow-root;border:0;padding:3px 0 3px 8.5em}#adm td::before{content:attr(data-l);float:left;width:8em;margin-left:-8.5em;color:#6a6185;font-size:13px}}
+@media print{body>*:not(#prt){display:none!important}#prt{display:block!important}#prt img{width:85.6mm;height:54mm}}
+#prt{display:none}
+</style>
+<div id="adm" hidden data-notr>
+ <div class="ah"><img src="assets/poton-wave.webp" alt=""><b>Planet Poton <em>Admin</em></b><button type="button" id="adOut" hidden>Log keluar</button><button type="button" id="adX">Kembali ke permainan</button></div>
+ <div class="wrap">
+  <form class="cd login" id="adLogin">
+   <h2>Log masuk admin</h2>
+   <p class="note">Guna e-mel dan kata laluan akaun admin anda.</p>
+   <label>E-mel<input id="adEm" type="email" autocomplete="username" required></label>
+   <label>Kata laluan<input id="adPw" type="password" autocomplete="current-password" required></label>
+   <button class="pri" type="submit">Log masuk</button>
+   <p class="msg" id="adLmsg"></p>
+  </form>
+  <div id="adMain" hidden>
+   <div class="stats">
+    <div class="st"><b id="sAhli">0</b><span>Akaun berdaftar</span></div>
+    <div class="st on"><b id="sOn">0</b><span>Dalam talian sekarang</span></div>
+    <div class="st"><b id="sDev">0</b><span>Peranti</span></div>
+    <div class="st"><b id="sHari">0 min</b><span>Masa kegunaan hari ini</span></div>
+   </div>
+   <div class="two">
+    <form class="cd" id="adReg" autocomplete="off">
+     <h2>Daftar ahli baharu</h2>
+     <label>Nama (dicetak pada kad)<input id="rNama" type="text" maxlength="40" required></label>
+     <label>Nama pengguna<input id="rUser" type="text" maxlength="20" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+     <p class="note" style="margin-top:-6px">3 hingga 20 aksara: huruf kecil, nombor atau _ sahaja.</p>
+     <div class="row"><label>Kata laluan<input id="rPass" type="text" minlength="8" maxlength="72" autocapitalize="none" autocorrect="off" spellcheck="false" required></label><button class="sec" type="button" id="rGen">Jana baharu</button></div>
+     <label class="ck"><input id="rFull" type="checkbox" checked>Akses penuh (semua permainan dibuka)</label>
+     <button class="pri" type="submit" id="rGo">Daftar dan jana kad</button>
+     <p class="msg" id="rMsg"></p>
+    </form>
+    <section class="cd" id="adCardBox" hidden>
+     <h2>Kad keahlian</h2>
+     <canvas id="adCv" width="1012" height="638" aria-label="Kad keahlian Planet Poton"></canvas>
+     <div class="tools"><button class="pri" type="button" id="cDl">Muat turun kad (PNG)</button><button class="sec" type="button" id="cPr">Cetak</button><button class="sec" type="button" id="cCp">Salin butiran</button></div>
+     <p class="warn" id="cWarn">Kata laluan hanya dipaparkan sekali, semasa pendaftaran. Simpan atau cetak kad sekarang, dan serahkan terus kepada ahli.</p>
+     <p class="msg" id="cMsg"></p>
+    </section>
+   </div>
+   <section class="cd">
+    <div class="tools"><h2 style="margin-right:auto">Senarai ahli</h2><span class="note" id="lTime"></span><button class="sec" type="button" id="lRef">Kemas kini</button></div>
+    <div class="tools"><input id="lQ" type="search" placeholder="Cari nama, nama pengguna atau e-mel"><label class="ck" style="font-size:15px"><input id="lOn" type="checkbox">Dalam talian sahaja</label></div>
+    <div class="scroll"><table><thead><tr><th>Status</th><th>Ahli</th><th>No. ahli</th><th>Masa kegunaan</th><th>Peranti</th><th>Didaftar</th></tr></thead><tbody id="lBody"></tbody></table></div>
+    <p class="note">Dalam talian bermaksud permainan dibuka dalam 2 minit terakhir. Masa kegunaan dikira semasa permainan dibuka dan dilog masuk.</p>
+   </section>
+  </div>
+ </div>
+</div>
+<div id="prt"></div>
+
 
 <script>
 /* ---------- Bahasa: EN / BM switch. One dictionary + a few sentence patterns. ---------- */
@@ -833,7 +934,7 @@ MORE:'LEBIH',FEWER:'KURANG',LONGER:'LEBIH PANJANG',LONGEST:'PALING PANJANG',SHOR
 'Create your password':'Cipta kata laluan anda',"You'll use your email and this password to sign in on any device.":'Anda akan guna e-mel dan kata laluan ini untuk log masuk di mana-mana peranti.','New password':'Kata laluan baru',Save:'Simpan',
 "Who's playing?":'Siapa yang mahu bermain?',Manage:'Urus',Done:'Siap','Parent corner':'Sudut ibu bapa','Sign out':'Log keluar','New player':'Pemain baru',"Child's first name or nickname":'Nama pertama atau nama panggilan anak','Pick a colour':'Pilih warna',Age:'Umur',Add:'Tambah',Cancel:'Batal','Only a first name or nickname is saved.':'Hanya nama pertama atau nama panggilan disimpan.',
 'Add child':'Tambah anak','Add your child':'Tambah anak anda','Sure?':'Pasti?','Could not remove.':'Tidak dapat buang.','Try again.':'Cuba lagi.','You can have up to 5 children.':'Anda boleh tambah sehingga 5 orang anak.','Could not add.':'Tidak dapat tambah.',
-'Signing in…':'Sedang log masuk…','Email or password is not right.':'E-mel atau kata laluan tidak betul.','Type your email first.':'Taip e-mel anda dulu.','Could not send.':'Tidak dapat hantar.','Try again later.':'Cuba lagi nanti.','Check your email for a reset link.':'Semak e-mel anda untuk pautan tetapan semula.','Saving…':'Sedang simpan…','Could not save.':'Tidak dapat simpan.','Use at least 6 characters.':'Guna sekurang-kurangnya 6 aksara.',
+'Signing in…':'Sedang log masuk…','Email or password is not right.':'E-mel atau kata laluan tidak betul.','Email or username':'E-mel atau nama pengguna','Username or password is not right.':'Nama pengguna atau kata laluan tidak betul.','Ask Planet Poton for a new password.':'Minta kata laluan baharu daripada Planet Poton.','Type your email first.':'Taip e-mel anda dulu.','Could not send.':'Tidak dapat hantar.','Try again later.':'Cuba lagi nanti.','Check your email for a reset link.':'Semak e-mel anda untuk pautan tetapan semula.','Saving…':'Sedang simpan…','Could not save.':'Tidak dapat simpan.','Use at least 6 characters.':'Guna sekurang-kurangnya 6 aksara.',
 'Unlock all of Planet Poton!':'Buka semua Planet Poton!','Help Poton bring every colour back to Rainbow Land.':'Bantu Poton bawa semua warna kembali ke Tanah Pelangi.','I already bought it · Sign in':'Saya sudah beli · Log masuk','Not now':'Bukan sekarang',
 "We couldn't find a purchase for this email yet. If you just paid, wait a minute, then sign out and sign in again.":'Kami belum jumpa pembelian untuk e-mel ini. Kalau anda baru bayar, tunggu seminit, kemudian log keluar dan log masuk semula.',
 'Every game and every level, for up to 3 children.':'Semua permainan dan semua tahap, untuk sehingga 3 orang anak.',
@@ -979,7 +1080,9 @@ window.initLang=function(){var app=document.getElementById('app');document.query
 const CONFIG={
  SUPABASE_URL:'https://okyjdknqduvxlolsursi.supabase.co',        // e.g. https://abcd1234.supabase.co
  SUPABASE_ANON_KEY:'sb_publishable_434Urls-OD9lpA3d5-cPMA_22zSub8z',   // Supabase > Project Settings > API > anon public key
- BUY_URL:''              // your BCL payment form link
+ BUY_URL:'',             // your BCL payment form link
+ MEMBER_DOMAIN:'ahli.graffitimalaysia.com', // usernames sign in as username@MEMBER_DOMAIN (same as the daftar-ahli function)
+ SITE_TEXT:'mrperol.github.io/planetpoton'   // shown on the membership card
 };
 const $=s=>document.querySelector(s);
 const W=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
@@ -1133,13 +1236,13 @@ function demoBackend(){
   eq(_,v){id=v;return q},insert(r){op='insert';row=r;return q},update(r){op='update';row=r;return q},delete(){op='delete';return q},
   then(ok,bad){let data=null,error=null;const me=db.session&&db.session.email;
    if(t==='kid_limits'){const m=me&&me.match(/^max([1-5])/);data=m?[{max_kids:+m[1]}]:[]}
-   else if(t==='purchases')data=me&&!/^nobuy/i.test(me)?[{order_number:'DEMO'}]:[];
+   else if(t==='purchases'){const dm=demoMember(me);data=me&&!/^nobuy/i.test(me)&&(!dm||dm.akses_penuh)?[{order_number:'DEMO'}]:[]}
    else if(op==='select')data=db.kids.filter(k=>k.owner===me).map(k=>JSON.parse(JSON.stringify(k)));
    else if(op==='insert'){const lm=me&&me.match(/^max([1-5])/),lim=lm?+lm[1]:3;if(db.kids.filter(k=>k.owner===me).length>=lim)error={message:'max '+lim};else{const k={id:String(Date.now()),owner:me,color:0,stars:[0,0,0,0,0,0,0,0,0],stats:{},outfit:0,...row};db.kids.push(k);put();data=one?{...k}:[k]}}
    else if(op==='update'){const k=db.kids.find(k=>k.id===id&&k.owner===me);if(k){Object.assign(k,row);put()}}
    else if(op==='delete'){db.kids=db.kids.filter(k=>!(k.id===id&&k.owner===me));put()}
    return Promise.resolve({data,error}).then(ok,bad)}};return q};
- return {demo:true,from,auth:{
+ return {demo:true,from,rpc:async(fn,a)=>{if(fn==='ping_peranti'&&db.session)demoPing(db.session.email,a.p_device,a.p_label);return {data:null,error:null}},auth:{
   getSession:async()=>({data:{session:db.session||null}}),
   signInWithPassword:async({email})=>{db.session={email:email.toLowerCase()};put();return {error:null}},
   signOut:async()=>{db.session=null;put()},
@@ -1982,7 +2085,7 @@ $('#paysign').onclick=()=>{$('#pay').classList.remove('on');show('auth')};
 async function enter(){const {data}=await sb.auth.getSession();if(!data.session)return show('auth');await afterLogin()}
 async function afterLogin(){mode='user';player=null;
  const {data:p,error}=await sb.from('purchases').select('order_number').limit(1);if(error)console.warn(error);full=!!(p&&p.length);
- await loadKidMax();await loadKids();show('kids')}
+ await loadKidMax();await loadKids();hadirStart();show('kids')}
 async function loadKids(){let {data,error}=await sb.from('kids').select('id,name,color,stars,stats,outfit').order('created_at');
  if(error){noExtra=true;console.warn('Run the new SQL to add stats/outfit columns',error);({data,error}=await sb.from('kids').select('id,name,color,stars').order('created_at'))}else noExtra=false;
  if(error)console.warn(error);kids=(data||[]).map(k=>({...k,stars:norm(k.stars),stats:k.stats||{}}));renderKids()}
@@ -2009,22 +2112,178 @@ $('#addf').onsubmit=async e=>{e.preventDefault();const name=$('#kname').value.tr
  const {data,error}=await sb.from('kids').insert(row).select(noExtra?'id,name,color,stars':'id,name,color,stars,stats,outfit').single();
  if(error){$('#amsg2').textContent='Could not add. Try again. ('+(error.message||error.code||'error')+')';console.warn(error);return}
  const kk={...data,stars:norm(data.stars),stats:data.stats||{}};kk.stats.by=kk.stats.by||by;lsSet('pnq-by-'+kk.id,by);kids.push(kk);$('#kname').value='';closeAdd();sfx.ok();renderKids()};
-$('#out').onclick=async()=>{sfx.tap();const ob=$('#out');if(!ob.dataset.sure){ob.dataset.sure=1;ob.textContent='Tap again to sign out';setTimeout(()=>{delete ob.dataset.sure;ob.textContent='Sign out'},3500);return}delete ob.dataset.sure;ob.textContent='Sign out';closeAdd();await sb.auth.signOut();player=null;kids=[];mode='guest';full=false;$('#kids').classList.remove('manage');$('#mng').textContent='Manage';show('auth')};
+$('#out').onclick=async()=>{sfx.tap();const ob=$('#out');if(!ob.dataset.sure){ob.dataset.sure=1;ob.textContent='Tap again to sign out';setTimeout(()=>{delete ob.dataset.sure;ob.textContent='Sign out'},3500);return}delete ob.dataset.sure;ob.textContent='Sign out';closeAdd();hadirStop();await sb.auth.signOut();player=null;kids=[];mode='guest';full=false;$('#kids').classList.remove('manage');$('#mng').textContent='Manage';show('auth')};
 $('#who').onclick=()=>{sfx.tap();renderHub()};
 $('#guest').onclick=()=>{sfx.ok();mode='guest';player=null;full=false;renderHub()};
 if(sb){
  $('#loginf').onsubmit=async e=>{e.preventDefault();$('#amsg').textContent='Signing in…';
-  const {error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});
-  if(error){$('#amsg').textContent='Email or password is not right. Try again.';return}$('#amsg').textContent='';$('#pw').value='';
+  const who=$('#em').value.trim(),{error}=await sb.auth.signInWithPassword({email:toEmail(who),password:$('#pw').value});
+  if(error){$('#amsg').textContent=who.includes('@')?'Email or password is not right. Try again.':'Username or password is not right. Try again.';return}$('#amsg').textContent='';$('#pw').value='';
   if($('#rem').checked){lsSet('pnq-remember','1');lsSet('pnq-email',$('#em').value.trim())}else{lsSet('pnq-remember','0');lsSet('pnq-email','');try{sessionStorage.setItem('pnq-alive','1')}catch(e){}}
   await afterLogin()};
  $('#forgot').onclick=async()=>{const em=$('#em').value.trim();if(!em){$('#amsg').textContent='Type your email first.';return}
+  if(!em.includes('@')){$('#amsg').textContent='Ask Planet Poton for a new password.';return}
   const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});$('#amsg').textContent=error?'Could not send. Try again later.':'Check your email for a reset link.'};
  $('#setf').onsubmit=async e=>{e.preventDefault();$('#smsg').textContent='Saving…';const {error}=await sb.auth.updateUser({password:$('#npw').value});
   if(error){$('#smsg').textContent='Could not save. Use at least 6 characters.';return}$('#npw').value='';history.replaceState(null,'',location.pathname);await afterLogin()};
  sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')show('setpw')});
  if(/type=(invite|recovery)/.test(startHash))sb.auth.getSession().then(({data})=>{if(data.session)show('setpw')});
 }
+
+/* ---------- Members: username sign-in, device pings, admin page ---------- */
+/* A username without "@" signs in as username@MEMBER_DOMAIN (accounts made by the admin page). */
+function toEmail(v){v=String(v||'').trim();return v.includes('@')?v:v.toLowerCase()+'@'+CONFIG.MEMBER_DOMAIN}
+const klDate=()=>new Date(Date.now()+8*3600e3).toISOString().slice(0,10);
+function ljson(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function ljput(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+/* demo stand-in for ping_peranti (same counting rule as the SQL) */
+function demoPing(email,dev,label){if(!email||!dev)return;const H=ljson('pnq-demo-hadir',{}),u=H[email]=H[email]||{},now=Date.now(),t=klDate();let d=u[dev];
+ if(!d)d=u[dev]={label,first:now,last:now,saat:0,hari:t,saat_hari:0};
+ else{const gap=(now-d.last)/1000,add=gap<180?Math.min(90,Math.max(0,Math.round(gap))):0;d.saat+=add;d.saat_hari=(d.hari===t?d.saat_hari:0)+(d.hari===t?add:0);d.hari=t;d.last=now;d.label=label||d.label}
+ ljput('pnq-demo-hadir',H)}
+const demoMember=em=>ljson('pnq-demo-ahli',[]).find(a=>a.email===em);
+
+/* device id + label, sent every minute while the game is open and signed in */
+const DEVID=(()=>{let d=null;try{d=localStorage.getItem('pnq-device')}catch(e){}if(!d){const a=new Uint8Array(12);crypto.getRandomValues(a);d=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('pnq-device',d)}catch(e){}}return d})();
+function devLabel(){const u=navigator.userAgent;let os='Peranti lain';
+ if(/iPhone/.test(u))os='iPhone';else if(/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))os='iPad';
+ else if(/Android/.test(u))os=/Mobile/.test(u)?'Telefon Android':'Tablet Android';else if(/CrOS/.test(u))os='Chromebook';
+ else if(/Windows/.test(u))os='Windows';else if(/Mac OS X/.test(u))os='Mac';else if(/Linux/.test(u))os='Linux';
+ const br=/Edg\//.test(u)?'Edge':/SamsungBrowser/.test(u)?'Samsung Internet':/OPR\//.test(u)?'Opera':/Firefox|FxiOS/.test(u)?'Firefox':/CriOS|Chrome/.test(u)?'Chrome':/Safari/.test(u)?'Safari':'';
+ return br?os+' · '+br:os}
+let hadirT=null,hadirOff=false;
+function hadirPing(){if(hadirOff||mode!=='user'||document.hidden)return;
+ try{const r=sb.rpc('ping_peranti',{p_device:DEVID,p_label:devLabel()});if(r&&r.then)r.then(({error})=>{if(error){console.warn('ping_peranti',error);if(/PGRST202|42883|Could not find|does not exist/i.test((error.code||'')+' '+(error.message||'')))hadirOff=true}},()=>{})}catch(e){}}
+function hadirStart(){hadirStop();hadirPing();hadirT=setInterval(hadirPing,60000)}
+function hadirStop(){if(hadirT)clearInterval(hadirT);hadirT=null}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&hadirT)hadirPing()});
+
+/* admin backend: its own sign-in (kept for this tab only), separate from the parent's sign-in */
+function demoAdmin(){let s=null;try{s=JSON.parse(sessionStorage.getItem('pnq-demo-admin'))}catch(e){}
+ const row=(em,a)=>{const dv=Object.values(ljson('pnq-demo-hadir',{})[em]||{}),t=klDate(),last=dv.reduce((m,d)=>Math.max(m,d.last),0);
+  return {user_id:em,email:em,nama_pengguna:a?a.nama_pengguna:null,nama:a?a.nama:null,no_ahli:a?a.no_ahli:null,akses_penuh:a?a.akses_penuh:!/^nobuy/i.test(em),didaftar:a?a.didaftar:new Date(dv.reduce((m,d)=>Math.min(m,d.first),Date.now())).toISOString(),
+   akhir_dilihat:last?new Date(last).toISOString():null,dalam_talian:!!last&&Date.now()-last<120000,saat_jumlah:dv.reduce((x,d)=>x+d.saat,0),saat_hari_ini:dv.reduce((x,d)=>x+(d.hari===t?d.saat_hari:0),0),
+   bil_peranti:dv.length,peranti:dv.sort((p,q)=>q.last-p.last).map(d=>({label:d.label,akhir:new Date(d.last).toISOString(),saat:d.saat}))}};
+ const fail=(msg)=>({data:null,error:{message:msg,context:{json:async()=>({error:msg})}}});
+ return {demo:true,
+  auth:{getSession:async()=>({data:{session:s}}),
+   signInWithPassword:async({email})=>{s={user:{email:String(email).toLowerCase()}};try{sessionStorage.setItem('pnq-demo-admin',JSON.stringify(s))}catch(e){}return {error:null}},
+   signOut:async()=>{s=null;try{sessionStorage.removeItem('pnq-demo-admin')}catch(e){}}},
+  rpc:async fn=>{if(!s)return {data:null,error:{message:'not signed in'}};if(fn==='adakah_admin')return {data:true,error:null};
+   if(fn==='admin_senarai_ahli'){const A=ljson('pnq-demo-ahli',[]),H=ljson('pnq-demo-hadir',{});const rows=A.map(a=>row(a.email,a));Object.keys(H).forEach(em=>{if(!A.some(a=>a.email===em))rows.push(row(em,null))});
+    rows.sort((p,q)=>(q.akhir_dilihat||'').localeCompare(p.akhir_dilihat||'')||q.didaftar.localeCompare(p.didaftar));return {data:rows,error:null}}
+   return {data:null,error:{message:'unknown'}}},
+  functions:{invoke:async(name,{body})=>{if(!s)return fail('Sila log masuk semula.');const A=ljson('pnq-demo-ahli',[]);
+   const nama=String(body.nama||'').trim(),u=String(body.nama_pengguna||'').trim().toLowerCase(),p=String(body.kata_laluan||'');
+   if(!nama||nama.length>40)return fail('Nama mesti antara 1 hingga 40 aksara.');if(!/^[a-z0-9_]{3,20}$/.test(u))return fail('Nama pengguna mesti 3 hingga 20 aksara: huruf kecil, nombor atau _ sahaja.');
+   if(p.length<8)return fail('Kata laluan mesti sekurang-kurangnya 8 aksara.');if(A.some(a=>a.nama_pengguna===u))return fail('Nama pengguna ini sudah digunakan.');
+   const r={no_ahli:A.reduce((m,a)=>Math.max(m,a.no_ahli),0)+1,nama,nama_pengguna:u,email:u+'@'+CONFIG.MEMBER_DOMAIN,akses_penuh:body.akses_penuh!==false,didaftar:new Date().toISOString()};A.push(r);ljput('pnq-demo-ahli',A);return {data:r,error:null}}}}}
+const adSb=(CONFIG.SUPABASE_URL&&window.supabase)?(()=>{let st;try{st=window.sessionStorage}catch(e){}return window.supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY,{auth:{storageKey:'pp-admin-auth',storage:st,persistSession:!!st,detectSessionInUrl:false}})})():demoAdmin();
+
+const BULAN=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
+const tkh=v=>{if(!v)return '';const d=new Date(v);return d.getDate()+' '+BULAN[d.getMonth()]+' '+d.getFullYear()};
+const jam=v=>{const d=new Date(v);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const tempoh=s=>{s=+s||0;if(s<60)return s?'Kurang 1 min':'0 min';const m=Math.floor(s/60),h=Math.floor(m/60);return h?h+' j '+(m%60)+' min':m+' min'};
+const lalu=v=>{if(!v)return 'Belum pernah';const s=(Date.now()-new Date(v))/1000;if(s<3600)return Math.max(1,Math.round(s/60))+' min lalu';if(s<86400)return Math.round(s/3600)+' jam lalu';const d=Math.round(s/86400);return d<30?d+' hari lalu':tkh(v)};
+const noAhli=n=>n?'PP-'+String(n).padStart(4,'0'):'';
+async function fnErr(error){try{const j=await error.context.json();if(j&&j.error)return j.error}catch(e){}return error&&error.message||'Ralat tidak diketahui.'}
+
+const PWORDS=['bulan','bintang','pelangi','roket','planet','awan','ceri','epal','oren','nanas','durian','kucing','arnab','gajah','zirafah','ikan','itik','burung','rama','bola','wau','topi','payung','kereta','layang','ombak','pantai','gunung','hutan','bunga','daun','manis','ceria','pantas','hebat','comel','biru','hijau','merah','ungu','kuning','emas'];
+function genPass(){const r=new Uint32Array(3);crypto.getRandomValues(r);return PWORDS[r[0]%PWORDS.length]+'-'+PWORDS[r[1]%PWORDS.length]+'-'+String(100+r[2]%900)}
+function suggestUser(n){const b=String(n||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'').slice(0,14);if(b.length<3)return '';const r=new Uint32Array(1);crypto.getRandomValues(r);return b+(10+r[0]%90)}
+
+let adRows=[],adTimer=null,adLast=null,dlCap=null;
+function adOpen(){$('#adm').hidden=false;adCheck()}
+function adClose(){$('#adm').hidden=true;if(adTimer)clearInterval(adTimer);adTimer=null;if(location.hash==='#admin')history.replaceState(null,'',location.pathname+location.search)}
+async function adCheck(){const {data}=await adSb.auth.getSession();if(!data||!data.session)return adShowLogin();
+ const {data:ok,error}=await adSb.rpc('adakah_admin');
+ if(error){adShowLogin(/adakah_admin|PGRST202|42883/.test((error.code||'')+(error.message||''))?'Pangkalan data belum disediakan. Jalankan admin-ahli.sql dalam Supabase dahulu.':'Tidak dapat semak akaun admin. Cuba lagi.');return}
+ if(!ok){await adSb.auth.signOut();adShowLogin('Akaun ini bukan admin.');return}
+ $('#adLogin').hidden=true;$('#adMain').hidden=false;$('#adOut').hidden=false;
+ if(!$('#rPass').value)$('#rPass').value=genPass();
+ adLoad();if(adTimer)clearInterval(adTimer);adTimer=setInterval(()=>{if(!document.hidden)adLoad()},20000)}
+function adShowLogin(msg){$('#adMain').hidden=true;$('#adOut').hidden=true;$('#adLogin').hidden=false;$('#adLmsg').textContent=msg||'';if(adTimer)clearInterval(adTimer);adTimer=null}
+$('#adLogin').onsubmit=async e=>{e.preventDefault();$('#adLmsg').textContent='Sedang log masuk…';
+ const {error}=await adSb.auth.signInWithPassword({email:$('#adEm').value.trim(),password:$('#adPw').value});
+ $('#adPw').value='';if(error){$('#adLmsg').textContent='E-mel atau kata laluan tidak betul.';return}$('#adLmsg').textContent='';adCheck()};
+$('#adOut').onclick=async()=>{await adSb.auth.signOut();$('#adCardBox').hidden=true;adShowLogin('Anda telah log keluar.')};
+$('#adX').onclick=adClose;
+if($('#admLink'))$('#admLink').onclick=()=>{sfx.tap();adOpen()};
+addEventListener('hashchange',()=>{if(location.hash==='#admin')adOpen()});
+if(location.hash==='#admin')setTimeout(adOpen,0);
+
+async function adLoad(){const {data,error}=await adSb.rpc('admin_senarai_ahli');
+ if(error){$('#lBody').innerHTML=`<tr><td colspan="6" class="empty">Tidak dapat muat senarai. ${esc(error.message||'')}</td></tr>`;return}
+ adRows=data||[];adLast=new Date();adDraw()}
+function adDraw(){const rows=adRows,on=rows.filter(r=>r.dalam_talian);
+ $('#sAhli').textContent=rows.length;$('#sOn').textContent=on.length;$('#sDev').textContent=rows.reduce((x,r)=>x+(+r.bil_peranti||0),0);$('#sHari').textContent=tempoh(rows.reduce((x,r)=>x+(+r.saat_hari_ini||0),0));
+ $('#lTime').textContent=adLast?'Dikemas kini '+jam(adLast):'';
+ const q=$('#lQ').value.trim().toLowerCase(),only=$('#lOn').checked;
+ const list=rows.filter(r=>(!only||r.dalam_talian)&&(!q||[r.nama,r.nama_pengguna,r.email].some(v=>v&&String(v).toLowerCase().includes(q))));
+ $('#lBody').innerHTML=list.length?list.map(r=>{const dv=Array.isArray(r.peranti)?r.peranti:[];
+  return `<tr><td data-l="Status"><span class="dot${r.dalam_talian?' on':''}"></span>${r.dalam_talian?'Dalam talian':esc(lalu(r.akhir_dilihat))}</td>`+
+  `<td data-l="Ahli"><b>${esc(r.nama||r.nama_pengguna||r.email)}</b><small>${r.nama_pengguna?'Nama pengguna: '+esc(r.nama_pengguna):esc(r.email||'')}</small><span class="tag">${r.nama_pengguna?'Ahli':'Ibu bapa (e-mel)'}${r.akses_penuh?' · Akses penuh':' · Percuma'}</span></td>`+
+  `<td data-l="No. ahli">${esc(noAhli(r.no_ahli))||'–'}</td>`+
+  `<td data-l="Masa kegunaan">${esc(tempoh(r.saat_jumlah))}<small>Hari ini: ${esc(tempoh(r.saat_hari_ini))}</small></td>`+
+  `<td data-l="Peranti">${dv.length?`<details><summary>${dv.length} peranti</summary><ul>${dv.map(d=>`<li>${esc(d.label||'Peranti')} · ${esc(lalu(d.akhir))} · ${esc(tempoh(d.saat))}</li>`).join('')}</ul></details>`:'0 peranti'}</td>`+
+  `<td data-l="Didaftar">${esc(tkh(r.didaftar))}</td></tr>`}).join(''):`<tr><td colspan="6" class="empty">${rows.length?'Tiada yang sepadan.':'Belum ada akaun.'}</td></tr>`}
+$('#lQ').oninput=adDraw;$('#lOn').onchange=adDraw;$('#lRef').onclick=adLoad;
+let userTouched=false;
+$('#rNama').oninput=()=>{if(!userTouched)$('#rUser').value=suggestUser($('#rNama').value)};
+$('#rUser').oninput=()=>{userTouched=true;const v=$('#rUser').value.toLowerCase().replace(/[^a-z0-9_]/g,'');if(v!==$('#rUser').value)$('#rUser').value=v};
+$('#rGen').onclick=()=>{$('#rPass').value=genPass()};
+let lastCard=null;
+$('#adReg').onsubmit=async e=>{e.preventDefault();const m=$('#rMsg');m.className='msg';
+ const body={nama:$('#rNama').value.trim(),nama_pengguna:$('#rUser').value.trim(),kata_laluan:$('#rPass').value,akses_penuh:$('#rFull').checked};
+ if(!/^[a-z0-9_]{3,20}$/.test(body.nama_pengguna)){m.textContent='Nama pengguna mesti 3 hingga 20 aksara: huruf kecil, nombor atau _ sahaja.';return}
+ if(body.kata_laluan.length<8){m.textContent='Kata laluan mesti sekurang-kurangnya 8 aksara.';return}
+ m.textContent='Sedang mendaftar…';$('#rGo').disabled=true;
+ const {data,error}=await adSb.functions.invoke('daftar-ahli',{body});$('#rGo').disabled=false;
+ if(error){m.textContent=await fnErr(error);return}
+ m.className='msg ok';m.textContent='Berjaya didaftarkan: '+data.nama_pengguna+' ('+noAhli(data.no_ahli)+').';
+ lastCard={nama:data.nama,user:data.nama_pengguna,pass:body.kata_laluan,no:noAhli(data.no_ahli),tarikh:tkh(data.didaftar)};
+ $('#adCardBox').hidden=false;$('#cMsg').textContent='';await drawCard(lastCard);$('#adCardBox').scrollIntoView({behavior:'smooth',block:'start'});
+ $('#rNama').value='';$('#rUser').value='';userTouched=false;$('#rPass').value=genPass();adLoad()};
+
+/* membership card, drawn on a canvas (1012 x 638, bank-card shape) */
+const imgP={};function loadImg(src){return imgP[src]=imgP[src]||new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function fitText(c,t,max,size,wt){let s=size;do{c.font=`${wt} ${s}px Fredoka, system-ui, sans-serif`;if(c.measureText(t).width<=max)break;s-=2}while(s>14);return s}
+async function drawCard(d){const cv=$('#adCv'),c=cv.getContext('2d'),W=1012,H=638;
+ try{await Promise.all(['700 64px Fredoka','600 30px Fredoka','500 20px Fredoka'].map(f=>document.fonts.load(f)))}catch(e){}
+ const [pl,po]=await Promise.all([loadImg('assets/planet.webp'),loadImg('assets/poton-present.webp')]);
+ c.clearRect(0,0,W,H);c.save();rr(c,0,0,W,H,44);c.clip();
+ const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#2b2140');g.addColorStop(.55,'#4a2f9a');g.addColorStop(1,'#1f6fb8');c.fillStyle=g;c.fillRect(0,0,W,H);
+ let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ for(let i=0;i<70;i++){c.globalAlpha=.35+rn()*.6;c.fillStyle=i%9?'#ffffff':'#ffd23f';c.beginPath();c.arc(rn()*W,rn()*H,rn()*2.6+.6,0,7);c.fill()}c.globalAlpha=1;
+ if(pl){c.globalAlpha=.95;c.drawImage(pl,640,-150,470,470*pl.height/pl.width);c.globalAlpha=1}
+ else{c.fillStyle='#ffd23f';c.beginPath();c.arc(880,60,190,0,7);c.fill()}
+ c.lineJoin='round';
+ c.font='700 66px Fredoka, system-ui, sans-serif';c.lineWidth=12;c.strokeStyle='#2b2140';c.strokeText('Planet Poton',44,104);c.fillStyle='#ffd23f';c.fillText('Planet Poton',44,104);
+ c.font='600 26px Fredoka, system-ui, sans-serif';c.fillStyle='#ffffff';c.fillText('Kad Keahlian',48,146);
+ rr(c,40,176,620,372,30);c.fillStyle='#ffffffee';c.fill();c.lineWidth=4;c.strokeStyle='#ffd23f';c.stroke();
+ const field=(lab,val,y,size,col)=>{c.fillStyle='#7a6f99';c.font='500 20px Fredoka, system-ui, sans-serif';c.fillText(lab,72,y);const s=fitText(c,val,560,size,600);c.font=`600 ${s}px Fredoka, system-ui, sans-serif`;c.fillStyle=col||'#2b2140';c.fillText(val,72,y+s+4)};
+ field('Nama',d.nama,214,40);
+ field('Nama pengguna',d.user,312,34,'#4a2f9a');
+ field('Kata laluan',d.pass,402,34,'#c0245c');
+ c.strokeStyle='#e3dcf7';c.lineWidth=2;c.beginPath();c.moveTo(72,488);c.lineTo(628,488);c.stroke();
+ c.font='500 20px Fredoka, system-ui, sans-serif';c.fillStyle='#7a6f99';c.fillText('No. ahli',72,520);c.fillText('Tarikh daftar',360,520);
+ c.font='600 24px Fredoka, system-ui, sans-serif';c.fillStyle='#2b2140';c.fillText(d.no,168,521);c.fillText(d.tarikh,500,521);
+ if(po){const h=440,w=h*po.width/po.height;c.drawImage(po,W-w-24,H-h-34,w,h)}
+ c.font='500 22px Fredoka, system-ui, sans-serif';c.fillStyle='#ffffff';c.fillText('Log masuk di '+CONFIG.SITE_TEXT,44,600);
+ c.restore()}
+function cardBlob(){return new Promise(r=>{try{$('#adCv').toBlob(b=>r(b),'image/png')}catch(e){r(null)}})}
+const inFrame=(()=>{try{return window.top!==window.self}catch(e){return true}})();
+if(inFrame)$('#cPr').hidden=true;
+function getDl(){return Promise.resolve(null)}
+$('#cDl').onclick=async()=>{if(!lastCard)return;const m=$('#cMsg');m.className='msg';m.textContent='';const b=await cardBlob();if(!b){m.textContent='Tidak dapat jana fail gambar.';return}
+ const fn='kad-ahli-'+lastCard.user+'.png',dl=await getDl();
+ if(dl){try{await dl.save({filename:fn,data:b});m.className='msg ok';m.textContent='Kad disimpan.'}catch(e){m.textContent=e&&e.code==='declined'?'Muat turun dibatalkan.':'Tidak dapat muat turun di sini.'}return}
+ const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
+$('#cPr').onclick=()=>{if(!lastCard)return;let u='';try{u=$('#adCv').toDataURL('image/png')}catch(e){}if(!u)return;const p=$('#prt');p.innerHTML='';const im=new Image();im.onload=()=>{try{window.print()}catch(e){}};im.src=u;p.appendChild(im)};
+$('#cCp').onclick=async()=>{if(!lastCard)return;const t=`Planet Poton\nNama: ${lastCard.nama}\nNama pengguna: ${lastCard.user}\nKata laluan: ${lastCard.pass}\nNo. ahli: ${lastCard.no}\nLog masuk di https://${CONFIG.SITE_TEXT}`;
+ try{await navigator.clipboard.writeText(t);$('#cMsg').className='msg ok';$('#cMsg').textContent='Butiran disalin.'}catch(e){$('#cMsg').className='msg';$('#cMsg').textContent='Tidak dapat salin di sini.'}};
+
 }
 
 /* lock screen gestures */

@@ -1,0 +1,88 @@
+// Planet Poton: daftar ahli baharu (dipanggil dari halaman admin)
+// Hanya admin (e-mel dalam jadual public.admins) boleh daftar.
+// Akaun dibuat dengan kunci service role di pelayan, jadi kunci itu tidak pernah ada dalam kod permainan.
+//
+// Cara pasang: Supabase > Edge Functions > Deploy a new function > Via Editor,
+// namakan "daftar-ahli", tampal fail ini, kemudian Deploy.
+// Dalam tetapan fungsi, matikan "Verify JWT with legacy secret" (fungsi ini semak sendiri siapa yang memanggil).
+// SUPABASE_URL dan SUPABASE_SERVICE_ROLE_KEY disediakan oleh Supabase secara automatik.
+// Pilihan: secret MEMBER_DOMAIN (mesti sama dengan CONFIG.MEMBER_DOMAIN dalam index.html).
+
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const admin = createClient(
+  Deno.env.get("SUPABASE_URL")!,
+  Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+  { auth: { persistSession: false, autoRefreshToken: false } },
+);
+const DOMAIN = Deno.env.get("MEMBER_DOMAIN") ?? "ahli.graffitimalaysia.com";
+
+const cors = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+const out = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
+  if (req.method !== "POST") return out({ error: "Kaedah tidak dibenarkan." }, 405);
+
+  // 1. Siapa yang memanggil, dan adakah dia admin?
+  const jwt = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
+  const { data: who, error: whoErr } = await admin.auth.getUser(jwt);
+  const callerEmail = who?.user?.email?.toLowerCase();
+  if (whoErr || !callerEmail) return out({ error: "Sila log masuk semula." }, 401);
+  const { data: admins, error: aErr } = await admin.from("admins").select("email");
+  if (aErr) return out({ error: "Jadual admins belum ada. Jalankan admin-ahli.sql dahulu." }, 500);
+  if (!(admins ?? []).some((a: { email: string }) => a.email.toLowerCase() === callerEmail)) {
+    return out({ error: "Akaun ini bukan admin." }, 403);
+  }
+
+  // 2. Semak maklumat ahli baharu.
+  let b: any;
+  try { b = await req.json(); } catch { return out({ error: "Data tidak sah." }, 400); }
+  const nama = String(b?.nama ?? "").trim().replace(/\s+/g, " ");
+  const user = String(b?.nama_pengguna ?? "").trim().toLowerCase();
+  const pass = String(b?.kata_laluan ?? "");
+  const penuh = b?.akses_penuh !== false;
+  if (nama.length < 1 || nama.length > 40) return out({ error: "Nama mesti antara 1 hingga 40 aksara." }, 400);
+  if (!/^[a-z0-9_]{3,20}$/.test(user)) {
+    return out({ error: "Nama pengguna mesti 3 hingga 20 aksara: huruf kecil, nombor atau _ sahaja." }, 400);
+  }
+  if (pass.length < 8 || pass.length > 72) return out({ error: "Kata laluan mesti sekurang-kurangnya 8 aksara." }, 400);
+
+  const { data: taken } = await admin.from("ahli").select("user_id").eq("nama_pengguna", user).maybeSingle();
+  if (taken) return out({ error: "Nama pengguna ini sudah digunakan." }, 409);
+
+  // 3. Buat akaun log masuk. Tiada e-mel dihantar.
+  const email = `${user}@${DOMAIN}`;
+  const { data: made, error: mkErr } = await admin.auth.admin.createUser({
+    email, password: pass, email_confirm: true, user_metadata: { nama_pengguna: user, nama },
+  });
+  if (mkErr || !made?.user) {
+    if (/already|registered|exists/i.test(mkErr?.message ?? "")) return out({ error: "Nama pengguna ini sudah digunakan." }, 409);
+    return out({ error: "Tidak dapat buat akaun: " + (mkErr?.message ?? "ralat") }, 500);
+  }
+  const uid = made.user.id;
+
+  // 4. Simpan rekod ahli (nombor ahli dijana automatik).
+  const { data: row, error: rErr } = await admin.from("ahli")
+    .insert({ user_id: uid, nama_pengguna: user, nama, akses_penuh: penuh, didaftar_oleh: callerEmail })
+    .select("no_ahli, created_at").single();
+  if (rErr || !row) {
+    await admin.auth.admin.deleteUser(uid);
+    return out({ error: "Tidak dapat simpan rekod ahli: " + (rErr?.message ?? "ralat") }, 500);
+  }
+
+  // 5. Akses penuh: buka semua permainan (sama seperti pembelian).
+  if (penuh) {
+    await admin.from("purchases").upsert(
+      { order_number: "AHLI-" + String(row.no_ahli).padStart(4, "0"), email, amount: 0 },
+      { onConflict: "order_number" },
+    );
+  }
+
+  return out({ no_ahli: row.no_ahli, nama, nama_pengguna: user, email, akses_penuh: penuh, didaftar: row.created_at });
+});
