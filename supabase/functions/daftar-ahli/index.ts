@@ -1,5 +1,5 @@
-// Planet Poton: daftar ahli baharu (dipanggil dari halaman admin)
-// Hanya admin (e-mel dalam jadual public.admins) boleh daftar.
+// Planet Poton: daftar ahli baharu dan buang keahlian (dipanggil dari halaman admin)
+// Hanya admin (e-mel dalam jadual public.admins) boleh guna fungsi ini.
 // Akaun dibuat dengan kunci service role di pelayan, jadi kunci itu tidak pernah ada dalam kod permainan.
 //
 // Cara pasang: Supabase > Edge Functions > Deploy a new function > Via Editor,
@@ -40,9 +40,33 @@ Deno.serve(async (req) => {
     return out({ error: "Akaun ini bukan admin." }, 403);
   }
 
-  // 2. Semak maklumat ahli baharu.
   let b: any;
   try { b = await req.json(); } catch { return out({ error: "Data tidak sah." }, 400); }
+
+  // Buang keahlian: padam akaun log masuk. Rekod ahli, peranti dan anak dipadam sekali (on delete cascade).
+  // Rekod pembayaran sebenar disimpan; hanya rekod akses "AHLI-..." yang dibuat oleh halaman admin dipadam.
+  if (b?.tindakan === "buang") {
+    const uid = String(b?.user_id ?? "");
+    if (!/^[0-9a-f-]{36}$/i.test(uid)) return out({ error: "Akaun tidak sah." }, 400);
+    const { data: t, error: tErr } = await admin.auth.admin.getUserById(uid);
+    if (tErr || !t?.user) return out({ error: "Akaun tidak dijumpai." }, 404);
+    const raw = t.user.email ?? "";
+    const temail = raw.toLowerCase();
+    if (temail && temail === callerEmail) return out({ error: "Anda tidak boleh buang akaun anda sendiri." }, 400);
+    if ((admins ?? []).some((a: { email: string }) => a.email.toLowerCase() === temail)) {
+      return out({ error: "Akaun admin tidak boleh dibuang di sini. Keluarkan e-mel itu daripada jadual admins dahulu." }, 400);
+    }
+    const { error: dErr } = await admin.auth.admin.deleteUser(uid);
+    if (dErr) return out({ error: "Tidak dapat buang akaun: " + dErr.message }, 500);
+    if (temail) {
+      const emails = [...new Set([raw, temail])];
+      await admin.from("purchases").delete().in("email", emails).like("order_number", "AHLI-%");
+      await admin.from("kid_limits").delete().in("email", emails);
+    }
+    return out({ dibuang: true, email: temail });
+  }
+
+  // 2. Semak maklumat ahli baharu.
   const nama = String(b?.nama ?? "").trim().replace(/\s+/g, " ");
   const user = String(b?.nama_pengguna ?? "").trim().toLowerCase();
   const pass = String(b?.kata_laluan ?? "");

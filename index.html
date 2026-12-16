@@ -827,6 +827,15 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 #adm button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 16px;font-weight:600}
 #adm .pri{background:#ff5fa8;color:#fff;font-size:17px}
 #adm .sec{background:#efeafc;color:#2b2140}
+#adm .del{background:#c0245c;color:#fff}
+#adm .del:disabled{opacity:.45;cursor:not-allowed}
+#adm .mini{min-height:36px;padding:4px 12px;font-size:14px;background:#fde7f0;color:#a01d4d}
+#adm select{font:inherit;font-size:15px;padding:6px 8px;border:2px solid #cfc6ea;border-radius:10px;background:#fff;color:#2b2140;min-height:36px}
+#adm .mdl{position:fixed;inset:0;z-index:5;background:#2b2140a6;display:grid;place-items:center;padding:16px;overflow:auto}
+#adm .mbox{max-width:470px;width:100%;box-shadow:0 10px 40px #2b214066}
+#adm .mbox ul{margin:0;padding-left:20px;display:grid;gap:4px}
+#adm .who{margin:0;font-size:17px}
+#adm .ok2{color:#1d8a4a;font-size:13px;font-weight:600}
 #adm .ah button{background:#ffffff1f;color:#fff}
 #adm .row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
 #adm .row>label{flex:1 1 200px}
@@ -899,9 +908,24 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
    <section class="cd">
     <div class="tools"><h2 style="margin-right:auto">Senarai ahli</h2><span class="note" id="lTime"></span><button class="sec" type="button" id="lRef">Kemas kini</button></div>
     <div class="tools"><input id="lQ" type="search" placeholder="Cari nama, nama pengguna atau e-mel"><label class="ck" style="font-size:15px"><input id="lOn" type="checkbox">Dalam talian sahaja</label></div>
-    <div class="scroll"><table><thead><tr><th>Status</th><th>Ahli</th><th>No. ahli</th><th>Masa kegunaan</th><th>Peranti</th><th>Didaftar</th></tr></thead><tbody id="lBody"></tbody></table></div>
-    <p class="note">Dalam talian bermaksud permainan dibuka dalam 2 minit terakhir. Masa kegunaan dikira semasa permainan dibuka dan dilog masuk.</p>
+    <div class="scroll"><table><thead><tr><th>Status</th><th>Ahli</th><th>No. ahli</th><th>Masa kegunaan</th><th>Peranti</th><th>Anak</th><th>Didaftar</th><th>Tindakan</th></tr></thead><tbody id="lBody"></tbody></table></div>
+    <p class="note">Dalam talian bermaksud permainan dibuka dalam 2 minit terakhir. Masa kegunaan dikira semasa permainan dibuka dan dilog masuk. Had anak ialah 3 secara lalai; pilih 4 atau 5 untuk menaikkannya. Anak sedia ada tidak dipadam jika had diturunkan.</p>
    </section>
+  </div>
+ </div>
+ <div class="mdl" id="bgMdl" hidden>
+  <div class="cd mbox" role="dialog" aria-modal="true" aria-labelledby="bgT">
+   <h2 id="bgT">Buang keahlian?</h2>
+   <p class="who" id="bgWho"></p>
+   <ul class="note">
+    <li>Akaun ini dipadam dan tidak boleh digunakan untuk log masuk lagi.</li>
+    <li>Nama anak, bintang dan kemajuan permainan dalam akaun ini turut dipadam.</li>
+    <li>Tindakan ini tidak boleh dibatalkan.</li>
+   </ul>
+   <p class="warn" id="bgPaid" hidden>Rekod pembayaran akaun ini disimpan. Jika pemilik e-mel ini mendaftar semula, akses penuh akan terbuka semula.</p>
+   <label>Untuk sahkan, taip <span id="bgKey"></span><input id="bgIn" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off"></label>
+   <div class="tools"><button class="sec" type="button" id="bgNo">Batal</button><button class="del" type="button" id="bgGo" disabled>Buang keahlian</button></div>
+   <p class="msg" id="bgMsg"></p>
   </div>
  </div>
 </div>
@@ -1235,10 +1259,10 @@ function demoBackend(){
  const from=t=>{let op='select',row=null,id=null,one=false;const q={select(){return q},order(){return q},limit(){return q},single(){one=true;return q},
   eq(_,v){id=v;return q},insert(r){op='insert';row=r;return q},update(r){op='update';row=r;return q},delete(){op='delete';return q},
   then(ok,bad){let data=null,error=null;const me=db.session&&db.session.email;
-   if(t==='kid_limits'){const m=me&&me.match(/^max([1-5])/);data=m?[{max_kids:+m[1]}]:[]}
+   if(t==='kid_limits'){const h=ljson('pnq-demo-had',{})[me],m=me&&me.match(/^max([1-5])/);data=h?[{max_kids:h}]:m?[{max_kids:+m[1]}]:[]}
    else if(t==='purchases'){const dm=demoMember(me);data=me&&!/^nobuy/i.test(me)&&(!dm||dm.akses_penuh)?[{order_number:'DEMO'}]:[]}
    else if(op==='select')data=db.kids.filter(k=>k.owner===me).map(k=>JSON.parse(JSON.stringify(k)));
-   else if(op==='insert'){const lm=me&&me.match(/^max([1-5])/),lim=lm?+lm[1]:3;if(db.kids.filter(k=>k.owner===me).length>=lim)error={message:'max '+lim};else{const k={id:String(Date.now()),owner:me,color:0,stars:[0,0,0,0,0,0,0,0,0],stats:{},outfit:0,...row};db.kids.push(k);put();data=one?{...k}:[k]}}
+   else if(op==='insert'){const lh=ljson('pnq-demo-had',{})[me],lm=me&&me.match(/^max([1-5])/),lim=lh||(lm?+lm[1]:3);if(db.kids.filter(k=>k.owner===me).length>=lim)error={message:'max '+lim};else{const k={id:String(Date.now()),owner:me,color:0,stars:[0,0,0,0,0,0,0,0,0],stats:{},outfit:0,...row};db.kids.push(k);put();data=one?{...k}:[k]}}
    else if(op==='update'){const k=db.kids.find(k=>k.id===id&&k.owner===me);if(k){Object.assign(k,row);put()}}
    else if(op==='delete'){db.kids=db.kids.filter(k=>!(k.id===id&&k.owner===me));put()}
    return Promise.resolve({data,error}).then(ok,bad)}};return q};
@@ -2159,21 +2183,26 @@ function hadirStop(){if(hadirT)clearInterval(hadirT);hadirT=null}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&hadirT)hadirPing()});
 
 /* admin backend: its own sign-in (kept for this tab only), separate from the parent's sign-in */
+const demoKids=()=>{const d=ljson('pnq-demo',{});return Array.isArray(d.kids)?d.kids:[]};
 function demoAdmin(){let s=null;try{s=JSON.parse(sessionStorage.getItem('pnq-demo-admin'))}catch(e){}
  const row=(em,a)=>{const dv=Object.values(ljson('pnq-demo-hadir',{})[em]||{}),t=klDate(),last=dv.reduce((m,d)=>Math.max(m,d.last),0);
   return {user_id:em,email:em,nama_pengguna:a?a.nama_pengguna:null,nama:a?a.nama:null,no_ahli:a?a.no_ahli:null,akses_penuh:a?a.akses_penuh:!/^nobuy/i.test(em),didaftar:a?a.didaftar:new Date(dv.reduce((m,d)=>Math.min(m,d.first),Date.now())).toISOString(),
    akhir_dilihat:last?new Date(last).toISOString():null,dalam_talian:!!last&&Date.now()-last<120000,saat_jumlah:dv.reduce((x,d)=>x+d.saat,0),saat_hari_ini:dv.reduce((x,d)=>x+(d.hari===t?d.saat_hari:0),0),
-   bil_peranti:dv.length,peranti:dv.sort((p,q)=>q.last-p.last).map(d=>({label:d.label,akhir:new Date(d.last).toISOString(),saat:d.saat}))}};
+   had_anak:ljson('pnq-demo-had',{})[em]||3,bil_anak:demoKids().filter(k=>k.owner===em).length,adalah_admin:!!s&&s.user.email===em,bil_peranti:dv.length,peranti:dv.sort((p,q)=>q.last-p.last).map(d=>({label:d.label,akhir:new Date(d.last).toISOString(),saat:d.saat}))}};
  const fail=(msg)=>({data:null,error:{message:msg,context:{json:async()=>({error:msg})}}});
  return {demo:true,
   auth:{getSession:async()=>({data:{session:s}}),
    signInWithPassword:async({email})=>{s={user:{email:String(email).toLowerCase()}};try{sessionStorage.setItem('pnq-demo-admin',JSON.stringify(s))}catch(e){}return {error:null}},
    signOut:async()=>{s=null;try{sessionStorage.removeItem('pnq-demo-admin')}catch(e){}}},
-  rpc:async fn=>{if(!s)return {data:null,error:{message:'not signed in'}};if(fn==='adakah_admin')return {data:true,error:null};
-   if(fn==='admin_senarai_ahli'){const A=ljson('pnq-demo-ahli',[]),H=ljson('pnq-demo-hadir',{});const rows=A.map(a=>row(a.email,a));Object.keys(H).forEach(em=>{if(!A.some(a=>a.email===em))rows.push(row(em,null))});
+  rpc:async (fn,a)=>{if(!s)return {data:null,error:{message:'not signed in'}};if(fn==='adakah_admin')return {data:true,error:null};
+   if(fn==='admin_senarai_ahli'){const A=ljson('pnq-demo-ahli',[]),H=ljson('pnq-demo-hadir',{});const rows=A.map(a=>row(a.email,a));const seen=new Set(A.map(a=>a.email));[...Object.keys(H),...demoKids().map(k=>k.owner)].forEach(em=>{if(em&&!seen.has(em)){seen.add(em);rows.push(row(em,null))}});
     rows.sort((p,q)=>(q.akhir_dilihat||'').localeCompare(p.akhir_dilihat||'')||q.didaftar.localeCompare(p.didaftar));return {data:rows,error:null}}
+   if(fn==='admin_tetap_had_anak'){const n=+a.p_had;if(![3,4,5].includes(n))return {data:null,error:{message:'had mesti 3, 4 atau 5'}};const L=ljson('pnq-demo-had',{});if(n===3)delete L[a.p_user];else L[a.p_user]=n;ljput('pnq-demo-had',L);return {data:n,error:null}}
    return {data:null,error:{message:'unknown'}}},
   functions:{invoke:async(name,{body})=>{if(!s)return fail('Sila log masuk semula.');const A=ljson('pnq-demo-ahli',[]);
+   if(body.tindakan==='buang'){const em=String(body.user_id||'');if(!em)return fail('Akaun tidak sah.');if(em===s.user.email)return fail('Anda tidak boleh buang akaun anda sendiri.');
+    ljput('pnq-demo-ahli',A.filter(a=>a.email!==em));const H=ljson('pnq-demo-hadir',{});delete H[em];ljput('pnq-demo-hadir',H);const L=ljson('pnq-demo-had',{});delete L[em];ljput('pnq-demo-had',L);
+    const d=ljson('pnq-demo',{});if(Array.isArray(d.kids)){d.kids=d.kids.filter(k=>k.owner!==em);if(d.session&&d.session.email===em)d.session=null;ljput('pnq-demo',d)}return {data:{dibuang:true,email:em},error:null}}
    const nama=String(body.nama||'').trim(),u=String(body.nama_pengguna||'').trim().toLowerCase(),p=String(body.kata_laluan||'');
    if(!nama||nama.length>40)return fail('Nama mesti antara 1 hingga 40 aksara.');if(!/^[a-z0-9_]{3,20}$/.test(u))return fail('Nama pengguna mesti 3 hingga 20 aksara: huruf kecil, nombor atau _ sahaja.');
    if(p.length<8)return fail('Kata laluan mesti sekurang-kurangnya 8 aksara.');if(A.some(a=>a.nama_pengguna===u))return fail('Nama pengguna ini sudah digunakan.');
@@ -2201,7 +2230,7 @@ async function adCheck(){const {data}=await adSb.auth.getSession();if(!data||!da
  if(!ok){await adSb.auth.signOut();adShowLogin('Akaun ini bukan admin.');return}
  $('#adLogin').hidden=true;$('#adMain').hidden=false;$('#adOut').hidden=false;
  if(!$('#rPass').value)$('#rPass').value=genPass();
- adLoad();if(adTimer)clearInterval(adTimer);adTimer=setInterval(()=>{if(!document.hidden)adLoad()},20000)}
+ adLoad();if(adTimer)clearInterval(adTimer);adTimer=setInterval(()=>{if(!document.hidden)adLoad(true)},20000)}
 function adShowLogin(msg){$('#adMain').hidden=true;$('#adOut').hidden=true;$('#adLogin').hidden=false;$('#adLmsg').textContent=msg||'';if(adTimer)clearInterval(adTimer);adTimer=null}
 $('#adLogin').onsubmit=async e=>{e.preventDefault();$('#adLmsg').textContent='Sedang log masuk…';
  const {error}=await adSb.auth.signInWithPassword({email:$('#adEm').value.trim(),password:$('#adPw').value});
@@ -2212,8 +2241,9 @@ if($('#admLink'))$('#admLink').onclick=()=>{sfx.tap();adOpen()};
 addEventListener('hashchange',()=>{if(location.hash==='#admin')adOpen()});
 if(location.hash==='#admin')setTimeout(adOpen,0);
 
-async function adLoad(){const {data,error}=await adSb.rpc('admin_senarai_ahli');
- if(error){$('#lBody').innerHTML=`<tr><td colspan="6" class="empty">Tidak dapat muat senarai. ${esc(error.message||'')}</td></tr>`;return}
+async function adLoad(auto){if(auto===true){const a=document.activeElement;if((a&&a.closest&&a.closest('#lBody'))||!$('#bgMdl').hidden)return}
+ const {data,error}=await adSb.rpc('admin_senarai_ahli');
+ if(error){$('#lBody').innerHTML=`<tr><td colspan="8" class="empty">Tidak dapat muat senarai. ${esc(error.message||'')}</td></tr>`;return}
  adRows=data||[];adLast=new Date();adDraw()}
 function adDraw(){const rows=adRows,on=rows.filter(r=>r.dalam_talian);
  $('#sAhli').textContent=rows.length;$('#sOn').textContent=on.length;$('#sDev').textContent=rows.reduce((x,r)=>x+(+r.bil_peranti||0),0);$('#sHari').textContent=tempoh(rows.reduce((x,r)=>x+(+r.saat_hari_ini||0),0));
@@ -2226,8 +2256,35 @@ function adDraw(){const rows=adRows,on=rows.filter(r=>r.dalam_talian);
   `<td data-l="No. ahli">${esc(noAhli(r.no_ahli))||'–'}</td>`+
   `<td data-l="Masa kegunaan">${esc(tempoh(r.saat_jumlah))}<small>Hari ini: ${esc(tempoh(r.saat_hari_ini))}</small></td>`+
   `<td data-l="Peranti">${dv.length?`<details><summary>${dv.length} peranti</summary><ul>${dv.map(d=>`<li>${esc(d.label||'Peranti')} · ${esc(lalu(d.akhir))} · ${esc(tempoh(d.saat))}</li>`).join('')}</ul></details>`:'0 peranti'}</td>`+
-  `<td data-l="Didaftar">${esc(tkh(r.didaftar))}</td></tr>`}).join(''):`<tr><td colspan="6" class="empty">${rows.length?'Tiada yang sepadan.':'Belum ada akaun.'}</td></tr>`}
-$('#lQ').oninput=adDraw;$('#lOn').onchange=adDraw;$('#lRef').onclick=adLoad;
+  `<td data-l="Anak">${esc(+r.bil_anak||0)} anak<br><select data-had="${esc(r.user_id)}" aria-label="Had anak untuk ${esc(r.nama||r.nama_pengguna||r.email||'')}">${[3,4,5].map(n=>`<option value="${n}"${(+r.had_anak||3)===n?' selected':''}>Had ${n}${n===3?' (lalai)':''}</option>`).join('')}</select><small class="hs"></small></td>`+
+  `<td data-l="Didaftar">${esc(tkh(r.didaftar))}</td>`+
+  `<td data-l="Tindakan">${r.adalah_admin?'<span class="tag">Admin</span>':`<button class="mini" type="button" data-buang="${esc(r.user_id)}">Buang keahlian</button>`}</td></tr>`}).join(''):`<tr><td colspan="8" class="empty">${rows.length?'Tiada yang sepadan.':'Belum ada akaun.'}</td></tr>`}
+$('#lQ').oninput=adDraw;$('#lOn').onchange=adDraw;$('#lRef').onclick=()=>adLoad();
+/* child limit per account: 3 (default), 4 or 5 */
+$('#lBody').addEventListener('change',async e=>{const sel=e.target.closest('select[data-had]');if(!sel)return;
+ const r=adRows.find(x=>String(x.user_id)===sel.dataset.had),n=+sel.value,st=sel.parentNode.querySelector('.hs');if(!r)return;
+ sel.disabled=true;st.className='hs';st.textContent='Sedang simpan…';
+ const {error}=await adSb.rpc('admin_tetap_had_anak',{p_user:r.user_id,p_had:n});sel.disabled=false;
+ if(error){sel.value=String(+r.had_anak||3);st.className='hs msg';st.textContent=/admin_tetap_had_anak|PGRST202|42883/.test((error.code||'')+(error.message||''))?'Jalankan admin-ahli.sql terkini dahulu.':'Tidak dapat simpan.';return}
+ r.had_anak=n;st.className='hs ok2';st.textContent='Disimpan: had '+n+' anak.'});
+/* remove a membership: confirm by typing the username (or email) */
+let bgRow=null;
+const bgKeyOf=r=>r.nama_pengguna||String(r.email||'').toLowerCase();
+function bgClose(){$('#bgMdl').hidden=true;bgRow=null}
+$('#lBody').addEventListener('click',e=>{const b=e.target.closest('button[data-buang]');if(!b)return;
+ const r=adRows.find(x=>String(x.user_id)===b.dataset.buang);if(!r)return;bgRow=r;
+ $('#bgWho').innerHTML=`<b>${esc(r.nama||r.nama_pengguna||r.email)}</b><br><small>${r.nama_pengguna?'Nama pengguna: '+esc(r.nama_pengguna)+(r.no_ahli?' · '+esc(noAhli(r.no_ahli)):''):'E-mel: '+esc(r.email||'')}</small>`;
+ $('#bgKey').innerHTML='<b>'+esc(bgKeyOf(r))+'</b>';$('#bgPaid').hidden=!(!r.nama_pengguna&&r.akses_penuh);
+ $('#bgIn').value='';$('#bgGo').disabled=true;$('#bgMsg').className='msg';$('#bgMsg').textContent='';$('#bgMdl').hidden=false;setTimeout(()=>$('#bgIn').focus(),50)});
+$('#bgIn').oninput=()=>{$('#bgGo').disabled=!bgRow||$('#bgIn').value.trim().toLowerCase()!==bgKeyOf(bgRow)};
+$('#bgNo').onclick=bgClose;
+$('#bgMdl').addEventListener('click',e=>{if(e.target===$('#bgMdl'))bgClose()});
+$('#adm').addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#bgMdl').hidden)bgClose()});
+$('#bgGo').onclick=async()=>{if(!bgRow||$('#bgIn').value.trim().toLowerCase()!==bgKeyOf(bgRow))return;const m=$('#bgMsg'),who=bgRow.nama||bgRow.nama_pengguna||bgRow.email;
+ m.className='msg';m.textContent='Sedang membuang…';$('#bgGo').disabled=true;$('#bgNo').disabled=true;
+ const {error}=await adSb.functions.invoke('daftar-ahli',{body:{tindakan:'buang',user_id:bgRow.user_id}});$('#bgNo').disabled=false;
+ if(error){m.textContent=await fnErr(error);$('#bgGo').disabled=false;return}
+ bgClose();$('#lTime').textContent='Keahlian '+who+' telah dibuang.';adLoad()};
 let userTouched=false;
 $('#rNama').oninput=()=>{if(!userTouched)$('#rUser').value=suggestUser($('#rNama').value)};
 $('#rUser').oninput=()=>{userTouched=true;const v=$('#rUser').value.toLowerCase().replace(/[^a-z0-9_]/g,'');if(v!==$('#rUser').value)$('#rUser').value=v};
