@@ -10,11 +10,9 @@
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const admin = createClient(
-  Deno.env.get("SUPABASE_URL")!,
-  Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-  { auth: { persistSession: false, autoRefreshToken: false } },
-);
+// Kunci rahsia: guna secret SERVICE_KEY (kunci sb_secret_...) kalau ada, kalau tak guna kunci service role lama.
+const SERVICE_KEY = Deno.env.get("SERVICE_KEY") || Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+let admin: any = null;
 const DOMAIN = Deno.env.get("MEMBER_DOMAIN") ?? "ahli.graffitimalaysia.com";
 
 const cors = {
@@ -28,6 +26,20 @@ const out = (body: unknown, status = 200) =>
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return out({ error: "Kaedah tidak dibenarkan." }, 405);
+  try {
+    return await handle(req);
+  } catch (e) {
+    return out({ error: "Ralat fungsi: " + ((e as Error)?.message ?? String(e)) }, 500);
+  }
+});
+
+async function handle(req: Request): Promise<Response> {
+  if (!SERVICE_KEY) {
+    return out({ error: "Kunci rahsia tiada. Tambah secret SERVICE_KEY (kunci sb_secret_...) dalam Edge Functions > Secrets." }, 500);
+  }
+  admin ??= createClient(Deno.env.get("SUPABASE_URL")!, SERVICE_KEY, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
 
   // 1. Siapa yang memanggil, dan adakah dia admin?
   const jwt = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
@@ -109,4 +121,4 @@ Deno.serve(async (req) => {
   }
 
   return out({ no_ahli: row.no_ahli, nama, nama_pengguna: user, email, akses_penuh: penuh, didaftar: row.created_at });
-});
+}
