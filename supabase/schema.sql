@@ -89,8 +89,9 @@ create policy "add kid (limit)" on public.kids
 -- 6. Admin page: member accounts (ahli), devices and online time (peranti), child limits, admin list.
 --    After running, add your own email to public.admins (see the last lines).
 -- Planet Poton: halaman admin (daftar ahli, siapa dalam talian, masa kegunaan, peranti, had anak)
+-- dan sistem ejen (daftar ejen, ahli di bawah ejen, komisen jualan)
 -- Tampal semua ini dalam Supabase > SQL Editor > New query, kemudian tekan Run.
--- Selepas itu, tambah e-mel admin anda (lihat langkah 6 di bawah). Fail ini selamat dijalankan semula.
+-- Selepas itu, tambah e-mel admin anda (lihat langkah 7 di bawah). Fail ini selamat dijalankan semula.
 
 -- 1. Senarai admin. Hanya e-mel dalam jadual ini boleh guna halaman admin.
 --    Tiada polisi baca/tulis: jadual ini hanya dibaca oleh fungsi di bawah.
@@ -108,18 +109,26 @@ $$;
 revoke all on function public.adakah_admin() from public, anon;
 grant execute on function public.adakah_admin() to authenticated;
 
--- 2. Ahli yang didaftarkan oleh admin (nama pengguna, nama pada kad, nombor ahli).
+-- 2. Ahli yang didaftarkan oleh admin atau ejen (nama pada kad, nombor ahli, nama pengguna bagi akaun lama).
 --    Hanya fungsi daftar-ahli (kunci service role) menulis di sini.
 create table if not exists public.ahli (
   user_id       uuid primary key references auth.users on delete cascade,
   no_ahli       bigint generated always as identity unique,
-  nama_pengguna text not null unique check (nama_pengguna ~ '^[a-z0-9_]{3,20}$'),
+  nama_pengguna text unique check (nama_pengguna ~ '^[a-z0-9_]{3,20}$'),
   nama          text not null check (char_length(nama) between 1 and 40),
   akses_penuh   boolean not null default true,
   didaftar_oleh text,
   created_at    timestamptz not null default now()
 );
 alter table public.ahli enable row level security;
+-- Nombor telefon ahli (pilihan), diisi semasa pendaftaran.
+alter table public.ahli add column if not exists telefon text check (telefon is null or char_length(telefon) <= 20);
+-- Log masuk dengan e-mel: ahli baharu didaftar dengan e-mel sendiri (boleh tetapkan semula kata laluan
+-- melalui e-mel). Nama pengguna hanya untuk akaun lama, yang masih boleh log masuk seperti biasa.
+alter table public.ahli alter column nama_pengguna drop not null;
+-- Kelulusan admin: ahli yang didaftarkan oleh ejen menunggu kelulusan (diluluskan_pada kosong) dan
+-- belum boleh log masuk. Ahli sedia ada dan ahli yang didaftar oleh admin dikira sudah diluluskan.
+alter table public.ahli add column if not exists diluluskan_pada timestamptz default now();
 
 -- 3. Peranti dan masa kegunaan. Permainan menghantar "ping" setiap minit semasa dibuka.
 create table if not exists public.peranti (
@@ -208,7 +217,308 @@ end $$;
 revoke all on function public.admin_tetap_had_anak(uuid, int) from public, anon;
 grant execute on function public.admin_tetap_had_anak(uuid, int) to authenticated;
 
--- 5. Senarai untuk halaman admin: semua akaun, siapa dalam talian (2 minit terakhir),
+-- 5. Ejen: admin mendaftar ejen baharu (nombor EP-0001, EP-0002, ...). Orang yang mahu
+--    menjadi ejen perlu akaun ejen baharu yang berasingan daripada akaun ahli. Ejen mendaftar ahli dan menerima komisen daripada setiap
+--    jualan. Komisen satu peringkat sahaja: hanya daripada ahli yang didaftarkan sendiri oleh
+--    ejen, tidak sekali-kali daripada merekrut ejen lain. Hanya fungsi di bawah dan fungsi daftar-ahli
+--    (kunci rahsia) membaca atau menulis jadual ini. Ejen hanya nampak ahli dan komisen sendiri.
+
+-- 5a. Tetapan jualan (satu baris sahaja): harga keahlian dan kadar komisen ejen.
+--     Kadar baharu hanya digunakan untuk jualan selepas ia ditukar.
+create table if not exists public.tetapan_ejen (
+  id              boolean primary key default true check (id),
+  harga_ahli      numeric(10,2) not null default 39 check (harga_ahli >= 0),
+  komisen_peratus numeric(5,2)  not null default 50 check (komisen_peratus between 0 and 100),
+  updated_at      timestamptz not null default now()
+);
+alter table public.tetapan_ejen enable row level security;
+insert into public.tetapan_ejen (id) values (true) on conflict (id) do nothing;
+-- Fee pengurusan yang dibayar sekali oleh orang yang mahu menjadi ejen (kosong = tiada fee).
+-- Bayaran diterima di luar aplikasi; admin hanya merekodkan bahawa fee sudah diterima.
+alter table public.tetapan_ejen add column if not exists fee_ejen numeric(10,2) check (fee_ejen is null or fee_ejen >= 0);
+
+-- 5b. Ejen. Ejen baharu log masuk dengan e-mel sendiri. Ejen lama log masuk dengan nama pengguna
+--     (nama_pengguna@ahli.graffitimalaysia.com).
+create table if not exists public.ejen (
+  user_id       uuid primary key references auth.users on delete cascade,
+  no_ejen       bigint generated always as identity unique,
+  nama_pengguna text unique check (nama_pengguna ~ '^[a-z0-9_]{3,20}$'),
+  nama          text not null check (char_length(nama) between 1 and 40),
+  telefon       text check (telefon is null or char_length(telefon) <= 20),
+  aktif         boolean not null default true,
+  didaftar_oleh text,
+  created_at    timestamptz not null default now()
+);
+alter table public.ejen enable row level security;
+alter table public.ejen alter column nama_pengguna drop not null;
+-- Fee pengurusan ejen: jumlah yang perlu dibayar (dikunci semasa menjadi ejen) dan tarikh diterima.
+alter table public.ejen add column if not exists fee_jumlah numeric(10,2) check (fee_jumlah is null or fee_jumlah >= 0);
+alter table public.ejen add column if not exists fee_diterima_pada timestamptz;
+
+-- Ejen baharu: kunci fee mengikut tetapan semasa. Jika ada fee dan belum diterima,
+-- akaun ejen tidak aktif sehingga admin tandakan fee sudah diterima.
+create or replace function public.ejen_fee_awal() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if new.fee_jumlah is null then
+    select nullif(t.fee_ejen, 0) into new.fee_jumlah from public.tetapan_ejen t;
+  end if;
+  if new.fee_jumlah is null then
+    new.fee_diterima_pada := null;
+  elsif new.fee_diterima_pada is null then
+    new.aktif := false;
+  end if;
+  return new;
+end $$;
+drop trigger if exists ejen_fee_awal on public.ejen;
+create trigger ejen_fee_awal before insert on public.ejen
+  for each row execute function public.ejen_fee_awal();
+
+-- Ahli yang didaftarkan oleh ejen.
+alter table public.ahli add column if not exists ejen_id uuid references public.ejen (user_id) on delete set null;
+create index if not exists ahli_ejen_idx on public.ahli (ejen_id);
+
+-- 5c. Jualan ejen: satu baris bagi setiap ahli yang didaftarkan oleh ejen.
+--     Rekod ini kekal walaupun akaun ahli atau ejen dibuang kemudian.
+create table if not exists public.jualan_ejen (
+  id            bigint generated always as identity primary key,
+  ejen_id       uuid references public.ejen (user_id) on delete set null,
+  no_ejen       bigint not null,
+  ahli_id       uuid,
+  nama_ahli     text,
+  nama_pengguna text,
+  no_ahli       bigint,
+  jumlah        numeric(10,2) not null check (jumlah >= 0),
+  peratus       numeric(5,2)  not null check (peratus between 0 and 100),
+  komisen       numeric(10,2) generated always as (round(jumlah * peratus / 100, 2)) stored,
+  dibayar_pada  timestamptz,
+  created_at    timestamptz not null default now()
+);
+create index if not exists jualan_ejen_ejen_idx on public.jualan_ejen (ejen_id);
+create index if not exists jualan_ejen_ahli_idx on public.jualan_ejen (ahli_id);
+alter table public.jualan_ejen enable row level security;
+-- Jualan dikira (dan komisen boleh dibayar) hanya selepas admin meluluskan ahli itu.
+-- Jualan sedia ada dikira sudah diluluskan. Jika ahli ditolak (keahlian dibuang), jualan tidak dikira.
+alter table public.jualan_ejen add column if not exists diluluskan_pada timestamptz default now();
+
+-- 5d. Ejen: profil dan jumlah komisen sendiri (hanya akaun ejen yang sedang log masuk).
+drop function if exists public.ejen_saya();
+create function public.ejen_saya()
+returns table (
+  no_ejen bigint, nama text, nama_pengguna text, aktif boolean, didaftar timestamptz,
+  harga_ahli numeric, komisen_peratus numeric,
+  bil_ahli int, jumlah_jualan numeric, komisen_jumlah numeric,
+  komisen_dibayar numeric, komisen_belum numeric,
+  email text, fee_jumlah numeric, fee_diterima_pada timestamptz, bil_menunggu int)
+language plpgsql stable security definer set search_path = public as $$
+#variable_conflict use_column
+begin
+  if not exists (select 1 from public.ejen e where e.user_id = auth.uid()) then
+    raise exception 'bukan ejen' using errcode = '42501';
+  end if;
+  return query
+  select e.no_ejen, e.nama, e.nama_pengguna, e.aktif, e.created_at,
+         t.harga_ahli, t.komisen_peratus,
+         coalesce(j.bil, 0)::int, coalesce(j.jualan, 0), coalesce(j.komisen, 0),
+         coalesce(j.dibayar, 0), coalesce(j.komisen, 0) - coalesce(j.dibayar, 0),
+         (select u.email::text from auth.users u where u.id = e.user_id), e.fee_jumlah, e.fee_diterima_pada,
+         coalesce(j.menunggu, 0)::int
+  from public.ejen e
+  cross join public.tetapan_ejen t
+  left join lateral (
+    select count(*) filter (where s.diluluskan_pada is not null) as bil,
+           sum(s.jumlah) filter (where s.diluluskan_pada is not null) as jualan,
+           sum(s.komisen) filter (where s.diluluskan_pada is not null) as komisen,
+           sum(s.komisen) filter (where s.diluluskan_pada is not null and s.dibayar_pada is not null) as dibayar,
+           count(*) filter (where s.diluluskan_pada is null
+                              and exists (select 1 from public.ahli a where a.user_id = s.ahli_id)) as menunggu
+    from public.jualan_ejen s where s.ejen_id = e.user_id
+  ) j on true
+  where e.user_id = auth.uid();
+end $$;
+revoke all on function public.ejen_saya() from public, anon;
+grant execute on function public.ejen_saya() to authenticated;
+
+-- 5e. Ejen: senarai ahli yang didaftarkan oleh ejen itu sendiri, dengan jualan dan komisen.
+drop function if exists public.ejen_senarai_ahli();
+create function public.ejen_senarai_ahli()
+returns table (
+  jualan_id bigint, nama text, nama_pengguna text, no_ahli bigint, didaftar timestamptz,
+  masih_ahli boolean, akhir_dilihat timestamptz, dalam_talian boolean,
+  jumlah numeric, peratus numeric, komisen numeric, dibayar_pada timestamptz, telefon text,
+  email text, diluluskan_pada timestamptz)
+language plpgsql stable security definer set search_path = public as $$
+#variable_conflict use_column
+begin
+  if not exists (select 1 from public.ejen e where e.user_id = auth.uid()) then
+    raise exception 'bukan ejen' using errcode = '42501';
+  end if;
+  return query
+  select s.id, coalesce(a.nama, s.nama_ahli), coalesce(a.nama_pengguna, s.nama_pengguna),
+         s.no_ahli, s.created_at, (a.user_id is not null), d.akhir,
+         coalesce(d.akhir > now() - interval '2 minutes', false),
+         s.jumlah, s.peratus, s.komisen, s.dibayar_pada, a.telefon,
+         u.email::text, s.diluluskan_pada
+  from public.jualan_ejen s
+  left join public.ahli a on a.user_id = s.ahli_id
+  left join auth.users u on u.id = a.user_id
+  left join lateral (select max(p.last_seen) as akhir from public.peranti p where p.user_id = s.ahli_id) d on true
+  where s.ejen_id = auth.uid()
+  order by s.created_at desc;
+end $$;
+revoke all on function public.ejen_senarai_ahli() from public, anon;
+grant execute on function public.ejen_senarai_ahli() to authenticated;
+
+-- 5f. Tetapan jualan: dibaca oleh admin dan ejen, ditukar oleh admin sahaja.
+drop function if exists public.tetapan_ejen_baca();
+create function public.tetapan_ejen_baca()
+returns table (harga_ahli numeric, komisen_peratus numeric, fee_ejen numeric)
+language plpgsql stable security definer set search_path = public as $$
+#variable_conflict use_column
+begin
+  if not (public.adakah_admin() or exists (select 1 from public.ejen e where e.user_id = auth.uid())) then
+    raise exception 'tiada kebenaran' using errcode = '42501';
+  end if;
+  return query select t.harga_ahli, t.komisen_peratus, t.fee_ejen from public.tetapan_ejen t;
+end $$;
+revoke all on function public.tetapan_ejen_baca() from public, anon;
+grant execute on function public.tetapan_ejen_baca() to authenticated;
+
+drop function if exists public.admin_tetapan_ejen(numeric, numeric);
+drop function if exists public.admin_tetapan_ejen(numeric, numeric, numeric);
+create function public.admin_tetapan_ejen(p_harga numeric, p_peratus numeric, p_fee numeric)
+returns table (harga_ahli numeric, komisen_peratus numeric, fee_ejen numeric)
+language plpgsql security definer set search_path = public as $$
+#variable_conflict use_column
+begin
+  if not public.adakah_admin() then
+    raise exception 'bukan admin' using errcode = '42501';
+  end if;
+  if p_harga is null or p_harga < 0 or p_harga > 100000 then
+    raise exception 'harga tidak sah' using errcode = '22023';
+  end if;
+  if p_peratus is null or p_peratus < 0 or p_peratus > 100 then
+    raise exception 'peratus mesti antara 0 hingga 100' using errcode = '22023';
+  end if;
+  if p_fee is not null and (p_fee < 0 or p_fee > 100000) then
+    raise exception 'fee tidak sah' using errcode = '22023';
+  end if;
+  update public.tetapan_ejen t
+     set harga_ahli = round(p_harga, 2), komisen_peratus = round(p_peratus, 2),
+         fee_ejen = nullif(round(p_fee, 2), 0), updated_at = now();
+  return query select t.harga_ahli, t.komisen_peratus, t.fee_ejen from public.tetapan_ejen t;
+end $$;
+revoke all on function public.admin_tetapan_ejen(numeric, numeric, numeric) from public, anon;
+grant execute on function public.admin_tetapan_ejen(numeric, numeric, numeric) to authenticated;
+
+-- 5g. Admin: senarai ejen dengan jumlah jualan dan komisen.
+drop function if exists public.admin_senarai_ejen();
+create function public.admin_senarai_ejen()
+returns table (
+  user_id uuid, no_ejen bigint, nama text, nama_pengguna text, telefon text, aktif boolean,
+  didaftar timestamptz, bil_ahli int, jumlah_jualan numeric, komisen_jumlah numeric,
+  komisen_dibayar numeric, komisen_belum numeric,
+  email text, fee_jumlah numeric, fee_diterima_pada timestamptz, bil_menunggu int)
+language plpgsql stable security definer set search_path = public as $$
+#variable_conflict use_column
+begin
+  if not public.adakah_admin() then
+    raise exception 'bukan admin' using errcode = '42501';
+  end if;
+  return query
+  select e.user_id, e.no_ejen, e.nama, e.nama_pengguna, e.telefon, e.aktif, e.created_at,
+         coalesce(j.bil, 0)::int, coalesce(j.jualan, 0), coalesce(j.komisen, 0),
+         coalesce(j.dibayar, 0), coalesce(j.komisen, 0) - coalesce(j.dibayar, 0),
+         u.email::text, e.fee_jumlah, e.fee_diterima_pada, coalesce(j.menunggu, 0)::int
+  from public.ejen e
+  left join auth.users u on u.id = e.user_id
+  left join lateral (
+    select count(*) filter (where s.diluluskan_pada is not null) as bil,
+           sum(s.jumlah) filter (where s.diluluskan_pada is not null) as jualan,
+           sum(s.komisen) filter (where s.diluluskan_pada is not null) as komisen,
+           sum(s.komisen) filter (where s.diluluskan_pada is not null and s.dibayar_pada is not null) as dibayar,
+           count(*) filter (where s.diluluskan_pada is null
+                              and exists (select 1 from public.ahli a where a.user_id = s.ahli_id)) as menunggu
+    from public.jualan_ejen s where s.ejen_id = e.user_id
+  ) j on true
+  order by e.no_ejen;
+end $$;
+revoke all on function public.admin_senarai_ejen() from public, anon;
+grant execute on function public.admin_senarai_ejen() to authenticated;
+
+-- 5h. Admin: tandakan semua komisen yang belum dibayar bagi seorang ejen sebagai sudah dibayar
+--     (hanya jualan yang sudah diluluskan).
+--     Pulangkan jumlah yang baru ditandakan.
+create or replace function public.admin_bayar_komisen(p_ejen uuid) returns numeric
+language plpgsql security definer set search_path = public as $$
+declare
+  v_jumlah numeric;
+begin
+  if not public.adakah_admin() then
+    raise exception 'bukan admin' using errcode = '42501';
+  end if;
+  with d as (
+    update public.jualan_ejen s set dibayar_pada = now()
+     where s.ejen_id = p_ejen and s.dibayar_pada is null and s.diluluskan_pada is not null
+    returning s.komisen
+  ) select coalesce(sum(komisen), 0) into v_jumlah from d;
+  return v_jumlah;
+end $$;
+revoke all on function public.admin_bayar_komisen(uuid) from public, anon;
+grant execute on function public.admin_bayar_komisen(uuid) to authenticated;
+
+-- 5i. Admin: aktifkan atau nyahaktifkan ejen. Ejen tidak aktif masih boleh melihat
+--     ahli dan komisennya, tetapi tidak boleh mendaftar ahli baharu.
+create or replace function public.admin_tetap_ejen_aktif(p_ejen uuid, p_aktif boolean) returns boolean
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.adakah_admin() then
+    raise exception 'bukan admin' using errcode = '42501';
+  end if;
+  update public.ejen set aktif = coalesce(p_aktif, true) where user_id = p_ejen;
+  if not found then
+    raise exception 'ejen tidak dijumpai' using errcode = 'P0002';
+  end if;
+  return coalesce(p_aktif, true);
+end $$;
+revoke all on function public.admin_tetap_ejen_aktif(uuid, boolean) from public, anon;
+grant execute on function public.admin_tetap_ejen_aktif(uuid, boolean) to authenticated;
+
+-- 5j. Fungsi naik taraf ahli kepada ejen tidak digunakan lagi (dibuang jika pernah dipasang).
+drop function if exists public.admin_naik_taraf_ejen(uuid, text, text, boolean);
+
+-- 5k. Admin: tandakan fee pengurusan ejen sudah diterima (akaun ejen diaktifkan),
+--     atau batalkan tanda itu jika tersilap.
+drop function if exists public.admin_tetap_fee_ejen(uuid, boolean);
+create function public.admin_tetap_fee_ejen(p_ejen uuid, p_diterima boolean)
+returns table (fee_jumlah numeric, fee_diterima_pada timestamptz, aktif boolean)
+language plpgsql security definer set search_path = public as $$
+#variable_conflict use_column
+begin
+  if not public.adakah_admin() then
+    raise exception 'bukan admin' using errcode = '42501';
+  end if;
+  if not exists (select 1 from public.ejen e where e.user_id = p_ejen) then
+    raise exception 'ejen tidak dijumpai' using errcode = 'P0002';
+  end if;
+  if coalesce(p_diterima, true) then
+    update public.ejen e
+       set fee_jumlah = coalesce(e.fee_jumlah, (select nullif(t.fee_ejen, 0) from public.tetapan_ejen t))
+     where e.user_id = p_ejen;
+    if exists (select 1 from public.ejen e where e.user_id = p_ejen and e.fee_jumlah is null) then
+      raise exception 'tetapkan fee pengurusan ejen dahulu' using errcode = '22023';
+    end if;
+    update public.ejen e set fee_diterima_pada = coalesce(e.fee_diterima_pada, now()), aktif = true
+     where e.user_id = p_ejen;
+  else
+    update public.ejen e set fee_diterima_pada = null where e.user_id = p_ejen;
+  end if;
+  return query select e.fee_jumlah, e.fee_diterima_pada, e.aktif from public.ejen e where e.user_id = p_ejen;
+end $$;
+revoke all on function public.admin_tetap_fee_ejen(uuid, boolean) from public, anon;
+grant execute on function public.admin_tetap_fee_ejen(uuid, boolean) to authenticated;
+
+-- 6. Senarai untuk halaman admin: semua akaun, siapa dalam talian (2 minit terakhir),
 --    masa kegunaan, peranti dan had anak. Hanya admin boleh panggil.
 drop function if exists public.admin_senarai_ahli();
 create function public.admin_senarai_ahli()
@@ -217,7 +527,8 @@ returns table (
   akses_penuh boolean, didaftar timestamptz, akhir_dilihat timestamptz,
   dalam_talian boolean, saat_jumlah bigint, saat_hari_ini bigint,
   bil_peranti int, peranti jsonb,
-  had_anak int, bil_anak int, adalah_admin boolean)
+  had_anak int, bil_anak int, adalah_admin boolean,
+  no_ejen bigint, no_ejen_pendaftar bigint, telefon text, menunggu_kelulusan boolean)
 language plpgsql stable security definer set search_path = public as $$
 #variable_conflict use_column
 declare
@@ -227,7 +538,7 @@ begin
     raise exception 'bukan admin' using errcode = '42501';
   end if;
   return query
-  select u.id, u.email::text, a.nama_pengguna, a.nama, a.no_ahli,
+  select u.id, u.email::text, coalesce(a.nama_pengguna, ej.nama_pengguna), coalesce(a.nama, ej.nama), a.no_ahli,
          coalesce(a.akses_penuh,
                   exists (select 1 from public.purchases pu where lower(pu.email) = lower(u.email))),
          u.created_at, d.akhir,
@@ -236,9 +547,13 @@ begin
          coalesce(d.bil, 0)::int, coalesce(d.senarai, '[]'::jsonb),
          coalesce((select max(l.max_kids) from public.kid_limits l where lower(l.email) = lower(u.email)), 3)::int,
          (select count(*) from public.kids k where k.user_id = u.id)::int,
-         exists (select 1 from public.admins ad where lower(ad.email) = lower(u.email))
+         exists (select 1 from public.admins ad where lower(ad.email) = lower(u.email)),
+         ej.no_ejen, pe.no_ejen, coalesce(a.telefon, ej.telefon),
+         (a.user_id is not null and a.diluluskan_pada is null)
   from auth.users u
   left join public.ahli a on a.user_id = u.id
+  left join public.ejen ej on ej.user_id = u.id
+  left join public.ejen pe on pe.user_id = a.ejen_id
   left join lateral (
     select max(p.last_seen) as akhir, sum(p.saat) as jumlah,
            sum(case when p.hari = today then p.saat_hari else 0 end) as hariini,
@@ -247,11 +562,18 @@ begin
                      order by p.last_seen desc) as senarai
     from public.peranti p where p.user_id = u.id
   ) d on true
-  order by d.akhir desc nulls last, u.created_at desc;
+  order by (a.user_id is not null and a.diluluskan_pada is null) desc, d.akhir desc nulls last, u.created_at desc;
 end $$;
 revoke all on function public.admin_senarai_ahli() from public, anon;
 grant execute on function public.admin_senarai_ahli() to authenticated;
 
--- 6. Jadikan akaun anda admin: tukar e-mel di bawah kepada e-mel akaun Supabase anda
+-- 7. Jadikan akaun anda admin: tukar e-mel di bawah kepada e-mel akaun Supabase anda
 --    (akaun yang anda guna untuk log masuk), kemudian jalankan baris ini.
 -- insert into public.admins (email) values (lower('e-mel-anda@contoh.com')) on conflict do nothing;
+
+-- 8. Kebenaran untuk fungsi daftar-ahli (kunci rahsia) baca dan tulis jadual.
+--    Perlu bagi projek yang tidak dedahkan jadual baharu secara automatik.
+grant usage on schema public to service_role;
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+grant execute on all functions in schema public to service_role;

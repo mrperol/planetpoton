@@ -1,12 +1,19 @@
-// Planet Poton: daftar ahli baharu dan buang keahlian (dipanggil dari halaman admin)
-// Hanya admin (e-mel dalam jadual public.admins) boleh guna fungsi ini.
-// Akaun dibuat dengan kunci service role di pelayan, jadi kunci itu tidak pernah ada dalam kod permainan.
+// Planet Poton: daftar ahli, daftar ejen dan buang keahlian
+// Dipanggil dari halaman admin dan halaman ejen.
+//  - Admin (e-mel dalam jadual public.admins): daftar ahli, daftar ejen, luluskan ahli, buang keahlian.
+//  - Ejen aktif (dalam jadual public.ejen): daftar ahli sahaja. Ahli itu direkod di bawah ejen,
+//    dan satu jualan direkod mengikut harga keahlian dan kadar komisen dalam jadual tetapan_ejen.
+//    Ahli yang didaftar oleh ejen belum boleh log masuk sehingga admin meluluskannya,
+//    dan jualan itu hanya dikira selepas diluluskan.
+// Akaun baharu log masuk dengan e-mel sebenar pemiliknya, jadi kata laluan boleh ditetapkan semula
+// melalui e-mel. Akaun lama (nama pengguna@MEMBER_DOMAIN) masih boleh log masuk seperti biasa.
+// Akaun dibuat dengan kunci rahsia di pelayan, jadi kunci itu tidak pernah ada dalam kod permainan.
 //
-// Cara pasang: Supabase > Edge Functions > Deploy a new function > Via Editor,
-// namakan "daftar-ahli", tampal fail ini, kemudian Deploy.
+// Cara pasang: Supabase > Edge Functions > daftar-ahli > Code, tampal fail ini, kemudian Deploy.
 // Dalam tetapan fungsi, matikan "Verify JWT with legacy secret" (fungsi ini semak sendiri siapa yang memanggil).
-// SUPABASE_URL dan SUPABASE_SERVICE_ROLE_KEY disediakan oleh Supabase secara automatik.
-// Pilihan: secret MEMBER_DOMAIN (mesti sama dengan CONFIG.MEMBER_DOMAIN dalam index.html).
+// SUPABASE_URL disediakan oleh Supabase secara automatik.
+// Kunci rahsia: secret SERVICE_KEY (kunci sb_secret_...), atau SUPABASE_SERVICE_ROLE_KEY yang lama.
+// Pilihan: secret MEMBER_DOMAIN (mesti sama dengan CONFIG.MEMBER_DOMAIN dalam index.html); untuk akaun lama.
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -33,6 +40,44 @@ Deno.serve(async (req) => {
   }
 });
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+// Semak nama, e-mel dan kata laluan. Pulangkan mesej ralat, atau null jika semuanya betul.
+function semak(nama: string, email: string, pass: string): string | null {
+  if (nama.length < 1 || nama.length > 40) return "Nama mesti antara 1 hingga 40 aksara.";
+  if (email.length > 254 || !EMAIL_RE.test(email)) return "Masukkan e-mel yang sah, contohnya nama@gmail.com.";
+  if (email.endsWith("@" + DOMAIN)) return "Gunakan e-mel sebenar pemilik akaun.";
+  if (pass.length < 8 || pass.length > 72) return "Kata laluan mesti sekurang-kurangnya 8 aksara.";
+  return null;
+}
+
+const BAN_LAMA = "876000h"; // kira-kira 100 tahun: akaun menunggu kelulusan admin
+
+// Buat akaun log masuk dengan e-mel pemilik (tiada e-mel pengesahan dihantar).
+// tunggu = true: akaun disekat sehingga admin meluluskannya.
+// Pulangkan { uid, email } atau { res } (respons ralat).
+async function buatAkaun(email: string, pass: string, nama: string, jenis: string, tunggu = false) {
+  const { data: made, error: mkErr } = await admin.auth.admin.createUser({
+    email, password: pass, email_confirm: true, user_metadata: { nama, jenis, tukar_kata_laluan: true }, // tukar kata laluan semasa log masuk pertama
+    ...(tunggu ? { ban_duration: BAN_LAMA } : {}),
+  });
+  if (mkErr || !made?.user) {
+    if (/already|registered|exists/i.test(mkErr?.message ?? "")) {
+      return { res: out({ error: "E-mel ini sudah digunakan oleh akaun lain." }, 409) };
+    }
+    return { res: out({ error: "Tidak dapat buat akaun: " + (mkErr?.message ?? "ralat") }, 500) };
+  }
+  const uid = made.user.id as string;
+  if (tunggu && !made.user.banned_until) {
+    const { error: bErr } = await admin.auth.admin.updateUserById(uid, { ban_duration: BAN_LAMA });
+    if (bErr) {
+      await admin.auth.admin.deleteUser(uid);
+      return { res: out({ error: "Tidak dapat simpan status menunggu kelulusan: " + bErr.message }, 500) };
+    }
+  }
+  return { uid, email };
+}
+
 async function handle(req: Request): Promise<Response> {
   if (!SERVICE_KEY) {
     return out({ error: "Kunci rahsia tiada. Tambah secret SERVICE_KEY (kunci sb_secret_...) dalam Edge Functions > Secrets." }, 500);
@@ -41,23 +86,37 @@ async function handle(req: Request): Promise<Response> {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  // 1. Siapa yang memanggil, dan adakah dia admin?
+  // 1. Siapa yang memanggil: admin, ejen aktif, atau bukan kedua-duanya?
   const jwt = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
   const { data: who, error: whoErr } = await admin.auth.getUser(jwt);
+  const callerId = who?.user?.id as string | undefined;
   const callerEmail = who?.user?.email?.toLowerCase();
-  if (whoErr || !callerEmail) return out({ error: "Sila log masuk semula." }, 401);
+  if (whoErr || !callerId || !callerEmail) return out({ error: "Sila log masuk semula." }, 401);
   const { data: admins, error: aErr } = await admin.from("admins").select("email");
   if (aErr) return out({ error: "Jadual admins belum ada. Jalankan admin-ahli.sql dahulu." }, 500);
-  if (!(admins ?? []).some((a: { email: string }) => a.email.toLowerCase() === callerEmail)) {
-    return out({ error: "Akaun ini bukan admin." }, 403);
+  const isAdmin = (admins ?? []).some((a: { email: string }) => a.email.toLowerCase() === callerEmail);
+
+  let ejen: { no_ejen: number; aktif: boolean } | null = null;
+  if (!isAdmin) {
+    const { data: e, error: eErr } = await admin.from("ejen").select("no_ejen, aktif").eq("user_id", callerId).maybeSingle();
+    if (eErr) return out({ error: "Jadual ejen belum ada. Jalankan admin-ahli.sql terkini dahulu." }, 500);
+    if (!e) return out({ error: "Akaun ini bukan admin atau ejen." }, 403);
+    if (!e.aktif) return out({ error: "Akaun ejen anda tidak aktif. Sila hubungi Planet Poton." }, 403);
+    ejen = e;
   }
 
   let b: any;
   try { b = await req.json(); } catch { return out({ error: "Data tidak sah." }, 400); }
+  const tindakan = String(b?.tindakan ?? "daftar");
 
-  // Buang keahlian: padam akaun log masuk. Rekod ahli, peranti dan anak dipadam sekali (on delete cascade).
-  // Rekod pembayaran sebenar disimpan; hanya rekod akses "AHLI-..." yang dibuat oleh halaman admin dipadam.
-  if (b?.tindakan === "buang") {
+  // Tindakan buang, lulus dan daftar ejen untuk admin sahaja.
+  if ((tindakan === "buang" || tindakan === "lulus" || tindakan === "daftar_ejen") && !isAdmin) {
+    return out({ error: "Hanya admin boleh buat tindakan ini." }, 403);
+  }
+
+  // Buang keahlian: padam akaun log masuk. Rekod ahli, peranti, anak dan ejen dipadam sekali (on delete cascade).
+  // Rekod pembayaran sebenar dan rekod jualan ejen disimpan; hanya rekod akses "AHLI-..." dipadam.
+  if (tindakan === "buang") {
     const uid = String(b?.user_id ?? "");
     if (!/^[0-9a-f-]{36}$/i.test(uid)) return out({ error: "Akaun tidak sah." }, 400);
     const { data: t, error: tErr } = await admin.auth.admin.getUserById(uid);
@@ -78,47 +137,114 @@ async function handle(req: Request): Promise<Response> {
     return out({ dibuang: true, email: temail });
   }
 
-  // 2. Semak maklumat ahli baharu.
+  // Luluskan ahli yang didaftar oleh ejen: buka akaun log masuk dan kira jualan ejen.
+  if (tindakan === "lulus") {
+    const uid = String(b?.user_id ?? "");
+    if (!/^[0-9a-f-]{36}$/i.test(uid)) return out({ error: "Akaun tidak sah." }, 400);
+    const { data: a, error: aErr2 } = await admin.from("ahli").select("nama, diluluskan_pada").eq("user_id", uid).maybeSingle();
+    if (aErr2) return out({ error: "Tidak dapat baca rekod ahli: " + aErr2.message }, 500);
+    if (!a) return out({ error: "Ahli tidak dijumpai." }, 404);
+    const { error: uErr } = await admin.auth.admin.updateUserById(uid, { ban_duration: "none" });
+    if (uErr) return out({ error: "Tidak dapat buka akaun: " + uErr.message }, 500);
+    const bila = a.diluluskan_pada ?? new Date().toISOString();
+    if (!a.diluluskan_pada) {
+      const { error: lErr } = await admin.from("ahli").update({ diluluskan_pada: bila }).eq("user_id", uid);
+      if (lErr) return out({ error: "Tidak dapat simpan kelulusan: " + lErr.message }, 500);
+    }
+    await admin.from("jualan_ejen").update({ diluluskan_pada: bila }).eq("ahli_id", uid).is("diluluskan_pada", null);
+    return out({ diluluskan: true, nama: a.nama, diluluskan_pada: bila });
+  }
+
   const nama = String(b?.nama ?? "").trim().replace(/\s+/g, " ");
-  const user = String(b?.nama_pengguna ?? "").trim().toLowerCase();
+  const emel = String(b?.email ?? "").trim().toLowerCase();
   const pass = String(b?.kata_laluan ?? "");
-  const penuh = b?.akses_penuh !== false;
-  if (nama.length < 1 || nama.length > 40) return out({ error: "Nama mesti antara 1 hingga 40 aksara." }, 400);
-  if (!/^[a-z0-9_]{3,20}$/.test(user)) {
-    return out({ error: "Nama pengguna mesti 3 hingga 20 aksara: huruf kecil, nombor atau _ sahaja." }, 400);
+  const salah = semak(nama, emel, pass);
+  if (salah) return out({ error: salah }, 400);
+
+  // 2. Daftar ejen baharu (admin sahaja). Nombor ejen dijana automatik dan dipaparkan sebagai EP-0001.
+  if (tindakan === "daftar_ejen") {
+    const tel = String(b?.telefon ?? "").trim().replace(/\s+/g, " ");
+    if (tel.length > 20) return out({ error: "Nombor telefon terlalu panjang." }, 400);
+    const ak = await buatAkaun(emel, pass, nama, "ejen");
+    if (ak.res) return ak.res;
+    const { data: row, error: rErr } = await admin.from("ejen")
+      .insert({
+        user_id: ak.uid, nama, telefon: tel || null, didaftar_oleh: callerEmail,
+        // Fee pengurusan dikunci oleh pencetus dalam pangkalan data. Jika fee ada dan belum
+        // diterima, akaun ejen tidak aktif sehingga admin tandakan fee sudah diterima.
+        ...(b?.fee_diterima === true ? { fee_diterima_pada: new Date().toISOString() } : {}),
+      })
+      .select("no_ejen, created_at, aktif, fee_jumlah, fee_diterima_pada").single();
+    if (rErr || !row) {
+      await admin.auth.admin.deleteUser(ak.uid);
+      return out({ error: "Tidak dapat simpan rekod ejen: " + (rErr?.message ?? "ralat") }, 500);
+    }
+    return out({
+      user_id: ak.uid, no_ejen: row.no_ejen, nama, email: ak.email, didaftar: row.created_at,
+      aktif: row.aktif, fee_jumlah: row.fee_jumlah, fee_diterima_pada: row.fee_diterima_pada,
+    });
   }
-  if (pass.length < 8 || pass.length > 72) return out({ error: "Kata laluan mesti sekurang-kurangnya 8 aksara." }, 400);
 
-  const { data: taken } = await admin.from("ahli").select("user_id").eq("nama_pengguna", user).maybeSingle();
-  if (taken) return out({ error: "Nama pengguna ini sudah digunakan." }, 409);
+  if (tindakan !== "daftar") return out({ error: "Tindakan tidak dikenali." }, 400);
 
-  // 3. Buat akaun log masuk. Tiada e-mel dihantar.
-  const email = `${user}@${DOMAIN}`;
-  const { data: made, error: mkErr } = await admin.auth.admin.createUser({
-    email, password: pass, email_confirm: true, user_metadata: { nama_pengguna: user, nama },
-  });
-  if (mkErr || !made?.user) {
-    if (/already|registered|exists/i.test(mkErr?.message ?? "")) return out({ error: "Nama pengguna ini sudah digunakan." }, 409);
-    return out({ error: "Tidak dapat buat akaun: " + (mkErr?.message ?? "ralat") }, 500);
+  // 3. Daftar ahli baharu. Ahli yang didaftar oleh ejen sentiasa mendapat akses penuh (dikira sebagai jualan),
+  //    tetapi menunggu kelulusan admin sebelum boleh log masuk.
+  const penuh = ejen ? true : b?.akses_penuh !== false;
+  const telAhli = String(b?.telefon ?? "").trim().replace(/\s+/g, " ");
+  if (telAhli.length > 20) return out({ error: "Nombor telefon terlalu panjang." }, 400);
+  let harga = 0, peratus = 0;
+  if (ejen) {
+    const { data: tp, error: tpErr } = await admin.from("tetapan_ejen").select("harga_ahli, komisen_peratus").maybeSingle();
+    if (tpErr || !tp) return out({ error: "Tetapan jualan belum ada. Jalankan admin-ahli.sql terkini dahulu." }, 500);
+    harga = Number(tp.harga_ahli);
+    peratus = Number(tp.komisen_peratus);
   }
-  const uid = made.user.id;
 
-  // 4. Simpan rekod ahli (nombor ahli dijana automatik).
+  const ak = await buatAkaun(emel, pass, nama, "ahli", !!ejen);
+  if (ak.res) return ak.res;
+  const uid = ak.uid!;
+  const email = ak.email!;
+
+  // Simpan rekod ahli (nombor ahli dijana automatik).
   const { data: row, error: rErr } = await admin.from("ahli")
-    .insert({ user_id: uid, nama_pengguna: user, nama, akses_penuh: penuh, didaftar_oleh: callerEmail })
+    .insert({
+      user_id: uid, nama, akses_penuh: penuh, didaftar_oleh: callerEmail,
+      telefon: telAhli || null,
+      ...(ejen ? { ejen_id: callerId, diluluskan_pada: null } : {}),
+    })
     .select("no_ahli, created_at").single();
   if (rErr || !row) {
     await admin.auth.admin.deleteUser(uid);
     return out({ error: "Tidak dapat simpan rekod ahli: " + (rErr?.message ?? "ralat") }, 500);
   }
 
-  // 5. Akses penuh: buka semua permainan (sama seperti pembelian).
+  // Ejen: rekod jualan dan komisen. Jika gagal, akaun ahli dibatalkan supaya tiada ahli tanpa rekod jualan.
+  let jualan: { jumlah: number; peratus: number; komisen: number } | null = null;
+  if (ejen) {
+    const { data: s, error: sErr } = await admin.from("jualan_ejen")
+      .insert({
+        ejen_id: callerId, no_ejen: ejen.no_ejen, ahli_id: uid, nama_ahli: nama,
+        no_ahli: row.no_ahli, jumlah: harga, peratus, diluluskan_pada: null,
+      })
+      .select("jumlah, peratus, komisen").single();
+    if (sErr || !s) {
+      await admin.auth.admin.deleteUser(uid);
+      return out({ error: "Tidak dapat simpan rekod jualan: " + (sErr?.message ?? "ralat") }, 500);
+    }
+    jualan = { jumlah: Number(s.jumlah), peratus: Number(s.peratus), komisen: Number(s.komisen) };
+  }
+
+  // Akses penuh: buka semua permainan (sama seperti pembelian).
   if (penuh) {
     await admin.from("purchases").upsert(
-      { order_number: "AHLI-" + String(row.no_ahli).padStart(4, "0"), email, amount: 0 },
+      { order_number: "AHLI-" + String(row.no_ahli).padStart(4, "0"), email, amount: ejen ? harga : 0 },
       { onConflict: "order_number" },
     );
   }
 
-  return out({ no_ahli: row.no_ahli, nama, nama_pengguna: user, email, akses_penuh: penuh, didaftar: row.created_at });
+  return out({
+    no_ahli: row.no_ahli, nama, email, akses_penuh: penuh, didaftar: row.created_at,
+    telefon: telAhli || null, menunggu_kelulusan: !!ejen,
+    ...(ejen ? { no_ejen: ejen.no_ejen, jualan } : {}),
+  });
 }
