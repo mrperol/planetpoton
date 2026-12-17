@@ -38,6 +38,29 @@ h1,h2,.big,.num,.word,.eq,.bigstars,#dmsg,.pl,.star,.tray span,.sum>b,.node b,.k
 .lfloat{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:4;display:none}
 #app:has(#title.on) .lfloat,#app:has(#auth.on) .lfloat,#app:has(#kids.on) .lfloat{display:inline-flex}
 #hub .top .langb{margin-inline-start:auto}
+.sndg{display:inline-flex;align-items:center;gap:2px;background:#fff;border-radius:999px;padding:3px;box-shadow:0 0 0 2.5px var(--line),0 4px 0 #2b21401f;flex:none}
+.sbtn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;position:relative;flex:none}
+.sbtn:not(.off){background:#fff3c4}
+.si{position:relative;display:block;width:24px;height:24px}.si svg{width:100%;height:100%;display:block}
+.sbtn.off .si svg{opacity:.35;filter:grayscale(1)}
+.sbtn.off .si::after{content:'';position:absolute;left:50%;top:50%;width:30px;height:3.2px;border-radius:2px;background:#c0245c;box-shadow:0 0 0 1.5px #fff;transform:translate(-50%,-50%) rotate(-45deg)}
+.sndg.lab{border-radius:20px}
+.sndg.lab .sbtn{width:50px;height:auto;min-height:50px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px}
+.sl{font-size:11.5px;font-weight:700;line-height:1;white-space:nowrap}
+.sbtn.off .sl{opacity:.6}
+.sfloat{position:absolute;top:calc(10px + env(safe-area-inset-top));left:12px;z-index:4;display:none}
+#app:has(#title.on) .sfloat{display:inline-flex}
+#title.scr{padding-top:calc(76px + env(safe-area-inset-top))}
+#hub .top .langb{margin-inline-start:0}
+#hub .top .sndg{margin-inline-start:auto;order:2}
+#hub .top .langb{order:1}
+@media (max-width:400px){#hub .top .sbtn{width:36px;height:36px}}
+.sndcard .srow{display:flex;align-items:center;gap:12px;min-height:48px;border-top:2px dashed #eee8fb;padding-top:6px}
+.sndcard .srow:first-of-type{border-top:0;padding-top:0}
+.sndcard .srow .si{width:28px;height:28px;flex:none}
+.sndcard .srow b{flex:1;font-size:18px;line-height:1.2}
+.sw{min-width:84px;min-height:44px;padding:6px 14px;border-radius:999px;font-weight:700;font-size:16px;background:#ffd23f;box-shadow:0 0 0 2.5px var(--line);flex:none}
+.sw.off{background:#eeebf5;color:#6a6185}
 </style>
 </head>
 <body>
@@ -63,6 +86,7 @@ h1,h2,.big,.num,.word,.eq,.bigstars,#dmsg,.pl,.star,.tray span,.sum>b,.node b,.k
 
 <main id="app">
 <button class="langb lfloat" type="button" aria-label="Language / Bahasa" data-notr><span data-l="en">EN</span><span data-l="ms">BM</span></button>
+<div class="sndg sfloat lab" role="group" aria-label="Sound settings"><button class="sbtn" type="button" data-s="voice" aria-label="Poton's voice" aria-pressed="true"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.2h3.6l4.6-3.9v13.4l-4.6-3.9H3.5z" fill="#ffd23f" stroke="#2b2140" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="#2b2140" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="sl">Voice</span></button><button class="sbtn" type="button" data-s="music" aria-label="Music" aria-pressed="true"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6.2l10-2.4v11.4" fill="none" stroke="#2b2140" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="6.6" cy="17.6" rx="2.9" ry="2.3" fill="#ff5fa8" stroke="#2b2140" stroke-width="1.6"/><ellipse cx="16.6" cy="15.3" rx="2.9" ry="2.3" fill="#ff5fa8" stroke="#2b2140" stroke-width="1.6"/></svg></span><span class="sl">Music</span></button></div>
 
 <style>
 #title{align-items:center;justify-content:center;text-align:center;padding:24px;gap:4px}
@@ -82,7 +106,6 @@ h1 span{color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}
  <h1>Planet<br><span>Poton</span></h1>
  <p class="lead">Learning games with Poton, the friendly alien genius. Numbers, letters, colours, shapes and more!</p>
  <button class="big" id="go">Play!</button>
- <p class="note">Ages 2 to 6</p>
 </section>
 
 <style>
@@ -222,7 +245,7 @@ em{font-style:normal;color:#ffffff;-webkit-text-stroke:3px var(--ink);paint-orde
 .ztop .pw{height:72px;scale:-1 1}
 </style>
 <section id="hub" class="scr panel" style="justify-content:flex-start">
- <div class="top"><button class="chip" id="hwho">‹ Planet</button><button class="langb" type="button" aria-label="Language / Bahasa" data-notr><span data-l="en">EN</span><span data-l="ms">BM</span></button><h1 id="hubname">Planet Poton</h1></div>
+ <div class="top"><button class="chip" id="hwho">‹ Planet</button><button class="langb" type="button" aria-label="Language / Bahasa" data-notr><span data-l="en">EN</span><span data-l="ms">BM</span></button><div class="sndg " role="group" aria-label="Sound settings"><button class="sbtn" type="button" data-s="voice" aria-label="Poton's voice" aria-pressed="true"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.2h3.6l4.6-3.9v13.4l-4.6-3.9H3.5z" fill="#ffd23f" stroke="#2b2140" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="#2b2140" stroke-width="1.8" stroke-linecap="round"/></svg></span></button><button class="sbtn" type="button" data-s="music" aria-label="Music" aria-pressed="true"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6.2l10-2.4v11.4" fill="none" stroke="#2b2140" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="6.6" cy="17.6" rx="2.9" ry="2.3" fill="#ff5fa8" stroke="#2b2140" stroke-width="1.6"/><ellipse cx="16.6" cy="15.3" rx="2.9" ry="2.3" fill="#ff5fa8" stroke="#2b2140" stroke-width="1.6"/></svg></span></button></div><h1 id="hubname">Planet Poton</h1></div>
  <div id="planetv">
   <p id="htip" aria-live="polite">Where shall we go?</p>
   <div id="planet"><div id="part"></div><div id="zones"></div><span class="pw hubp ppot r" id="ppot" data-pose="wave"></span></div>
@@ -769,6 +792,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 </section>
 <section id="parent" class="scr panel" style="justify-content:flex-start">
  <div class="top"><button class="chip" id="pback">‹ Players</button><h1>Parent corner</h1></div>
+ <div class="pcard sndcard"><h2>Sound</h2><div class="srow"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.2h3.6l4.6-3.9v13.4l-4.6-3.9H3.5z" fill="#ffd23f" stroke="#2b2140" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="#2b2140" stroke-width="1.8" stroke-linecap="round"/></svg></span><b>Poton's voice</b><button class="sw" type="button" data-sw="voice" aria-label="Poton's voice" aria-pressed="true">On</button></div><div class="srow"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6.2l10-2.4v11.4" fill="none" stroke="#2b2140" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="6.6" cy="17.6" rx="2.9" ry="2.3" fill="#ff5fa8" stroke="#2b2140" stroke-width="1.6"/><ellipse cx="16.6" cy="15.3" rx="2.9" ry="2.3" fill="#ff5fa8" stroke="#2b2140" stroke-width="1.6"/></svg></span><b>Music</b><button class="sw" type="button" data-sw="music" aria-label="Music" aria-pressed="true">On</button></div><p class="small" style="text-align:left">These settings are saved on this device.</p></div>
  <div id="plist" style="display:flex;flex-direction:column;gap:12px;align-items:center;width:100%"></div>
 </section>
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateh">
@@ -851,7 +875,44 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 #adm details summary{cursor:pointer;color:#5a3fb0;font-weight:600}
 #adm details ul{margin:6px 0 0;padding-left:18px;font-size:13px}
 #adm .empty{color:#6a6185;text-align:center;padding:18px}
-@media(max-width:640px){#adm thead{display:none}#adm tr{display:grid;padding:10px 0;border-bottom:1px solid #eee8fb}#adm td{display:flow-root;border:0;padding:3px 0 3px 8.5em}#adm td::before{content:attr(data-l);float:left;width:8em;margin-left:-8.5em;color:#6a6185;font-size:13px}}
+#adm td,#adm .who,#adm summary,#adm li{overflow-wrap:anywhere}
+@media(max-width:640px){
+#adm .wrap{padding:12px 12px 48px;gap:12px}
+#adm .cd{padding:14px;border-radius:18px}
+#adm .ah{padding:10px 12px;gap:8px}
+#adm .ah img{width:34px;height:34px}
+#adm .ah b{font-size:19px}
+#adm .ah button{font-size:14px;min-height:40px;padding:6px 12px}
+#adm h2{font-size:20px}
+#adm .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#adm .st{padding:10px 12px}
+#adm .st b{font-size:28px}
+#adm .st span{font-size:13px;line-height:1.25;display:block}
+#adm .tools>*{flex:0 1 auto}
+#adm .tools input{flex:1 1 100%}
+#adm .tools .pri,#adm .tools .sec{flex:1 1 auto}
+#adm .scroll{overflow:visible}
+#adm table,#adm tbody{display:block;width:100%}
+#adm thead{display:none}
+#adm tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;background:#faf8ff;border:2px solid #e3dcf7;border-radius:16px;padding:12px;margin-bottom:10px}
+#adm td{display:block;border:0;padding:0;font-size:15px;line-height:1.35}
+#adm td::before{content:attr(data-l);display:block;color:#6a6185;font-size:12.5px;font-weight:600;margin-bottom:2px}
+#adm td[data-l="Ahli"]{grid-column:1/-1;order:-1;padding-bottom:8px;border-bottom:1px solid #eee8fb}
+#adm td[data-l="Ahli"]::before{display:none}
+#adm td[data-l="Ahli"] b{font-size:17px}
+#adm td[data-l="Peranti"],#adm td[data-l="Anak"]{grid-column:1/-1}
+#adm td[data-l="Tindakan"]{grid-column:1/-1;padding-top:8px;border-top:1px solid #eee8fb}
+#adm td[data-l="Tindakan"]::before{display:none}
+#adm td[data-l="Tindakan"] .mini{width:100%}
+#adm td select{margin-top:4px;width:100%;max-width:220px}
+#adm td.empty{grid-column:1/-1;text-align:center}
+#adm td.empty::before{display:none}
+#adm tr:has(td.empty){background:none;border:0;padding:0}
+#adm .mdl{padding:12px;place-items:start center}
+#adm .mbox{margin-top:12px}
+#adm .mbox .tools button{flex:1 1 auto}
+}
+@media(max-width:360px){#adm .stats{grid-template-columns:minmax(0,1fr)}#adm tr{grid-template-columns:minmax(0,1fr)}}
 @media print{body>*:not(#prt){display:none!important}#prt{display:block!important}#prt img{width:85.6mm;height:54mm}}
 #prt{display:none}
 </style>
@@ -943,7 +1004,7 @@ MORE:'LEBIH',FEWER:'KURANG',LONGER:'LEBIH PANJANG',LONGEST:'PALING PANJANG',SHOR
 'Play!':'Main!','Ages 2 to 6':'Umur 2 hingga 6','Parent sign in':'Log masuk ibu bapa',Email:'E-mel',Password:'Kata laluan','Remember me':'Ingat saya','Sign in':'Log masuk','Forgot password?':'Lupa kata laluan?','Try Stage 1 free':'Cuba Peringkat 1 percuma','Get Planet Poton · RM39':'Dapatkan Planet Poton · RM39','One payment, lifetime access, up to 3 children.':'Bayar sekali, akses seumur hidup, sehingga 3 orang anak.',
 'Demo mode: any email and password works. Nothing is sent or charged.':'Mod demo: mana-mana e-mel dan kata laluan boleh guna. Tiada apa dihantar atau dicaj.',
 'Create your password':'Cipta kata laluan anda',"You'll use your email and this password to sign in on any device.":'Anda akan guna e-mel dan kata laluan ini untuk log masuk di mana-mana peranti.','New password':'Kata laluan baru',Save:'Simpan',
-"Who's playing?":'Siapa yang mahu bermain?',Manage:'Urus',Done:'Siap','Parent corner':'Sudut ibu bapa','Sign out':'Log keluar','New player':'Pemain baru',"Child's first name or nickname":'Nama pertama atau nama panggilan anak','Pick a colour':'Pilih warna',Age:'Umur',Add:'Tambah',Cancel:'Batal','Only a first name or nickname is saved.':'Hanya nama pertama atau nama panggilan disimpan.',
+"Who's playing?":'Siapa yang mahu bermain?',Manage:'Urus',Done:'Siap','Parent corner':'Sudut ibu bapa',"Poton's voice":'Suara Poton',Music:'Muzik','Sound effects':'Kesan bunyi',Sound:'Bunyi',Voice:'Suara',Effects:'Kesan',On:'Hidup',Off:'Mati','Sound settings':'Tetapan bunyi','These settings are saved on this device.':'Tetapan ini disimpan pada peranti ini.','Sign out':'Log keluar','New player':'Pemain baru',"Child's first name or nickname":'Nama pertama atau nama panggilan anak','Pick a colour':'Pilih warna',Age:'Umur',Add:'Tambah',Cancel:'Batal','Only a first name or nickname is saved.':'Hanya nama pertama atau nama panggilan disimpan.',
 'Add child':'Tambah anak','Add your child':'Tambah anak anda','Sure?':'Pasti?','Could not remove.':'Tidak dapat buang.','Try again.':'Cuba lagi.','You can have up to 5 children.':'Anda boleh tambah sehingga 5 orang anak.','Could not add.':'Tidak dapat tambah.',
 'Signing in…':'Sedang log masuk…','Email or password is not right.':'E-mel atau kata laluan tidak betul.','Email or username':'E-mel atau nama pengguna','Username or password is not right.':'Nama pengguna atau kata laluan tidak betul.','Ask Planet Poton for a new password.':'Minta kata laluan baharu daripada Planet Poton.','Type your email first.':'Taip e-mel anda dulu.','Could not send.':'Tidak dapat hantar.','Try again later.':'Cuba lagi nanti.','Check your email for a reset link.':'Semak e-mel anda untuk pautan tetapan semula.','Saving…':'Sedang simpan…','Could not save.':'Tidak dapat simpan.','Use at least 6 characters.':'Guna sekurang-kurangnya 6 aksara.',
 'Unlock all of Planet Poton!':'Buka semua Planet Poton!','Help Poton bring every colour back to Rainbow Land.':'Bantu Poton bawa semua warna kembali ke Tanah Pelangi.','I already bought it · Sign in':'Saya sudah beli · Log masuk','Not now':'Bukan sekarang',
@@ -1137,7 +1198,8 @@ const RANGE=[[1,3],[2,5],[3,6],[4,8],[5,10]];
 const KEY='poton-misi-nombor';
 let save={stars:[0,0,0,0,0,0,0,0,0],stats:{},outfit:0,sound:true,music:true};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.stars))save={...save,...s}}catch(e){}
-save.sound=true;save.music=true;
+const BUNYI=(()=>{let o={voice:true,music:true,sfx:true};try{const s=JSON.parse(localStorage.getItem('pp-bunyi'));if(s&&typeof s==='object')for(const k in o)if(typeof s[k]==='boolean')o[k]=s[k]}catch(e){}o.sfx=true;return o})();
+const bunyiStore=()=>{try{localStorage.setItem('pp-bunyi',JSON.stringify(BUNYI))}catch(e){}};
 save.stars=norm(save.stars);save.stats=save.stats||{};
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
@@ -1164,7 +1226,7 @@ function pad(ms,t,dur,vol,bus){ms.forEach(m=>osc('triangle',mtof(m),t,dur,vol,bu
 function noise(t,dur,vol,type,f1,f2){const s=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noiseBuf;fl.type=type;fl.Q.value=1.2;fl.frequency.setValueAtTime(f1,t);fl.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0006,t+dur);s.connect(fl).connect(g).connect(fxBus);s.start(t);s.stop(t+dur)}
 const SCALE=[0,2,4,5,7,9,11,12,14,16,17,19];
 const sfx={
- go(f){if(!save.sound||!audio())return;f(ac.currentTime+.01)},
+ go(f){if(!BUNYI.sfx||!audio())return;f(ac.currentTime+.01)},
  tap(){this.go(t=>marimba(79,t,.16))},
  soft(){this.go(t=>{const o=osc('sine',440,t,.35,.09);o.frequency.exponentialRampToValueAtTime(330,t+.3)})},
  note(m){this.go(t=>{marimba(m,t,.26);bell(m+12,t,.8,.05)})},
@@ -1190,7 +1252,7 @@ function tick(){const spb=60/92/2;while(nextT<ac.currentTime+.2){const bar=Math.
  if(s===0){mel=PENT.indexOf(ch[2]+12)>-1?PENT.indexOf(ch[2]+12):mel;bell(PENT[mel],nextT,1.2,.06,musBus)}
  else if(Math.random()<(s%2?.3:.6)){mel=Math.max(0,Math.min(7,mel+rnd(-2,2)));bell(PENT[mel],nextT,1,.05,musBus)}
  nextT+=spb;step++}}
-function music(){const want=save.music&&document.visibilityState==='visible';
+function music(){const want=BUNYI.music&&document.visibilityState==='visible';
  if(want&&!mTimer&&audio()){nextT=ac.currentTime+.15;mTimer=setInterval(tick,50)}
  if(!want&&mTimer){clearInterval(mTimer);mTimer=null}}
 document.addEventListener('visibilitychange',()=>{if(ac)music()});
@@ -1219,21 +1281,25 @@ function play(p,live,started,done,fail){let to=false;const tm=setTimeout(()=>{to
   started(t-ac.currentTime)}).catch(()=>{clearTimeout(tm);if(!to&&live())fail()})}
 function warm(list){if(!ok())return;list.forEach(t=>{const p=plan(window.bmL?bmL(TR(t)):TR(t));if(p)p.forEach(c=>load(c).catch(()=>{}))})}
 return{plan,play,stop,ok,warm,dur:i=>T[i][3]}})();
-window.__hush=()=>{try{__hush()}catch(e){}try{VO.stop()}catch(e){}};
+window.__hush=()=>{try{speechSynthesis.cancel()}catch(e){}try{VO.stop()}catch(e){}};
 function ttsSpeak(t,tok){try{talkUntil=Date.now()+1500+t.split(/\s+/).length*480;const u=new SpeechSynthesisUtterance(t);u.onend=u.onerror=()=>{if(tok===talkTok)talking=false};u.lang=voice?voice.lang:(window.LANG==='ms'?'ms-MY':'en-US');if(voice)u.voice=voice;u.rate=1.12;u.pitch=2;u.volume=1;speechSynthesis.speak(u)}catch(e){talking=false}}
 function bmL(t){if(typeof ABCNM==='undefined')return t;const n=c=>ABCNM[c]||c;if(/^[A-Z][.!?]?$/.test(t))return n(t[0])+t.slice(1);return t.replace(/\bhuruf ([A-Z])\b/g,(m,c)=>'huruf '+n(c)).replace(/(^|[.!?]\s+)([A-Z])(?=\s+untuk\b|[.!?](?:\s|$))/g,(m,a,c)=>a+n(c))}
 function afterTalk(fn,min){const t0=Date.now();(function w(){const n=Date.now();if(n-t0>=min&&(!talking||n>talkUntil+400||n-t0>9000))fn();else setTimeout(w,120)})()}
-function speak(t){t=TR(t);if(window.LANG==='ms')t=bmL(t);if(!save.sound){talking=false;return}__hush();const tok=++talkTok;talking=true;
+function speak(t){t=TR(t);if(window.LANG==='ms')t=bmL(t);if(!BUNYI.voice){talking=false;return}__hush();const tok=++talkTok;talking=true;
  const p=window.LANG==='ms'&&VO.ok()&&VO.plan(t);
  if(!p)return ttsSpeak(t,tok);
  talkUntil=Date.now()+1500+p.reduce((a,c)=>a+VO.dur(c)+.07,0)*1000;const live=()=>tok===talkTok;
  VO.play(p,live,d=>{talkUntil=Date.now()+d*1000+600},()=>{talking=false},()=>ttsSpeak(t,tok))}
-function say(t,pose){t=TR(t);setPose($('#ptp'),pose||'point');$('#bubble').textContent=t;const p=$('#pbub');p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop');sfx.chirp();if(save.sound){talking=true;talkUntil=Date.now()+1800+t.split(/\s+/).length*480}setTimeout(()=>speak(t),260)}
+function say(t,pose){t=TR(t);setPose($('#ptp'),pose||'point');$('#bubble').textContent=t;const p=$('#pbub');p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop');sfx.chirp();if(BUNYI.voice){talking=true;talkUntil=Date.now()+1800+t.split(/\s+/).length*480}setTimeout(()=>speak(t),260)}
 function ask(q){lastQ=q;const intro=S.tod?TOD[S.tod].intro:STAGES[S.st].intro;S.round===0&&!S.introDone?(S.introDone=true,say(intro+' '+q,'read')):say(q)}
 
-function toggles(){document.querySelectorAll('.snd').forEach(b=>b.classList.toggle('off',!save.sound));document.querySelectorAll('.mus').forEach(b=>b.classList.toggle('off',!save.music))}
-document.querySelectorAll('.snd').forEach(b=>b.onclick=()=>{save.sound=!save.sound;store();toggles();if(!save.sound)try{__hush()}catch(e){};sfx.tap()});
-document.querySelectorAll('.mus').forEach(b=>b.onclick=()=>{save.music=!save.music;store();toggles();music()});
+function toggles(){document.querySelectorAll('.sbtn[data-s]').forEach(b=>{const on=BUNYI[b.dataset.s];b.classList.toggle('off',!on);b.setAttribute('aria-pressed',on?'true':'false')});document.querySelectorAll('.sw[data-sw]').forEach(b=>{const on=BUNYI[b.dataset.sw];b.classList.toggle('off',!on);b.setAttribute('aria-pressed',on?'true':'false');const t=on?'On':'Off';if(b.__en!==t){b.__en=t;b.textContent=t}})}
+function setBunyi(k){BUNYI[k]=!BUNYI[k];bunyiStore();toggles();
+ if(k==='voice'&&!BUNYI.voice){talking=false;talkTok++;try{__hush()}catch(e){}}
+ if(k==='music'){try{audio()}catch(e){}music()}
+ if(k==='sfx'&&BUNYI.sfx)sfx.tap()}
+document.querySelectorAll('.sbtn[data-s]').forEach(b=>b.onclick=()=>setBunyi(b.dataset.s));
+document.querySelectorAll('.sw[data-sw]').forEach(b=>b.onclick=()=>setBunyi(b.dataset.sw));
 toggles();
 
 function show(id){if(id!=='map')$('#app').style.setProperty('--gs',0);document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
