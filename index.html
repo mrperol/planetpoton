@@ -1020,6 +1020,8 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
      <label>No. telefon (pilihan)<input id="eTel" type="tel" maxlength="20" autocomplete="off"></label>
      <div class="row"><label>Kata laluan<input id="ePass" type="text" minlength="8" maxlength="72" autocapitalize="none" autocorrect="off" spellcheck="false" required></label><button class="sec" type="button" id="eGen">Jana baharu</button></div>
      <p class="note">Nombor ejen dijana secara automatik dan bermula dengan EP (contohnya EP-0001). Ejen log masuk di halaman ejen dengan e-mel dan kata laluan ini. Jika terlupa kata laluan, ejen boleh menetapkannya semula melalui e-mel ini.</p>
+     <label>Fee pengurusan ejen (RM, pilihan)<input id="eFeeJ" type="text" maxlength="10" inputmode="decimal" autocomplete="off" placeholder="Tiada fee"></label>
+     <p class="note">Dibayar sekali oleh ejen ini. Bayaran diterima di luar aplikasi; anda hanya menandakannya sebagai sudah diterima. Kosongkan jika tiada fee.</p>
      <div id="eFeeBox" hidden><label class="ck"><input id="eFee" type="checkbox"><span id="eFeeT"></span></label><p class="note">Jika belum diterima, akaun ejen tidak aktif sehingga anda tandakan fee sudah diterima dalam senarai ejen.</p></div>
      <button class="pri" type="submit" id="eGo">Daftar ejen dan jana kad</button>
      <p class="msg" id="eMsg"></p>
@@ -1030,8 +1032,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
      <label>Komisen ejen (%)<input id="sPeratus" type="number" min="0" max="100" step="0.01" inputmode="decimal" required></label>
      <p class="note" id="sContoh"></p>
      <p class="note">Kadar baharu hanya digunakan untuk jualan selepas ini. Jualan yang sudah direkodkan kekal dengan kadar asalnya.</p>
-     <label>Fee pengurusan ejen (RM)<input id="sFee" type="number" min="0" max="100000" step="0.01" inputmode="decimal" placeholder="Tiada fee"></label>
-     <p class="note">Dibayar sekali oleh orang yang mahu menjadi ejen, sebelum akaun ejennya diaktifkan. Bayaran diterima di luar aplikasi; anda hanya menandakannya sebagai sudah diterima. Kosongkan jika tiada fee. Fee baharu hanya untuk ejen selepas ini.</p>
+     <p class="note">Fee pengurusan ejen kini ditetapkan bagi setiap ejen semasa mendaftar ejen baharu.</p>
      <button class="pri" type="submit" id="sGo">Simpan tetapan</button>
      <p class="msg" id="sMsg"></p>
     </form>
@@ -2427,10 +2428,10 @@ function demoClient(role){const SK=role==='ejen'?'pnq-demo-ejen-sesi':'pnq-demo-
     if(fn==='admin_tetap_had_anak'){const n=+a.p_had;if(![3,4,5].includes(n))return err('had mesti 3, 4 atau 5');const L=ljson('pnq-demo-had',{});if(n===3)delete L[a.p_user];else L[a.p_user]=n;ljput('pnq-demo-had',L);return ok(n)}
     if(fn==='admin_senarai_ejen')return ok(ejList().sort((p,q)=>p.no_ejen-q.no_ejen).map(e=>Object.assign({user_id:e.email,no_ejen:e.no_ejen,nama:e.nama,nama_pengguna:e.nama_pengguna,telefon:e.telefon||null,aktif:e.aktif,didaftar:e.didaftar},sum(e.email),{email:e.email,fee_jumlah:e.fee_jumlah||null,fee_diterima_pada:e.fee_diterima_pada||null})));
     if(fn==='admin_tetap_fee_ejen'){const E=ejList(),e=E.find(x=>x.email===a.p_ejen);if(!e)return err('ejen tidak dijumpai');
-     if(a.p_diterima!==false){e.fee_jumlah=e.fee_jumlah||(+tet().fee_ejen>0?r2(tet().fee_ejen):null);if(!e.fee_jumlah)return err('tetapkan fee pengurusan ejen dahulu');e.fee_diterima_pada=e.fee_diterima_pada||now();e.aktif=true}else e.fee_diterima_pada=null;
+     if(a.p_diterima!==false){if(!e.fee_jumlah)return err('tetapkan fee pengurusan ejen dahulu');e.fee_diterima_pada=e.fee_diterima_pada||now();e.aktif=true}else e.fee_diterima_pada=null;
      ljput('pnq-demo-ejen',E);return ok([{fee_jumlah:e.fee_jumlah,fee_diterima_pada:e.fee_diterima_pada,aktif:e.aktif}])}
     if(fn==='tetapan_ejen_baca')return ok([tet()]);
-    if(fn==='admin_tetapan_ejen'){const h=+a.p_harga,p=+a.p_peratus,f=a.p_fee==null?null:+a.p_fee;if(!(h>=0&&h<=100000))return err('harga tidak sah');if(!(p>=0&&p<=100))return err('peratus mesti antara 0 hingga 100');if(f!==null&&!(f>=0&&f<=100000))return err('fee tidak sah');const t={harga_ahli:r2(h),komisen_peratus:r2(p),fee_ejen:f?r2(f):null};ljput('pnq-demo-tetapan',t);return ok([t])}
+    if(fn==='admin_tetapan_ejen'){const h=+a.p_harga,p=+a.p_peratus;if(!(h>=0&&h<=100000))return err('harga tidak sah');if(!(p>=0&&p<=100))return err('peratus mesti antara 0 hingga 100');const t={harga_ahli:r2(h),komisen_peratus:r2(p),fee_ejen:null};ljput('pnq-demo-tetapan',t);return ok([t])}
     if(fn==='admin_bayar_komisen'){const J=jual();let n=0;J.forEach(j=>{if(j.ejen_id===a.p_ejen&&!j.dibayar_pada&&lulus(j)){j.dibayar_pada=now();n+=j.komisen}});ljput('pnq-demo-jualan',J);return ok(r2(n))}
     if(fn==='admin_tetap_ejen_aktif'){const E=ejList(),e=E.find(x=>x.email===a.p_ejen);if(!e)return err('ejen tidak dijumpai');e.aktif=a.p_aktif!==false;ljput('pnq-demo-ejen',E);return ok(e.aktif)}
    }else{const e=myEj();if(!e)return err('bukan ejen');
@@ -2455,7 +2456,7 @@ function demoClient(role){const SK=role==='ejen'?'pnq-demo-ejen-sesi':'pnq-demo-
    if(p.length<8)return fail('Kata laluan mesti sekurang-kurangnya 8 aksara.');if(A.some(a=>a.email===em)||E.some(e=>e.email===em)||(s&&s.user.email===em))return fail('E-mel ini sudah digunakan oleh akaun lain.');
    const u=null;
    if(t==='daftar_ejen'){const tel=String(body.telefon||'').trim();if(tel.length>20)return fail('Nombor telefon terlalu panjang.');
-    const f=+tet().fee_ejen>0?r2(tet().fee_ejen):null,fd=f&&body.fee_diterima===true?now():null;
+    const f=+body.fee>0&&+body.fee<=100000?r2(+body.fee):null,fd=f&&body.fee_diterima===true?now():null;
     const r={user_id:em,no_ejen:E.reduce((m,e)=>Math.max(m,e.no_ejen),0)+1,nama,nama_pengguna:u,email:em,telefon:tel,aktif:!f||!!fd,didaftar:now(),fee_jumlah:f,fee_diterima_pada:fd,tukar:true};E.push(r);ljput('pnq-demo-ejen',E);
     return ok({user_id:em,no_ejen:r.no_ejen,nama,email:em,didaftar:r.didaftar,aktif:r.aktif,fee_jumlah:f,fee_diterima_pada:fd})}
    if(t!=='daftar')return fail('Tindakan tidak dikenali.');
@@ -2706,25 +2707,27 @@ $('#eBody').addEventListener('click',async e=>{const b=e.target.closest('button[
  if(error){b.disabled=false;st.className='hs msg';st.textContent=isMissing(error)?'Jalankan admin-ahli.sql terkini dahulu.':'Tidak dapat simpan.';return}
  adLoadEjen()});
 function contohKomisen(){const h=+$('#sHarga').value,p=+$('#sPeratus').value;$('#sContoh').textContent=(h>=0&&p>=0&&p<=100&&$('#sHarga').value!==''&&$('#sPeratus').value!=='')?'Ejen menerima '+rm(h*p/100)+' bagi setiap ahli yang didaftarkan dan diluluskan.':''}
-const feeEjen=()=>tetapan&&+tetapan.fee_ejen>0?+tetapan.fee_ejen:0;
+const nomRM=v=>{v=String(v).trim().replace(/^rm\s*/i,'').replace(',','.');return v===''?null:(/^\d+(\.\d{1,2})?$/.test(v)?+v:NaN)};
+const feeEjen=()=>{const f=nomRM($('#eFeeJ').value);return f>0?f:0};
 function feeUI(){const f=feeEjen();$('#eFeeBox').hidden=!f;$('#eFeeT').textContent='Fee pengurusan '+rm(f)+' sudah diterima'}
+$('#eFeeJ').oninput=feeUI;
 async function adLoadTetapan(){const {data,error}=await adSb.rpc('tetapan_ejen_baca');
  if(error){$('#sMsg').className='msg';$('#sMsg').textContent=isMissing(error)?'Jalankan admin-ahli.sql terkini dalam Supabase dahulu.':'Tidak dapat muat tetapan.';return}
  tetapan=(Array.isArray(data)?data[0]:data)||null;feeUI();if(!tetapan||setDirty)return;
- if(!('fee_ejen' in tetapan)){$('#sMsg').className='msg';$('#sMsg').textContent='Jalankan admin-ahli.sql terkini dalam Supabase untuk tetapan fee pengurusan.'}
- $('#sHarga').value=(+tetapan.harga_ahli).toFixed(2);$('#sPeratus').value=String(+tetapan.komisen_peratus);$('#sFee').value=+tetapan.fee_ejen>0?(+tetapan.fee_ejen).toFixed(2):'';contohKomisen()}
-$('#sHarga').oninput=$('#sPeratus').oninput=$('#sFee').oninput=()=>{setDirty=true;$('#sMsg').textContent='';contohKomisen()};
-$('#eSet').onsubmit=async e=>{e.preventDefault();const m=$('#sMsg'),h=+$('#sHarga').value,p=+$('#sPeratus').value,fv=$('#sFee').value.trim(),f=fv===''?null:+fv;m.className='msg';
+ $('#sHarga').value=(+tetapan.harga_ahli).toFixed(2);$('#sPeratus').value=String(+tetapan.komisen_peratus);contohKomisen()}
+$('#sHarga').oninput=$('#sPeratus').oninput=()=>{setDirty=true;$('#sMsg').textContent='';contohKomisen()};
+$('#eSet').onsubmit=async e=>{e.preventDefault();const m=$('#sMsg'),h=+$('#sHarga').value,p=+$('#sPeratus').value;m.className='msg';
  if(!(h>=0&&h<=100000)){m.textContent='Masukkan harga keahlian yang sah.';return}
  if(!(p>=0&&p<=100)){m.textContent='Komisen mesti antara 0 hingga 100 peratus.';return}
- if(f!==null&&!(f>=0&&f<=100000)){m.textContent='Masukkan fee pengurusan yang sah, atau kosongkan jika tiada fee.';return}
  m.textContent='Sedang simpan…';$('#sGo').disabled=true;
- const {data,error}=await adSb.rpc('admin_tetapan_ejen',{p_harga:h,p_peratus:p,p_fee:f});$('#sGo').disabled=false;
- if(error){m.textContent=isMissing(error)?'Jalankan admin-ahli.sql terkini dahulu.':'Tidak dapat simpan tetapan.';return}
- setDirty=false;tetapan=(Array.isArray(data)?data[0]:data)||tetapan;feeUI();m.className='msg ok';m.textContent='Tetapan disimpan: harga '+rm(tetapan.harga_ahli)+', komisen '+pct(tetapan.komisen_peratus)+', '+(feeEjen()?'fee pengurusan ejen '+rm(feeEjen()):'tiada fee pengurusan ejen')+'.';adLoadTetapan()};
+ const {data,error}=await adSb.rpc('admin_tetapan_ejen',{p_harga:h,p_peratus:p});$('#sGo').disabled=false;
+ if(error){m.textContent=isMissing(error)||/WHERE/i.test(error.message||'')?'Jalankan admin-ahli.sql terkini dalam Supabase dahulu, kemudian cuba simpan semula.':'Tidak dapat simpan tetapan: '+(error.message||'ralat tidak diketahui')+'.';return}
+ setDirty=false;tetapan=(Array.isArray(data)?data[0]:data)||tetapan;m.className='msg ok';m.textContent='Tetapan disimpan: harga '+rm(tetapan.harga_ahli)+', komisen '+pct(tetapan.komisen_peratus)+'.';adLoadTetapan()};
 $('#eGen').onclick=()=>{$('#ePass').value=genPass()};
 $('#eReg').onsubmit=async e=>{e.preventDefault();const m=$('#eMsg');m.className='msg';
- const body={tindakan:'daftar_ejen',nama:$('#eNama').value.trim(),email:$('#eEmail').value.trim().toLowerCase(),telefon:$('#eTel').value.trim(),kata_laluan:$('#ePass').value,fee_diterima:!!feeEjen()&&$('#eFee').checked};
+ const body={tindakan:'daftar_ejen',nama:$('#eNama').value.trim(),email:$('#eEmail').value.trim().toLowerCase(),telefon:$('#eTel').value.trim(),kata_laluan:$('#ePass').value,fee:nomRM($('#eFeeJ').value),fee_diterima:!!feeEjen()&&$('#eFee').checked};
+ if(Number.isNaN(body.fee)||body.fee>100000){m.textContent='Masukkan fee pengurusan yang sah, contohnya 50 atau 50.00, atau kosongkan jika tiada fee.';return}
+ if(!(body.fee>0))body.fee=null;
  if(!okEmel(body.email)){m.textContent='Masukkan e-mel yang sah, contohnya nama@gmail.com.';return}
  if(body.kata_laluan.length<8){m.textContent='Kata laluan mesti sekurang-kurangnya 8 aksara.';return}
  m.textContent='Sedang mendaftar…';$('#eGo').disabled=true;
@@ -2733,7 +2736,7 @@ $('#eReg').onsubmit=async e=>{e.preventDefault();const m=$('#eMsg');m.className=
  m.className='msg ok';m.textContent='Ejen berjaya didaftarkan: '+data.email+' ('+noEjen(data.no_ejen)+').'+(data.aktif===false||(feeEjen()&&!body.fee_diterima)?' Akaun ejen ini tidak aktif sehingga anda tandakan fee pengurusan sudah diterima dalam senarai ejen.':'');
  lastCard={ejen:true,emel:true,nama:data.nama,user:data.email,pass:body.kata_laluan,no:noEjen(data.no_ejen),tarikh:tkh(data.didaftar)};
  await showAdCard();
- $('#eNama').value='';$('#eEmail').value='';$('#eTel').value='';$('#eFee').checked=false;$('#ePass').value=genPass();adLoad();adLoadEjen()};
+ $('#eNama').value='';$('#eEmail').value='';$('#eTel').value='';$('#eFee').checked=false;$('#eFeeJ').value='';feeUI();$('#ePass').value=genPass();adLoad();adLoadEjen()};
 
 /* ---------- Halaman ejen: daftar ahli, lihat ahli sendiri dan komisen ---------- */
 let ejMe=null,ejRows=[],ejTimer=null,ejLast=null,ejCard=null;

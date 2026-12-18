@@ -255,14 +255,12 @@ alter table public.ejen alter column nama_pengguna drop not null;
 alter table public.ejen add column if not exists fee_jumlah numeric(10,2) check (fee_jumlah is null or fee_jumlah >= 0);
 alter table public.ejen add column if not exists fee_diterima_pada timestamptz;
 
--- Ejen baharu: kunci fee mengikut tetapan semasa. Jika ada fee dan belum diterima,
--- akaun ejen tidak aktif sehingga admin tandakan fee sudah diterima.
+-- Ejen baharu: fee pengurusan ditetapkan bagi setiap ejen semasa didaftarkan (kosong = tiada fee).
+-- Jika ada fee dan belum diterima, akaun ejen tidak aktif sehingga admin tandakan fee sudah diterima.
 create or replace function public.ejen_fee_awal() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
-  if new.fee_jumlah is null then
-    select nullif(t.fee_ejen, 0) into new.fee_jumlah from public.tetapan_ejen t;
-  end if;
+  new.fee_jumlah := nullif(round(new.fee_jumlah, 2), 0);
   if new.fee_jumlah is null then
     new.fee_diterima_pada := null;
   elsif new.fee_diterima_pada is null then
@@ -384,9 +382,11 @@ end $$;
 revoke all on function public.tetapan_ejen_baca() from public, anon;
 grant execute on function public.tetapan_ejen_baca() to authenticated;
 
+-- Fee pengurusan kini ditetapkan bagi setiap ejen semasa didaftarkan; p_fee dikekalkan hanya
+-- supaya versi lama halaman admin masih boleh menyimpan, dan nilainya diabaikan.
 drop function if exists public.admin_tetapan_ejen(numeric, numeric);
 drop function if exists public.admin_tetapan_ejen(numeric, numeric, numeric);
-create function public.admin_tetapan_ejen(p_harga numeric, p_peratus numeric, p_fee numeric)
+create function public.admin_tetapan_ejen(p_harga numeric, p_peratus numeric, p_fee numeric default null)
 returns table (harga_ahli numeric, komisen_peratus numeric, fee_ejen numeric)
 language plpgsql security definer set search_path = public as $$
 #variable_conflict use_column
@@ -400,12 +400,11 @@ begin
   if p_peratus is null or p_peratus < 0 or p_peratus > 100 then
     raise exception 'peratus mesti antara 0 hingga 100' using errcode = '22023';
   end if;
-  if p_fee is not null and (p_fee < 0 or p_fee > 100000) then
-    raise exception 'fee tidak sah' using errcode = '22023';
-  end if;
+  -- Supabase menolak UPDATE tanpa WHERE, jadi baris tunggal ini dinyatakan dengan jelas.
   update public.tetapan_ejen t
      set harga_ahli = round(p_harga, 2), komisen_peratus = round(p_peratus, 2),
-         fee_ejen = nullif(round(p_fee, 2), 0), updated_at = now();
+         fee_ejen = null, updated_at = now()
+   where t.id;
   return query select t.harga_ahli, t.komisen_peratus, t.fee_ejen from public.tetapan_ejen t;
 end $$;
 revoke all on function public.admin_tetapan_ejen(numeric, numeric, numeric) from public, anon;
@@ -502,11 +501,8 @@ begin
     raise exception 'ejen tidak dijumpai' using errcode = 'P0002';
   end if;
   if coalesce(p_diterima, true) then
-    update public.ejen e
-       set fee_jumlah = coalesce(e.fee_jumlah, (select nullif(t.fee_ejen, 0) from public.tetapan_ejen t))
-     where e.user_id = p_ejen;
     if exists (select 1 from public.ejen e where e.user_id = p_ejen and e.fee_jumlah is null) then
-      raise exception 'tetapkan fee pengurusan ejen dahulu' using errcode = '22023';
+      raise exception 'ejen ini tiada fee pengurusan' using errcode = '22023';
     end if;
     update public.ejen e set fee_diterima_pada = coalesce(e.fee_diterima_pada, now()), aktif = true
      where e.user_id = p_ejen;

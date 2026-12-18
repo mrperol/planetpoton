@@ -165,14 +165,20 @@ async function handle(req: Request): Promise<Response> {
   if (tindakan === "daftar_ejen") {
     const tel = String(b?.telefon ?? "").trim().replace(/\s+/g, " ");
     if (tel.length > 20) return out({ error: "Nombor telefon terlalu panjang." }, 400);
+    // Fee pengurusan ditetapkan bagi setiap ejen (kosong atau 0 = tiada fee).
+    const feeMentah = b?.fee;
+    const fee = feeMentah === null || feeMentah === undefined || feeMentah === "" ? null : Number(feeMentah);
+    if (fee !== null && !(Number.isFinite(fee) && fee >= 0 && fee <= 100000)) {
+      return out({ error: "Fee pengurusan tidak sah." }, 400);
+    }
+    const feeJumlah = fee ? Math.round(fee * 100) / 100 : null;
     const ak = await buatAkaun(emel, pass, nama, "ejen");
     if (ak.res) return ak.res;
     const { data: row, error: rErr } = await admin.from("ejen")
       .insert({
-        user_id: ak.uid, nama, telefon: tel || null, didaftar_oleh: callerEmail,
-        // Fee pengurusan dikunci oleh pencetus dalam pangkalan data. Jika fee ada dan belum
-        // diterima, akaun ejen tidak aktif sehingga admin tandakan fee sudah diterima.
-        ...(b?.fee_diterima === true ? { fee_diterima_pada: new Date().toISOString() } : {}),
+        user_id: ak.uid, nama, telefon: tel || null, didaftar_oleh: callerEmail, fee_jumlah: feeJumlah,
+        // Jika fee ada dan belum diterima, akaun ejen tidak aktif sehingga admin tandakan fee sudah diterima.
+        ...(feeJumlah && b?.fee_diterima === true ? { fee_diterima_pada: new Date().toISOString() } : {}),
       })
       .select("no_ejen, created_at, aktif, fee_jumlah, fee_diterima_pada").single();
     if (rErr || !row) {
