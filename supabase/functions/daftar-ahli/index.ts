@@ -1,10 +1,10 @@
 // Planet Poton: daftar ahli, daftar ejen dan buang keahlian
 // Dipanggil dari halaman admin dan halaman ejen.
 //  - Admin (e-mel dalam jadual public.admins): daftar ahli, daftar ejen, luluskan ahli, buang keahlian.
-//  - Ejen aktif (dalam jadual public.ejen): daftar ahli sahaja. Ahli itu direkod di bawah ejen,
-//    dan satu jualan direkod mengikut harga keahlian dan kadar komisen dalam jadual tetapan_ejen.
-//    Ahli yang didaftar oleh ejen belum boleh log masuk sehingga admin meluluskannya,
-//    dan jualan itu hanya dikira selepas diluluskan.
+//  - Ejen aktif (dalam jadual public.ejen): daftar ahli sahaja. Ahli itu direkod di bawah ejen.
+//    Sistem kredit: jika ejen ada kredit, satu kredit digunakan dan ahli itu terus aktif.
+//    Jika tiada kredit, pendaftaran dihantar dan ahli belum boleh log masuk sehingga admin
+//    mengesahkannya (selepas bayaran dibuat).
 // Akaun baharu log masuk dengan e-mel sebenar pemiliknya, jadi kata laluan boleh ditetapkan semula
 // melalui e-mel. Akaun lama (nama pengguna@MEMBER_DOMAIN) masih boleh log masuk seperti biasa.
 // Akaun dibuat dengan kunci rahsia di pelayan, jadi kunci itu tidak pernah ada dalam kod permainan.
@@ -137,7 +137,7 @@ async function handle(req: Request): Promise<Response> {
     return out({ dibuang: true, email: temail });
   }
 
-  // Luluskan ahli yang didaftar oleh ejen: buka akaun log masuk dan kira jualan ejen.
+  // Sahkan ahli yang didaftar oleh ejen tanpa kredit (selepas bayaran diterima): buka akaun log masuk.
   if (tindakan === "lulus") {
     const uid = String(b?.user_id ?? "");
     if (!/^[0-9a-f-]{36}$/i.test(uid)) return out({ error: "Akaun tidak sah." }, 400);
@@ -193,21 +193,29 @@ async function handle(req: Request): Promise<Response> {
 
   if (tindakan !== "daftar") return out({ error: "Tindakan tidak dikenali." }, 400);
 
-  // 3. Daftar ahli baharu. Ahli yang didaftar oleh ejen sentiasa mendapat akses penuh (dikira sebagai jualan),
-  //    tetapi menunggu kelulusan admin sebelum boleh log masuk.
-  const penuh = ejen ? true : b?.akses_penuh !== false;
+  // 3. Daftar ahli baharu. Semua ahli mendapat akses penuh (semua permainan dibuka).
+  //    Ejen: jika ada kredit, satu kredit digunakan dan ahli terus aktif; jika tiada, ahli menunggu
+  //    pengesahan admin sebelum boleh log masuk.
+  const penuh = true;
   const telAhli = String(b?.telefon ?? "").trim().replace(/\s+/g, " ");
   if (telAhli.length > 20) return out({ error: "Nombor telefon terlalu panjang." }, 400);
-  let harga = 0, peratus = 0;
+  let harga = 0;
+  let guna = false;            // ejen menggunakan satu kredit untuk pendaftaran ini
+  let baki: number | null = null;
   if (ejen) {
-    const { data: tp, error: tpErr } = await admin.from("tetapan_ejen").select("harga_ahli, komisen_peratus").maybeSingle();
-    if (tpErr || !tp) return out({ error: "Tetapan jualan belum ada. Jalankan admin-ahli.sql terkini dahulu." }, 500);
+    const { data: tp, error: tpErr } = await admin.from("tetapan_ejen").select("harga_ahli").maybeSingle();
+    if (tpErr || !tp) return out({ error: "Tetapan ejen belum ada. Jalankan admin-ahli.sql terkini dahulu." }, 500);
     harga = Number(tp.harga_ahli);
-    peratus = Number(tp.komisen_peratus);
+    const { data: k, error: kErr } = await admin.rpc("ejen_guna_kredit", { p_ejen: callerId });
+    if (kErr) return out({ error: "Sistem kredit belum ada. Jalankan admin-ahli.sql terkini dahulu." }, 500);
+    if (typeof k === "number") { guna = true; baki = k; }
   }
+  // Jika pendaftaran gagal selepas kredit digunakan, kredit itu dipulangkan.
+  const pulang = async () => { if (guna) await admin.rpc("ejen_pulang_kredit", { p_ejen: callerId }); };
+  const tunggu = !!ejen && !guna;
 
-  const ak = await buatAkaun(emel, pass, nama, "ahli", !!ejen);
-  if (ak.res) return ak.res;
+  const ak = await buatAkaun(emel, pass, nama, "ahli", tunggu);
+  if (ak.res) { await pulang(); return ak.res; }
   const uid = ak.uid!;
   const email = ak.email!;
 
@@ -216,28 +224,28 @@ async function handle(req: Request): Promise<Response> {
     .insert({
       user_id: uid, nama, akses_penuh: penuh, didaftar_oleh: callerEmail,
       telefon: telAhli || null,
-      ...(ejen ? { ejen_id: callerId, diluluskan_pada: null } : {}),
+      ...(ejen ? { ejen_id: callerId, diluluskan_pada: tunggu ? null : new Date().toISOString() } : {}),
     })
     .select("no_ahli, created_at").single();
   if (rErr || !row) {
     await admin.auth.admin.deleteUser(uid);
+    await pulang();
     return out({ error: "Tidak dapat simpan rekod ahli: " + (rErr?.message ?? "ralat") }, 500);
   }
 
-  // Ejen: rekod jualan dan komisen. Jika gagal, akaun ahli dibatalkan supaya tiada ahli tanpa rekod jualan.
-  let jualan: { jumlah: number; peratus: number; komisen: number } | null = null;
+  // Ejen: rekod pendaftaran di bawah ejen. Jika gagal, akaun ahli dibatalkan dan kredit dipulangkan.
   if (ejen) {
-    const { data: s, error: sErr } = await admin.from("jualan_ejen")
+    const { error: sErr } = await admin.from("jualan_ejen")
       .insert({
         ejen_id: callerId, no_ejen: ejen.no_ejen, ahli_id: uid, nama_ahli: nama,
-        no_ahli: row.no_ahli, jumlah: harga, peratus, diluluskan_pada: null,
-      })
-      .select("jumlah, peratus, komisen").single();
-    if (sErr || !s) {
+        no_ahli: row.no_ahli, jumlah: harga, peratus: 0, guna_kredit: guna,
+        diluluskan_pada: tunggu ? null : new Date().toISOString(),
+      });
+    if (sErr) {
       await admin.auth.admin.deleteUser(uid);
-      return out({ error: "Tidak dapat simpan rekod jualan: " + (sErr?.message ?? "ralat") }, 500);
+      await pulang();
+      return out({ error: "Tidak dapat simpan rekod pendaftaran: " + (sErr?.message ?? "ralat") }, 500);
     }
-    jualan = { jumlah: Number(s.jumlah), peratus: Number(s.peratus), komisen: Number(s.komisen) };
   }
 
   // Akses penuh: buka semua permainan (sama seperti pembelian).
@@ -250,7 +258,7 @@ async function handle(req: Request): Promise<Response> {
 
   return out({
     no_ahli: row.no_ahli, nama, email, akses_penuh: penuh, didaftar: row.created_at,
-    telefon: telAhli || null, menunggu_kelulusan: !!ejen,
-    ...(ejen ? { no_ejen: ejen.no_ejen, jualan } : {}),
+    telefon: telAhli || null, menunggu_kelulusan: tunggu,
+    ...(ejen ? { no_ejen: ejen.no_ejen, guna_kredit: guna, baki_kredit: baki } : {}),
   });
 }
