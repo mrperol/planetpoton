@@ -946,6 +946,14 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
 :is(#adm,#ejn) .krf{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
 :is(#adm,#ejn) .krf input{flex:1 1 110px;min-width:0;max-width:180px}
 :is(#adm,#ejn) .jml{font-size:17px;font-weight:700;margin:0}
+:is(#adm,#ejn) .byr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:baseline;padding:12px 14px;border-radius:14px;background:#e3f1ff;border:2px solid #b9dbff}
+:is(#adm,#ejn) .byr span{font-size:14px;color:#3b5875}
+:is(#adm,#ejn) .byr b{font-size:17px;overflow-wrap:anywhere}
+:is(#adm,#ejn) .byr .akn{font-size:20px;letter-spacing:.04em}
+:is(#adm,#ejn) .slipk{max-width:220px;max-height:220px;width:auto;height:auto;border-radius:12px;border:2px solid #e3dcf7;object-fit:contain;background:#fff}
+:is(#adm,#ejn) .pdn{margin:0;padding-left:22px;display:grid;gap:8px;font-size:15px;line-height:1.45}
+:is(#adm,#ejn) .slipv{max-width:100%;max-height:70vh;width:auto;display:block;margin:0 auto;border-radius:12px;border:2px solid #e3dcf7;background:#fff}
+@media(max-width:640px){:is(#adm,#ejn) .byr{grid-template-columns:minmax(0,1fr)}:is(#adm,#ejn) .byr span{margin-top:4px}}
 @media(max-width:640px){:is(#adm,#ejn) td[data-l="Status permintaan"]{grid-column:1/-1}:is(#adm,#ejn) .krf input{max-width:none}}
 :is(#adm,#ejn) .mini.lt{background:#efeafc;color:#2b2140}
 :is(#adm,#ejn) .tag.tg{background:#fff1c7;color:#7a5200}
@@ -1017,7 +1025,6 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
     <p class="note">Dalam talian bermaksud permainan dibuka dalam 2 minit terakhir. Masa kegunaan dikira semasa permainan dibuka dan dilog masuk. Had anak ialah 3 secara lalai; pilih 4 atau 5 untuk menaikkannya. Anak sedia ada tidak dipadam jika had diturunkan.</p>
     <p class="note">Ahli yang didaftarkan oleh ejen tanpa kredit belum boleh log masuk sehingga anda tekan "Sahkan" selepas bayaran diterima. Tekan "Tolak" untuk membuang pendaftaran itu. Tekan "Kad" untuk membuka semula kad keahlian.</p>
    </section>
-   <div class="two">
     <form class="cd" id="eReg" autocomplete="off" data-lip="eReg" data-lalai="0">
      <h2>Daftar ejen baharu</h2>
      <label>Nama ejen (dicetak pada kad)<input id="eNama" type="text" maxlength="40" required></label>
@@ -1031,21 +1038,6 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
      <button class="pri" type="submit" id="eGo">Daftar ejen dan jana kad</button>
      <p class="msg" id="eMsg"></p>
     </form>
-    <form class="cd" id="eSet" autocomplete="off" data-lip="eSet" data-lalai="0">
-     <h2>Tetapan kredit ejen</h2>
-     <label>Harga satu kredit (RM)<input id="sHarga" type="number" min="0" max="100000" step="0.01" inputmode="decimal" required></label>
-     <p class="note">Satu kredit untuk satu akaun ahli. Harga baharu hanya untuk permintaan kredit selepas ini; permintaan yang sudah dihantar kekal dengan harga asalnya.</p>
-     <p class="note">Fee pengurusan ejen kini ditetapkan bagi setiap ejen semasa mendaftar ejen baharu.</p>
-     <button class="pri" type="submit" id="sGo">Simpan tetapan</button>
-     <p class="msg" id="sMsg"></p>
-    </form>
-   </div>
-   <section class="cd" data-lip="krAd" data-lalai="1">
-    <div class="tools"><h2 style="margin-right:auto">Permintaan kredit</h2><span class="note" id="krTime"></span><button class="sec" type="button" id="krRef">Kemas kini</button></div>
-    <p class="warn" id="krPend" hidden></p>
-    <div class="scroll"><table><thead><tr><th>Ejen</th><th>Kredit</th><th>Jumlah</th><th>Tarikh</th><th>Status</th></tr></thead><tbody id="krBody"></tbody></table></div>
-    <p class="note">Ejen menghantar permintaan kredit dan membuat bayaran kepada anda di luar aplikasi. Tekan "Sahkan bayaran" selepas bayaran diterima, dan kredit terus ditambah kepada ejen itu. Tekan "Batalkan" jika bayaran tidak dibuat.</p>
-   </section>
    <section class="cd" data-lip="eList" data-lalai="0">
     <div class="tools"><h2 style="margin-right:auto">Senarai ejen</h2><span class="note" id="eTime"></span><button class="sec" type="button" id="eRef">Kemas kini</button></div>
     <div class="stats">
@@ -1056,7 +1048,22 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
     <div class="scroll"><table><thead><tr><th>Ejen</th><th>No. ejen</th><th>Ahli didaftar</th><th>Kredit</th><th>Tindakan</th></tr></thead><tbody id="eBody"></tbody></table></div>
     <p class="note">Setiap ahli yang didaftarkan oleh ejen menggunakan satu kredit, dan akaun ahli itu terus aktif. Jika ejen tiada kredit, pendaftaran itu menunggu pengesahan anda dalam senarai ahli selepas bayaran dibuat. Gunakan "Laraskan kredit" untuk menambah kredit terus (contohnya bayaran tunai) atau menolaknya dengan nombor negatif.</p>
     <p class="note">Ejen yang tidak aktif masih boleh melihat ahlinya, tetapi tidak boleh mendaftar ahli atau meminta kredit. Orang yang mahu menjadi ejen perlu didaftarkan sebagai ejen baharu di atas, dengan akaun ejen yang berasingan.</p>
+    <p class="note">Akaun ejen tidak dipaparkan dalam senarai ahli. Tekan "Kad" untuk membuka semula kad ejen, atau "Buang ejen" untuk memadam akaun ejen.</p>
     <p class="note">Pautan halaman ejen: <b id="eLink"></b></p>
+   </section>
+   <form class="cd" id="eSet" autocomplete="off" data-lip="eSet" data-lalai="0">
+     <h2>Tetapan kredit ejen</h2>
+     <label>Harga satu kredit (RM)<input id="sHarga" type="number" min="0" max="100000" step="0.01" inputmode="decimal" required></label>
+     <p class="note">Satu kredit untuk satu akaun ahli. Harga baharu hanya untuk permintaan kredit selepas ini; permintaan yang sudah dihantar kekal dengan harga asalnya.</p>
+     <p class="note">Fee pengurusan ejen kini ditetapkan bagi setiap ejen semasa mendaftar ejen baharu.</p>
+     <button class="pri" type="submit" id="sGo">Simpan tetapan</button>
+     <p class="msg" id="sMsg"></p>
+    </form>
+   <section class="cd" data-lip="krAd" data-lalai="1">
+    <div class="tools"><h2 style="margin-right:auto">Permintaan kredit</h2><span class="note" id="krTime"></span><button class="sec" type="button" id="krRef">Kemas kini</button></div>
+    <p class="warn" id="krPend" hidden></p>
+    <div class="scroll"><table><thead><tr><th>Ejen</th><th>Kredit</th><th>Jumlah</th><th>Tarikh</th><th>Status</th></tr></thead><tbody id="krBody"></tbody></table></div>
+    <p class="note">Ejen membuat bayaran kepada Perol Creatives Enterprise (CIMB 8009213138), kemudian menghantar permintaan kredit bersama slip bayaran. Tekan "Lihat slip" untuk menyemak slip, dan tekan "Sahkan bayaran" selepas bayaran diterima. Kredit terus ditambah kepada ejen itu. Tekan "Batalkan" jika bayaran tidak diterima.</p>
    </section>
   </div>
  </div>
@@ -1102,6 +1109,18 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
   <div id="ejMain" hidden>
    <section class="cd idc"><span class="bdg" id="ejNo"></span><div><h2 id="ejNama"></h2><p class="note" id="ejInfo"></p></div></section>
    <p class="warn" id="ejOff" hidden></p>
+   <section class="cd" data-lip="kPanduan" data-lalai="1">
+    <h2>Panduan ejen</h2>
+    <ol class="pdn">
+     <li><b>Log masuk kali pertama:</b> tukar kata laluan yang diberi kepada kata laluan anda sendiri.</li>
+     <li><b>Beli kredit:</b> satu kredit untuk satu akaun ahli. Masukkan bilangan kredit dalam bahagian "Beli kredit" untuk melihat jumlah bayaran.</li>
+     <li><b>Buat bayaran:</b> bayar jumlah itu kepada Perol Creatives Enterprise, akaun CIMB 8009213138, dan simpan slip bayaran.</li>
+     <li><b>Hantar slip bayaran:</b> tekan "Hantar slip bayaran" dan pilih gambar atau PDF slip itu. Selepas slip dipilih, barulah butang "Hantar permintaan" boleh ditekan.</li>
+     <li><b>Tunggu pengesahan:</b> kredit masuk ke akaun anda selepas Planet Poton menyemak slip dan mengesahkan bayaran. Status permintaan dipaparkan di bawah borang.</li>
+     <li><b>Daftar ahli:</b> isi nama dan e-mel ahli dalam "Daftar ahli baharu". Satu kredit digunakan dan akaun ahli terus aktif. Jika anda tiada kredit, pendaftaran menunggu pengesahan Planet Poton selepas bayaran dibuat.</li>
+     <li><b>Hantar butiran kepada ahli:</b> tekan "Salin butiran" dan hantar mesej itu kepada ahli, bersama kad keahlian jika perlu. Kata laluan hanya dipaparkan sekali, semasa pendaftaran. Ahli perlu menukar kata laluan semasa log masuk kali pertama.</li>
+    </ol>
+   </section>
    <div class="stats">
     <div class="st hi wide"><b id="eKr">0</b><span>Baki kredit anda (1 kredit = 1 akaun ahli)</span></div>
     <div class="st"><b id="eBil">0</b><span>Ahli aktif yang anda daftarkan</span></div>
@@ -1133,9 +1152,15 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
     <form id="ejKr" autocomplete="off">
      <h2>Beli kredit</h2>
      <p class="note" id="krHarga"></p>
-     <div class="row"><label>Bilangan kredit<input id="krBil" type="text" inputmode="numeric" maxlength="4" placeholder="Contoh: 10"></label><button class="pri" type="submit" id="krGo">Hantar permintaan</button></div>
+     <div class="byr"><span>Bayaran dibuat kepada</span><b>Perol Creatives Enterprise</b><span>Akaun CIMB</span><b class="akn">8009213138</b></div>
+     <label>1. Bilangan kredit<input id="krBil" type="text" inputmode="numeric" maxlength="4" placeholder="Contoh: 10"></label>
      <p class="jml" id="krJml"></p>
-     <p class="note">Selepas menghantar permintaan, buat bayaran kepada Planet Poton. Kredit akan ditambah ke akaun anda selepas Planet Poton mengesahkan bayaran.</p>
+     <p class="note">2. Bayar jumlah di atas ke akaun CIMB Perol Creatives Enterprise, kemudian hantar slip bayaran.</p>
+     <input id="krFail" type="file" accept="image/*,application/pdf" hidden>
+     <div class="tools"><button class="sec" type="button" id="krSlipB">3. Hantar slip bayaran</button><span class="note" id="krSlipT">Belum ada slip dipilih.</span></div>
+     <img id="krSlipImg" class="slipk" alt="Slip bayaran yang dipilih" hidden>
+     <button class="pri" type="submit" id="krGo" disabled>4. Hantar permintaan</button>
+     <p class="note">Butang "Hantar permintaan" boleh ditekan selepas anda memasukkan bilangan kredit dan memilih slip bayaran. Kredit akan ditambah ke akaun anda selepas Planet Poton mengesahkan bayaran.</p>
      <p class="msg" id="krMsg"></p>
     </form>
     <div class="scroll"><table><thead><tr><th>Tarikh</th><th>Kredit</th><th>Jumlah</th><th>Status</th></tr></thead><tbody id="krSaya"></tbody></table></div>
@@ -2427,7 +2452,7 @@ function demoClient(role){const SK=role==='ejen'?'pnq-demo-ejen-sesi':'pnq-demo-
  const lulus=j=>j.diluluskan_pada!==null,adaAhli=id=>ljson('pnq-demo-ahli',[]).some(a=>a.email===id);
  const krList=()=>ljson('pnq-demo-kredit',[]);
  const sum=em=>{const J0=jual().filter(j=>j.ejen_id===em),e=ejOf(em);return {bil_ahli:J0.filter(lulus).length,bil_menunggu:J0.filter(j=>!lulus(j)&&adaAhli(j.ahli_id)).length,kredit:e?+e.kredit||0:0,kredit_menunggu:krList().filter(k=>k.ejen_id===em&&k.status==='menunggu').reduce((x,k)=>x+k.bil,0)}};
- const krRow=k=>({id:k.id,ejen_id:k.ejen_id,no_ejen:k.no_ejen,nama_ejen:(ejOf(k.ejen_id)||{}).nama||null,bil:k.bil,harga_seunit:k.harga_seunit,jumlah:r2(Math.max(k.bil,0)*k.harga_seunit),status:k.status,oleh_admin:!!k.oleh_admin,dibuat:k.created_at,diproses_pada:k.diproses_pada||null});
+ const krRow=k=>({ada_slip:!!k.slip,id:k.id,ejen_id:k.ejen_id,no_ejen:k.no_ejen,nama_ejen:(ejOf(k.ejen_id)||{}).nama||null,bil:k.bil,harga_seunit:k.harga_seunit,jumlah:r2(Math.max(k.bil,0)*k.harga_seunit),status:k.status,oleh_admin:!!k.oleh_admin,dibuat:k.created_at,diproses_pada:k.diproses_pada||null});
  const krSort=(p,q)=>((q.status==='menunggu')-(p.status==='menunggu'))||q.created_at.localeCompare(p.created_at)||q.id-p.id;
  const krAdd=(e,bil,extra)=>{const K=krList(),k=Object.assign({id:K.reduce((m,x)=>Math.max(m,x.id),0)+1,ejen_id:e.email,no_ejen:e.no_ejen,bil,harga_seunit:r2(tet().harga_ahli),status:'menunggu',oleh_admin:false,created_at:now(),diproses_pada:null},extra||{});K.push(k);ljput('pnq-demo-kredit',K);return k};
  const setKr=(em,f)=>{const E=ejList(),e=E.find(x=>x.email===em);if(!e)return null;e.kredit=f(+e.kredit||0);ljput('pnq-demo-ejen',E);return e.kredit};
@@ -2453,6 +2478,7 @@ function demoClient(role){const SK=role==='ejen'?'pnq-demo-ejen-sesi':'pnq-demo-
     if(fn==='admin_tetap_had_anak'){const n=+a.p_had;if(![3,4,5].includes(n))return err('had mesti 3, 4 atau 5');const L=ljson('pnq-demo-had',{});if(n===3)delete L[a.p_user];else L[a.p_user]=n;ljput('pnq-demo-had',L);return ok(n)}
     if(fn==='admin_senarai_ejen')return ok(ejList().sort((p,q)=>p.no_ejen-q.no_ejen).map(e=>Object.assign({user_id:e.email,no_ejen:e.no_ejen,nama:e.nama,nama_pengguna:e.nama_pengguna,telefon:e.telefon||null,aktif:e.aktif,didaftar:e.didaftar},sum(e.email),{email:e.email,fee_jumlah:e.fee_jumlah||null,fee_diterima_pada:e.fee_diterima_pada||null})));
     if(fn==='admin_senarai_kredit')return ok(krList().sort(krSort).map(krRow));
+    if(fn==='admin_slip_kredit'){const k=krList().find(x=>x.id===+a.p_id);return k&&k.slip?ok(k.slip):err('slip tidak dijumpai')}
     if(fn==='admin_proses_kredit'){const K=krList(),k=K.find(x=>x.id===+a.p_id&&x.status==='menunggu');if(!k)return err('permintaan tidak dijumpai atau sudah diproses');k.status=a.p_sah?'disahkan':'dibatalkan';k.diproses_pada=now();ljput('pnq-demo-kredit',K);return ok(a.p_sah?setKr(k.ejen_id,v=>v+k.bil):null)}
     if(fn==='admin_tambah_kredit'){const n=+a.p_bil,e=ejOf(a.p_ejen);if(!Number.isInteger(n)||!n||Math.abs(n)>1000)return err('bilangan kredit tidak sah');if(!e||(+e.kredit||0)+n<0)return err('ejen tidak dijumpai atau kredit tidak mencukupi');const b=setKr(e.email,v=>v+n);krAdd(e,n,{harga_seunit:n>0?r2(tet().harga_ahli):0,status:'disahkan',oleh_admin:true,diproses_pada:now()});return ok(b)}
     if(fn==='admin_tetap_fee_ejen'){const E=ejList(),e=E.find(x=>x.email===a.p_ejen);if(!e)return err('ejen tidak dijumpai');
@@ -2464,7 +2490,8 @@ function demoClient(role){const SK=role==='ejen'?'pnq-demo-ejen-sesi':'pnq-demo-
    }else{const e=myEj();if(!e)return err('bukan ejen');
     if(fn==='ejen_saya')return ok([Object.assign({no_ejen:e.no_ejen,nama:e.nama,nama_pengguna:e.nama_pengguna,aktif:e.aktif,didaftar:e.didaftar,harga_kredit:tet().harga_ahli},sum(e.email),{email:e.email,fee_jumlah:e.fee_jumlah||null,fee_diterima_pada:e.fee_diterima_pada||null})]);
     if(fn==='ejen_senarai_kredit')return ok(krList().filter(k=>k.ejen_id===e.email).sort(krSort).map(krRow));
-    if(fn==='ejen_minta_kredit'){const n=+a.p_bil;if(!e.aktif)return err('akaun ejen tidak aktif');if(!Number.isInteger(n)||n<1||n>1000)return err('bilangan kredit mesti antara 1 hingga 1000');return ok(krAdd(e,n).id)}
+    if(fn==='ejen_minta_kredit'){const n=+a.p_bil,sl=String(a.p_slip||'');if(!e.aktif)return err('akaun ejen tidak aktif');if(!Number.isInteger(n)||n<1||n>1000)return err('bilangan kredit mesti antara 1 hingga 1000');if(!/^data:(image\/|application\/pdf)/.test(sl)||sl.length>3000000)return err('slip bayaran diperlukan');try{return ok(krAdd(e,n,{slip:sl}).id)}catch(x){return err('storan penuh')}}
+    if(fn==='ejen_slip_kredit'){const k=krList().find(x=>x.id===+a.p_id&&x.ejen_id===e.email);return k&&k.slip?ok(k.slip):err('slip tidak dijumpai')}
     if(fn==='ejen_batal_kredit'){const K=krList(),k=K.find(x=>x.id===+a.p_id&&x.ejen_id===e.email&&x.status==='menunggu');if(!k)return err('permintaan tidak dijumpai atau sudah diproses');k.status='dibatalkan';k.diproses_pada=now();ljput('pnq-demo-kredit',K);return ok(true)}
     if(fn==='tetapan_ejen_baca')return ok([tet()]);
     if(fn==='ejen_senarai_ahli'){const A=ljson('pnq-demo-ahli',[]),H=ljson('pnq-demo-hadir',{});
@@ -2538,7 +2565,7 @@ if(location.hash==='#admin')setTimeout(adOpen,0);
 async function adLoad(auto){if(auto===true){const a=document.activeElement;if((a&&a.closest&&a.closest('#lBody'))||!$('#bgMdl').hidden)return}
  const {data,error}=await adSb.rpc('admin_senarai_ahli');
  if(error){$('#lBody').innerHTML=`<tr><td colspan="8" class="empty">Tidak dapat muat senarai. ${esc(error.message||'')}</td></tr>`;return}
- adRows=data||[];adLast=new Date();adDraw()}
+ adRows=(data||[]).filter(r=>!r.no_ejen);adLast=new Date();adDraw()}
 function adDraw(){const rows=adRows,on=rows.filter(r=>r.dalam_talian),tg=rows.filter(r=>r.menunggu_kelulusan).length;
  $('#lPend').hidden=!tg;$('#lPend').textContent=tg?tg+' pendaftaran oleh ejen sedang menunggu pengesahan anda. Ahli itu belum boleh log masuk sehingga anda sahkan selepas bayaran diterima.':'';
  $('#sAhli').textContent=rows.length;$('#sOn').textContent=on.length;$('#sDev').textContent=rows.reduce((x,r)=>x+(+r.bil_peranti||0),0);$('#sHari').textContent=tempoh(rows.reduce((x,r)=>x+(+r.saat_hari_ini||0),0));
@@ -2575,11 +2602,12 @@ $('#lBody').addEventListener('click',async e=>{const kb=e.target.closest('button
   if(error){lb.disabled=false;st.className='hs msg';st.textContent=await fnErr(error);return}
   await adLoad();adLoadEjen();$('#lTime').textContent=who+' telah disahkan dan kini boleh log masuk.';return}
  const b=e.target.closest('button[data-buang]');if(!b)return;
- const r=adRows.find(x=>String(x.user_id)===b.dataset.buang);if(!r)return;bgRow=r;
- $('#bgT').textContent=r.menunggu_kelulusan?'Tolak pendaftaran?':'Buang keahlian?';$('#bgGo').textContent=r.menunggu_kelulusan?'Tolak pendaftaran':'Buang keahlian';$('#bgTolak').hidden=!r.menunggu_kelulusan;
- $('#bgWho').innerHTML=`<b>${esc(r.nama||r.nama_pengguna||r.email)}</b><br><small>${r.nama_pengguna?'Nama pengguna: '+esc(r.nama_pengguna)+(r.no_ahli?' · '+esc(noAhli(r.no_ahli)):''):'E-mel: '+esc(r.email||'')}</small>`;
+ const r=adRows.find(x=>String(x.user_id)===b.dataset.buang);if(r)bukaBuang(r)});
+function bukaBuang(r){bgRow=r;
+ $('#bgT').textContent=r.menunggu_kelulusan?'Tolak pendaftaran?':r.no_ejen?'Buang ejen?':'Buang keahlian?';$('#bgGo').textContent=r.menunggu_kelulusan?'Tolak pendaftaran':r.no_ejen?'Buang ejen':'Buang keahlian';$('#bgTolak').hidden=!r.menunggu_kelulusan;
+ $('#bgWho').innerHTML=`<b>${esc(r.nama||r.nama_pengguna||r.email)}</b><br><small>${r.nama_pengguna?'Nama pengguna: '+esc(r.nama_pengguna)+(r.no_ahli?' · '+esc(noAhli(r.no_ahli)):''):'E-mel: '+esc(r.email||'')}${r.no_ejen?' · '+esc(noEjen(r.no_ejen)):''}</small>`;
  $('#bgKey').innerHTML='<b>'+esc(bgKeyOf(r))+'</b>';$('#bgPaid').hidden=!(!r.no_ahli&&!r.no_ejen&&r.akses_penuh);$('#bgEj').hidden=!r.no_ejen;
- $('#bgIn').value='';$('#bgGo').disabled=true;$('#bgMsg').className='msg';$('#bgMsg').textContent='';$('#bgMdl').hidden=false;setTimeout(()=>$('#bgIn').focus(),50)});
+ $('#bgIn').value='';$('#bgGo').disabled=true;$('#bgMsg').className='msg';$('#bgMsg').textContent='';$('#bgMdl').hidden=false;setTimeout(()=>$('#bgIn').focus(),50)}
 $('#bgIn').oninput=()=>{$('#bgGo').disabled=!bgRow||$('#bgIn').value.trim().toLowerCase()!==bgKeyOf(bgRow)};
 $('#bgNo').onclick=bgClose;
 $('#bgMdl').addEventListener('click',e=>{if(e.target===$('#bgMdl'))bgClose()});
@@ -2588,7 +2616,7 @@ $('#bgGo').onclick=async()=>{if(!bgRow||$('#bgIn').value.trim().toLowerCase()!==
  m.className='msg';m.textContent='Sedang membuang…';$('#bgGo').disabled=true;$('#bgNo').disabled=true;
  const {error}=await adSb.functions.invoke('daftar-ahli',{body:{tindakan:'buang',user_id:bgRow.user_id}});$('#bgNo').disabled=false;
  if(error){m.textContent=await fnErr(error);$('#bgGo').disabled=false;return}
- const tolak=!!bgRow.menunggu_kelulusan;bgClose();await adLoad();adLoadEjen();$('#lTime').textContent=tolak?'Pendaftaran '+who+' telah ditolak.':'Keahlian '+who+' telah dibuang.'};
+ const tolak=!!bgRow.menunggu_kelulusan,ej=!!bgRow.no_ejen;bgClose();await adLoad();await adLoadEjen();adLoadKredit();if(ej)$('#eTime').textContent='Akaun ejen '+who+' telah dibuang.';else $('#lTime').textContent=tolak?'Pendaftaran '+who+' telah ditolak.':'Keahlian '+who+' telah dibuang.'};
 /* card details from a list row (no password: it is only shown once, at registration) */
 function kadDari(r,ejen){const emel=!r.nama_pengguna;return {ejen,emel,nama:r.nama||r.nama_pengguna||r.email||'',user:r.nama_pengguna||r.email||'',pass:null,no:ejen?noEjen(r.no_ejen):noAhli(r.no_ahli),tarikh:tkh(r.didaftar)}}
 $('#rGen').onclick=()=>{$('#rPass').value=genPass()};
@@ -2693,7 +2721,7 @@ function adDrawEjen(){const rows=ejAdRows;
   `<td data-l="No. ejen"><b class="nilai">${esc(noEjen(r.no_ejen))}</b><small>Sejak ${esc(tkh(r.didaftar))}</small></td>`+
   `<td data-l="Ahli didaftar">${esc(+r.bil_ahli||0)} ahli${+r.bil_menunggu?`<small>${esc(+r.bil_menunggu)} menunggu pengesahan</small>`:''}</td>`+
   `<td data-l="Kredit"><b class="nilai">${esc(+r.kredit||0)} kredit</b>${+r.kredit_menunggu?`<small>${esc(+r.kredit_menunggu)} kredit sedang diminta</small>`:''}</td>`+
-  `<td data-l="Tindakan"><div class="acts">${feeBlm?`<button class="mini pay" type="button" data-fee="${id}">Tandakan fee diterima</button>`:''}<button class="mini lt" type="button" data-aktif="${id}" data-on="${r.aktif?0:1}">${r.aktif?'Nyahaktifkan':feeBlm?'Aktifkan tanpa fee':'Aktifkan semula'}</button></div>`+
+  `<td data-l="Tindakan"><div class="acts">${feeBlm?`<button class="mini pay" type="button" data-fee="${id}">Tandakan fee diterima</button>`:''}<button class="mini lt" type="button" data-aktif="${id}" data-on="${r.aktif?0:1}">${r.aktif?'Nyahaktifkan':feeBlm?'Aktifkan tanpa fee':'Aktifkan semula'}</button><button class="mini lt" type="button" data-ekad="${id}">Kad</button><button class="mini" type="button" data-ebuang="${id}">Buang ejen</button></div>`+
   `<details><summary>Laraskan kredit</summary><div class="krf"><input type="text" inputmode="numeric" maxlength="5" data-krin="${id}" placeholder="Contoh: 10 atau -2" aria-label="Bilangan kredit untuk ${esc(r.nama||r.email||'ejen')}"><button class="mini pay" type="button" data-kr="${id}">Simpan</button></div></details><small class="hs"></small></td></tr>`}).join('')
   :'<tr><td colspan="5" class="empty">Belum ada ejen. Daftar ejen pertama di atas.</td></tr>'}
 $('#eRef').onclick=()=>adLoadEjen();
@@ -2718,7 +2746,11 @@ $('#eRef').onclick=()=>adLoadEjen();
   tb.addEventListener('keydown',e=>{if(!kecil.matches||(e.key!=='Enter'&&e.key!==' '))return;const td=e.target.closest(sel);if(!td||e.target!==td)return;e.preventDefault();togol(td)});});
  kecil.addEventListener?.('change',()=>['lBody','eBody','kBody'].forEach(id=>{const tb=document.getElementById(id);if(tb)tanda(tb)}));}
 let bayarT=null;
-$('#eBody').addEventListener('click',async e=>{const b=e.target.closest('button[data-kr],button[data-aktif],button[data-fee]');if(!b)return;const st=b.closest('td').querySelector('.hs');
+$('#eBody').addEventListener('click',async e=>{const kb=e.target.closest('button[data-ekad],button[data-ebuang]');
+ if(kb){const r=ejAdRows.find(x=>String(x.user_id)===(kb.dataset.ekad||kb.dataset.ebuang));if(!r)return;
+  if(kb.dataset.ekad){lastCard=kadDari(r,true);await showAdCard();return}
+  bukaBuang({user_id:r.user_id,email:r.email,nama:r.nama,nama_pengguna:r.nama_pengguna,no_ejen:r.no_ejen,menunggu_kelulusan:false});return}
+ const b=e.target.closest('button[data-kr],button[data-aktif],button[data-fee]');if(!b)return;const st=b.closest('td').querySelector('.hs');
  if(b.dataset.fee){const r=ejAdRows.find(x=>String(x.user_id)===b.dataset.fee);if(!r)return;
   if(!b.classList.contains('conf')){b.classList.add('conf');b.textContent='Sahkan: fee '+rm(r.fee_jumlah)+' sudah diterima';clearTimeout(bayarT);bayarT=setTimeout(()=>{b.classList.remove('conf');b.textContent='Tandakan fee diterima'},6000);return}
   clearTimeout(bayarT);b.disabled=true;st.className='hs';st.textContent='Sedang simpan…';
@@ -2752,6 +2784,15 @@ $('#eSet').onsubmit=async e=>{e.preventDefault();const m=$('#sMsg'),h=+$('#sHarg
  const {data,error}=await adSb.rpc('admin_tetapan_ejen',{p_harga:h});$('#sGo').disabled=false;
  if(error){m.textContent=isMissing(error)||/WHERE/i.test(error.message||'')?'Jalankan admin-ahli.sql terkini dalam Supabase dahulu, kemudian cuba simpan semula.':'Tidak dapat simpan tetapan: '+(error.message||'ralat tidak diketahui')+'.';return}
  setDirty=false;tetapan=(Array.isArray(data)?data[0]:data)||tetapan;m.className='msg ok';m.textContent='Tetapan disimpan: harga satu kredit '+rm(tetapan.harga_ahli)+'.';adLoadTetapan()};
+/* slip bayaran: papar dalam tetingkap kecil (gambar) atau buka PDF */
+function lihatSlip(host,url){const old=host.querySelector('.mdl.slipm');if(old)old.remove();
+ const pdf=/^data:application\/pdf/.test(url);let href=url;
+ if(pdf){try{const b=atob(url.split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);href=URL.createObjectURL(new Blob([u],{type:'application/pdf'}))}catch(e){}}
+ const m=document.createElement('div');m.className='mdl slipm';
+ m.innerHTML=`<div class="cd mbox" role="dialog" aria-modal="true" aria-label="Slip bayaran"><h2>Slip bayaran</h2>${pdf?'<p class="note">Slip ini dalam bentuk PDF.</p>':`<img class="slipv" alt="Slip bayaran" src="${esc(url)}">`}<div class="tools">${pdf?`<a class="pri" style="text-decoration:none;border-radius:12px;padding:10px 16px;display:inline-block" href="${esc(href)}" target="_blank" rel="noopener" download="slip-bayaran.pdf">Buka slip (PDF)</a>`:''}<button class="sec" type="button">Tutup</button></div></div>`;
+ const tutup=()=>{m.remove();if(href!==url)URL.revokeObjectURL(href)};
+ m.querySelector('button').onclick=tutup;m.addEventListener('click',e=>{if(e.target===m)tutup()});host.appendChild(m);m.querySelector('button').focus()}
+
 /* ---------- Admin: permintaan kredit ---------- */
 let krAdRows=[],krAdLast=null,krT=null;
 const krStatus=r=>r.status==='disahkan'?(r.oleh_admin?(r.bil>0?'Ditambah oleh admin':'Ditolak oleh admin'):'Disahkan')+(r.diproses_pada?', '+tkh(r.diproses_pada):''):r.status==='dibatalkan'?'Dibatalkan'+(r.diproses_pada?', '+tkh(r.diproses_pada):''):'Menunggu bayaran disahkan';
@@ -2767,10 +2808,13 @@ function adDrawKredit(){const rows=krAdRows,tg=rows.filter(r=>r.status==='menung
   `<td data-l="Kredit"><b class="nilai">${esc(+r.bil>0?'+'+r.bil:r.bil)}</b></td>`+
   `<td data-l="Jumlah"><span class="nilai">${esc(rm(r.jumlah))}</span>${+r.bil>0?`<small>${esc(rm(r.harga_seunit))} sekredit</small>`:''}</td>`+
   `<td data-l="Tarikh">${esc(tkh(r.dibuat))}</td>`+
-  `<td data-l="Status permintaan">${tunggu?`<span class="tag tg">Menunggu bayaran</span><div class="acts" style="margin-top:6px"><button class="mini pay" type="button" data-krsah="${id}">Sahkan bayaran</button><button class="mini lt" type="button" data-krbatal="${id}">Batalkan</button></div>`:esc(krStatus(r))}<small class="hs"></small></td></tr>`}).join('')
+  `<td data-l="Status permintaan">${tunggu?'<span class="tag tg">Menunggu bayaran</span>':esc(krStatus(r))}<div class="acts" style="margin-top:6px">${r.ada_slip?`<button class="mini lt" type="button" data-krslip="${id}">Lihat slip</button>`:''}${tunggu?`<button class="mini pay" type="button" data-krsah="${id}">Sahkan bayaran</button><button class="mini lt" type="button" data-krbatal="${id}">Batalkan</button>`:''}</div>${!r.ada_slip&&!r.oleh_admin?'<small>Tiada slip</small>':''}<small class="hs"></small></td></tr>`}).join('')
   :'<tr><td colspan="5" class="empty">Belum ada permintaan kredit.</td></tr>'}
 $('#krRef').onclick=()=>adLoadKredit();
-$('#krBody').addEventListener('click',async e=>{const b=e.target.closest('button[data-krsah],button[data-krbatal]');if(!b)return;const st=b.closest('td').querySelector('.hs');
+$('#krBody').addEventListener('click',async e=>{const sl=e.target.closest('button[data-krslip]');
+ if(sl){const st=sl.closest('td').querySelector('.hs');st.className='hs';st.textContent='Sedang buka slip…';const {data,error}=await adSb.rpc('admin_slip_kredit',{p_id:+sl.dataset.krslip});
+  if(error||!data){st.className='hs msg';st.textContent=error&&isMissing(error)?'Jalankan admin-ahli.sql terkini dahulu.':'Tidak dapat buka slip.';return}st.textContent='';lihatSlip($('#adm'),data);return}
+ const b=e.target.closest('button[data-krsah],button[data-krbatal]');if(!b)return;const st=b.closest('td').querySelector('.hs');
  const sah=!!b.dataset.krsah,r=krAdRows.find(x=>String(x.id)===(b.dataset.krsah||b.dataset.krbatal));if(!r)return;
  const asal=sah?'Sahkan bayaran':'Batalkan';
  if(!b.classList.contains('conf')){b.classList.add('conf');b.textContent=sah?'Sahkan: '+rm(r.jumlah)+' diterima':'Sahkan batal';clearTimeout(krT);krT=setTimeout(()=>{b.classList.remove('conf');b.textContent=asal},6000);return}
@@ -2835,22 +2879,43 @@ const tg=+e.bil_menunggu||0,kr=+e.kredit||0;$('#kPend').hidden=!tg;$('#kPend').t
   :`<tr><td colspan="6" class="empty">${ejRows.length?'Tiada yang sepadan.':'Anda belum mendaftarkan ahli.'}</td></tr>`}
 let ejKrRows=[];
 function krBilan(){const v=String($('#krBil').value).trim();return /^\d{1,4}$/.test(v)?+v:NaN}
-function krJumlah(){const n=krBilan(),h=ejMe?+ejMe.harga_kredit||0:0;$('#krJml').textContent=n>=1&&n<=1000?'Jumlah bayaran: '+rm(n*h)+' ('+n+' kredit × '+rm(h)+')':''}
+let krSlip=null;
+function krJumlah(){const n=krBilan(),h=ejMe?+ejMe.harga_kredit||0:0;$('#krJml').textContent=n>=1&&n<=1000?'Jumlah bayaran: '+rm(n*h)+' ('+n+' kredit × '+rm(h)+')':'';krSiap()}
+function krSiap(){const n=krBilan();$('#krGo').disabled=!(n>=1&&n<=1000&&krSlip)}
 $('#krBil').oninput=()=>{$('#krMsg').textContent='';krJumlah()};
+$('#krSlipB').onclick=()=>{$('#krFail').value='';$('#krFail').click()};
+function krSlipKosong(){krSlip=null;$('#krSlipImg').hidden=true;$('#krSlipImg').removeAttribute('src');$('#krSlipT').textContent='Belum ada slip dipilih.';$('#krSlipB').textContent='3. Hantar slip bayaran';krSiap()}
+function bacaUrl(f){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)})}
+async function kecilkanGambar(f){const url=await bacaUrl(f);const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+ let max=1600,q=.82,out='';for(let t=0;t<5;t++){const k=Math.min(1,max/Math.max(img.naturalWidth||img.width,img.naturalHeight||img.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round((img.naturalWidth||img.width)*k));c.height=Math.max(1,Math.round((img.naturalHeight||img.height)*k));
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);if(out.length<=900000)break;max=Math.round(max*.75);q=Math.max(.6,q-.08)}
+ return out}
+$('#krFail').onchange=async()=>{const f=$('#krFail').files&&$('#krFail').files[0];const m=$('#krMsg');m.className='msg';m.textContent='';if(!f)return;
+ const pdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name||'');
+ if(!pdf&&!/^image\//.test(f.type||'')){m.textContent='Pilih gambar atau PDF slip bayaran.';return}
+ $('#krSlipT').textContent='Sedang sediakan slip…';
+ try{if(pdf){if(f.size>2000000){krSlipKosong();m.textContent='Fail PDF terlalu besar (had 2 MB). Hantar tangkapan skrin slip sebagai gambar.';return}krSlip=await bacaUrl(f);if(!/^data:application\/pdf/.test(krSlip))krSlip='data:application/pdf;base64,'+krSlip.split(',')[1]}
+  else krSlip=await kecilkanGambar(f)}catch(e){krSlipKosong();m.textContent='Slip ini tidak dapat dibaca. Cuba gambar atau tangkapan skrin yang lain.';return}
+ if(!krSlip||krSlip.length>2800000){krSlipKosong();m.textContent='Slip terlalu besar. Cuba tangkapan skrin slip.';return}
+ $('#krSlipT').textContent=pdf?'Slip PDF dipilih: '+(f.name||'slip.pdf'):'Slip dipilih.';$('#krSlipB').textContent='Tukar slip';
+ if(pdf){$('#krSlipImg').hidden=true;$('#krSlipImg').removeAttribute('src')}else{$('#krSlipImg').src=krSlip;$('#krSlipImg').hidden=false}krSiap()};
 function ejDrawKredit(){$('#krSaya').innerHTML=ejKrRows.length?ejKrRows.map(r=>{const tunggu=r.status==='menunggu';
   return `<tr class="buka"><td data-l="Tarikh">${esc(tkh(r.dibuat))}</td><td data-l="Kredit"><b class="nilai">${esc(+r.bil>0?'+'+r.bil:r.bil)}</b></td>`+
   `<td data-l="Jumlah"><span class="nilai">${esc(rm(r.jumlah))}</span></td>`+
-  `<td data-l="Status permintaan">${tunggu?`<span class="tag tg">Menunggu bayaran disahkan</span><div class="acts" style="margin-top:6px"><button class="mini lt" type="button" data-krbatal="${esc(r.id)}">Batalkan permintaan</button></div>`:esc(krStatus(r))}<small class="hs"></small></td></tr>`}).join('')
+  `<td data-l="Status permintaan">${tunggu?'<span class="tag tg">Menunggu bayaran disahkan</span>':esc(krStatus(r))}<div class="acts" style="margin-top:6px">${r.ada_slip?`<button class="mini lt" type="button" data-krslip="${esc(r.id)}">Lihat slip</button>`:''}${tunggu?`<button class="mini lt" type="button" data-krbatal="${esc(r.id)}">Batalkan permintaan</button>`:''}</div><small class="hs"></small></td></tr>`}).join('')
   :'<tr><td colspan="4" class="empty">Belum ada permintaan kredit.</td></tr>'}
 async function ejLoadKredit(){const r=await ejSb.rpc('ejen_senarai_kredit');if(!r.error){ejKrRows=r.data||[];ejDrawKredit()}}
 $('#ejKr').onsubmit=async e=>{e.preventDefault();const m=$('#krMsg'),n=krBilan();m.className='msg';
  if(!(n>=1&&n<=1000)){m.textContent='Masukkan bilangan kredit antara 1 hingga 1000.';return}
+ if(!krSlip){m.textContent='Hantar slip bayaran dahulu.';return}
  m.textContent='Sedang hantar…';$('#krGo').disabled=true;
- const {error}=await ejSb.rpc('ejen_minta_kredit',{p_bil:n});$('#krGo').disabled=false;
+ const {error}=await ejSb.rpc('ejen_minta_kredit',{p_bil:n,p_slip:krSlip});krSiap();
  if(error){m.textContent=isMissing(error)?'Sistem kredit belum disediakan. Sila hubungi Planet Poton.':/tidak aktif/.test(error.message||'')?'Akaun ejen anda tidak aktif.':'Tidak dapat hantar permintaan. Cuba lagi.';return}
- m.className='msg ok';m.textContent='Permintaan '+n+' kredit dihantar. Sila buat bayaran '+rm(n*(+ejMe.harga_kredit||0))+' kepada Planet Poton. Kredit akan ditambah selepas bayaran disahkan.';
- $('#krBil').value='';await ejLoad();};
-$('#krSaya').addEventListener('click',async e=>{const b=e.target.closest('button[data-krbatal]');if(!b)return;const st=b.closest('td').querySelector('.hs');
+ m.className='msg ok';m.textContent='Permintaan '+n+' kredit ('+rm(n*(+ejMe.harga_kredit||0))+') dan slip bayaran sudah dihantar. Kredit akan ditambah selepas Planet Poton mengesahkan bayaran.';
+ $('#krBil').value='';krSlipKosong();await ejLoad();krJumlah()};
+$('#krSaya').addEventListener('click',async e=>{const sl=e.target.closest('button[data-krslip]');
+ if(sl){const st=sl.closest('td').querySelector('.hs');const {data,error}=await ejSb.rpc('ejen_slip_kredit',{p_id:+sl.dataset.krslip});if(error||!data){st.className='hs msg';st.textContent='Tidak dapat buka slip.';return}lihatSlip($('#ejn'),data);return}
+ const b=e.target.closest('button[data-krbatal]');if(!b)return;const st=b.closest('td').querySelector('.hs');
  if(!b.classList.contains('conf')){b.classList.add('conf');b.textContent='Sahkan batal';setTimeout(()=>{b.classList.remove('conf');b.textContent='Batalkan permintaan'},6000);return}
  b.disabled=true;st.className='hs';st.textContent='Sedang batalkan…';
  const {error}=await ejSb.rpc('ejen_batal_kredit',{p_id:+b.dataset.krbatal});

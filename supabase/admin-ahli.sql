@@ -201,6 +201,9 @@ create table if not exists public.kredit_ejen (
   diproses_pada timestamptz
 );
 create index if not exists kredit_ejen_ejen_idx on public.kredit_ejen (ejen_id);
+-- Slip bayaran yang dihantar oleh ejen bersama permintaan kredit (gambar atau PDF, sebagai data URL).
+alter table public.kredit_ejen add column if not exists slip text
+  check (slip is null or (char_length(slip) <= 3000000 and slip ~ '^data:(image/[a-z0-9.+-]+|application/pdf);base64,'));
 alter table public.kredit_ejen enable row level security;
 
 -- Ahli yang didaftarkan oleh ejen.
@@ -293,9 +296,10 @@ end $$;
 revoke all on function public.ejen_senarai_ahli() from public, anon;
 grant execute on function public.ejen_senarai_ahli() to authenticated;
 
--- 5e2. Ejen: minta kredit (bayar admin di luar aplikasi), batalkan permintaan, dan lihat sejarah kredit.
+-- 5e2. Ejen: minta kredit bersama slip bayaran, batalkan permintaan, dan lihat sejarah kredit.
 drop function if exists public.ejen_minta_kredit(int);
-create function public.ejen_minta_kredit(p_bil int) returns bigint
+drop function if exists public.ejen_minta_kredit(int, text);
+create function public.ejen_minta_kredit(p_bil int, p_slip text) returns bigint
 language plpgsql security definer set search_path = public as $$
 declare
   v_id bigint;
@@ -306,14 +310,18 @@ begin
   if p_bil is null or p_bil < 1 or p_bil > 1000 then
     raise exception 'bilangan kredit mesti antara 1 hingga 1000' using errcode = '22023';
   end if;
-  insert into public.kredit_ejen (ejen_id, no_ejen, bil, harga_seunit)
-  select e.user_id, e.no_ejen, p_bil, t.harga_ahli
+  if p_slip is null or char_length(p_slip) > 3000000
+     or p_slip !~ '^data:(image/[a-z0-9.+-]+|application/pdf);base64,' then
+    raise exception 'slip bayaran diperlukan' using errcode = '22023';
+  end if;
+  insert into public.kredit_ejen (ejen_id, no_ejen, bil, harga_seunit, slip)
+  select e.user_id, e.no_ejen, p_bil, t.harga_ahli, p_slip
     from public.ejen e cross join public.tetapan_ejen t where e.user_id = auth.uid()
   returning id into v_id;
   return v_id;
 end $$;
-revoke all on function public.ejen_minta_kredit(int) from public, anon;
-grant execute on function public.ejen_minta_kredit(int) to authenticated;
+revoke all on function public.ejen_minta_kredit(int, text) from public, anon;
+grant execute on function public.ejen_minta_kredit(int, text) to authenticated;
 
 drop function if exists public.ejen_batal_kredit(bigint);
 create function public.ejen_batal_kredit(p_id bigint) returns boolean
@@ -332,7 +340,7 @@ grant execute on function public.ejen_batal_kredit(bigint) to authenticated;
 drop function if exists public.ejen_senarai_kredit();
 create function public.ejen_senarai_kredit()
 returns table (id bigint, bil int, harga_seunit numeric, jumlah numeric, status text,
-               oleh_admin boolean, dibuat timestamptz, diproses_pada timestamptz)
+               oleh_admin boolean, dibuat timestamptz, diproses_pada timestamptz, ada_slip boolean)
 language plpgsql stable security definer set search_path = public as $$
 #variable_conflict use_column
 begin
@@ -340,13 +348,22 @@ begin
     raise exception 'bukan ejen' using errcode = '42501';
   end if;
   return query
-  select k.id, k.bil, k.harga_seunit, k.jumlah, k.status, k.oleh_admin, k.created_at, k.diproses_pada
+  select k.id, k.bil, k.harga_seunit, k.jumlah, k.status, k.oleh_admin, k.created_at, k.diproses_pada,
+         (k.slip is not null)
     from public.kredit_ejen k where k.ejen_id = auth.uid()
    order by (k.status = 'menunggu') desc, k.created_at desc
    limit 100;
 end $$;
 revoke all on function public.ejen_senarai_kredit() from public, anon;
 grant execute on function public.ejen_senarai_kredit() to authenticated;
+
+drop function if exists public.ejen_slip_kredit(bigint);
+create function public.ejen_slip_kredit(p_id bigint) returns text
+language sql stable security definer set search_path = public as $$
+  select k.slip from public.kredit_ejen k where k.id = p_id and k.ejen_id = auth.uid();
+$$;
+revoke all on function public.ejen_slip_kredit(bigint) from public, anon;
+grant execute on function public.ejen_slip_kredit(bigint) to authenticated;
 
 -- 5e3. Guna dan pulangkan satu kredit. Dipanggil oleh fungsi daftar-ahli (kunci rahsia) sahaja.
 drop function if exists public.ejen_guna_kredit(uuid);
@@ -457,7 +474,8 @@ drop function if exists public.admin_bayar_komisen(uuid);
 drop function if exists public.admin_senarai_kredit();
 create function public.admin_senarai_kredit()
 returns table (id bigint, ejen_id uuid, no_ejen bigint, nama_ejen text, bil int, harga_seunit numeric,
-               jumlah numeric, status text, oleh_admin boolean, dibuat timestamptz, diproses_pada timestamptz)
+               jumlah numeric, status text, oleh_admin boolean, dibuat timestamptz, diproses_pada timestamptz,
+               ada_slip boolean)
 language plpgsql stable security definer set search_path = public as $$
 #variable_conflict use_column
 begin
@@ -466,13 +484,25 @@ begin
   end if;
   return query
   select k.id, k.ejen_id, k.no_ejen, coalesce(e.nama, e.nama_pengguna), k.bil, k.harga_seunit,
-         k.jumlah, k.status, k.oleh_admin, k.created_at, k.diproses_pada
+         k.jumlah, k.status, k.oleh_admin, k.created_at, k.diproses_pada, (k.slip is not null)
     from public.kredit_ejen k left join public.ejen e on e.user_id = k.ejen_id
    order by (k.status = 'menunggu') desc, k.created_at desc
    limit 200;
 end $$;
 revoke all on function public.admin_senarai_kredit() from public, anon;
 grant execute on function public.admin_senarai_kredit() to authenticated;
+
+drop function if exists public.admin_slip_kredit(bigint);
+create function public.admin_slip_kredit(p_id bigint) returns text
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if not public.adakah_admin() then
+    raise exception 'bukan admin' using errcode = '42501';
+  end if;
+  return (select k.slip from public.kredit_ejen k where k.id = p_id);
+end $$;
+revoke all on function public.admin_slip_kredit(bigint) from public, anon;
+grant execute on function public.admin_slip_kredit(bigint) to authenticated;
 
 drop function if exists public.admin_proses_kredit(bigint, boolean);
 create function public.admin_proses_kredit(p_id bigint, p_sah boolean) returns int
