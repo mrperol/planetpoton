@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Planet Poton (preview)</title>
+<title>Planet Poton</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -444,6 +444,10 @@ em{font-style:normal;color:#ffffff;-webkit-text-stroke:3px var(--ink);paint-orde
  <button class="big" id="ttspeed">Speed Run</button>
  <p id="ttbest"></p>
 </section>
+<section id="mbp" class="scr">
+ <div class="bar"><button class="chip" id="mbback">‹ Mountain</button><div class="ptitle"><h2>Bridge Builder</h2></div></div>
+ <div id="mbtr"></div>
+</section>
 <section id="done" class="scr">
  <span class="pw hero2" data-pose="thumbs"></span>
  <div class="bigstars" id="dstars"></div>
@@ -634,6 +638,54 @@ em{font-style:normal;color:#ffffff;-webkit-text-stroke:3px var(--ink);paint-orde
 #map .node.done .pl{background:var(--bi) center/100% 100% no-repeat}
 #map .node.lock .pl{filter:grayscale(1)}
 #map .pl .pn{position:absolute;right:-6px;bottom:-4px;min-width:32px;height:32px;padding:0 5px;border-radius:16px;background:#fff;border:3px solid var(--ink);display:grid;place-items:center;font-size:17px;font-style:normal;font-weight:800;line-height:1;color:var(--ink);-webkit-text-stroke:0}
+/* Mountain: Bridge Builder (Year 4 to 6) */
+#mbp{align-items:center;gap:12px;padding-bottom:18px;overflow-y:auto}
+#mbp .bar{width:100%}
+#mbtr{display:flex;flex-direction:column;gap:14px;width:min(100% - 28px,460px);margin:2px auto 0}
+.mbt{position:relative;border:3px solid var(--ink);border-radius:24px;padding:10px 12px 12px;background:var(--tc);box-shadow:0 6px 0 #2b214033;overflow:hidden}
+.mbt>svg{position:absolute;right:0;bottom:0;width:62%;height:100%;opacity:.55;pointer-events:none}
+.mbt h3{position:relative;margin:0;font-size:22px;line-height:1.15}.mbt p{position:relative;margin:0 0 8px;font-weight:700;font-size:15px}
+.mbl{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.mbn{position:relative;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:5px 0 4px;min-height:58px;font-size:24px;font-weight:800;line-height:1.1;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 0 #2b214033}
+.mbn .tts{font-size:12px;letter-spacing:0;color:#2b214040;line-height:1.1}.mbn .tts em{font-style:normal}.mbn .tts em.on{color:#e0a000}
+.mbn.lock{background:#ffffff8c;color:#2b2140a8;box-shadow:none}.mbn .lk{position:absolute;right:-5px;top:-7px;width:24px;height:24px}
+.mbn.cur{background:var(--y);animation:mbbeat 1.3s ease-in-out infinite}
+@keyframes mbbeat{50%{transform:scale(1.07)}}
+#stage.mbst{gap:9px;padding:4px 14px;justify-content:safe center;overflow-y:auto}
+.mbs{position:relative;flex:none;width:min(100%,480px,calc((var(--ah) - 545px) * 1.72));min-width:min(100%,235px);aspect-ratio:400/232;border:3px solid var(--ink);border-radius:24px;overflow:hidden;background:#cfe9ff}
+.mbs>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mbsign{position:absolute;left:50%;top:5%;translate:-50% 0;z-index:4;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:1px 14px 2px;font-size:24px;font-weight:800;line-height:1.2;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.mbgap{position:absolute;left:17.5%;width:65%;top:62.5%;height:0;z-index:2}
+.mbdeck{position:absolute;left:0;top:0;height:0;display:flex;width:100%;transition:rotate .35s;transform-origin:0 0}
+.mbk{flex:none;position:relative;height:clamp(20px,calc(var(--aw) * 6.4 / 100),30px);border:2.5px solid var(--ink);border-radius:5px;background:linear-gradient(#e6ac68,#c98645);padding:0;color:var(--ink);font-weight:800;font-size:14px;line-height:1;display:grid;place-items:center;animation:mbdrop .32s cubic-bezier(.3,1.5,.5,1)}
+.mbk:nth-child(even){background:linear-gradient(#f0c080,#d89a55)}
+@keyframes mbdrop{0%{transform:translateY(-60px) rotate(-8deg)}100%{transform:none}}
+.mbdeck.over{rotate:-7deg}
+.mbticks{position:absolute;left:0;top:-13px;width:100%;height:10px;pointer-events:none}.mbticks i{position:absolute;top:0;width:3px;margin-left:-1.5px;height:10px;background:#fff;border-radius:2px;box-shadow:0 0 0 1px var(--ink)}
+.mbfog{position:absolute;left:16%;width:68%;top:39%;height:49%;z-index:3;transition:opacity .6s,transform 1s;pointer-events:none}.mbfog svg{width:100%;height:100%;display:block}
+.mbfog.off{opacity:0;transform:translateY(-26%) scale(1.1)}
+#stage .mbpot{position:absolute;left:8.5%;bottom:37%;z-index:2;translate:-50% 0;transition:left var(--mt,1.8s) linear}
+#stage .mbpot .pw{height:clamp(66px,calc(var(--aw) * 21 / 100),104px)}
+.mbpot.walk .pw{animation:mbwalk .36s ease-in-out infinite}.mbpot.wob .pw{animation:mbwob .3s ease-in-out infinite}
+.mbpot.back .pw{scale:-1 1}
+@keyframes mbwalk{0%,100%{transform:rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes mbwob{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+.mbeq{min-height:46px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 8px;font-size:24px;font-weight:800;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:2px 16px;max-width:100%}
+.mbeq .q{color:#2b214070;font-size:17px;font-weight:700}.mbeq.ok{background:#e2ffd0}
+.fr{display:inline-flex;align-items:center;gap:3px;vertical-align:middle}.fr>span{display:inline-flex;flex-direction:column;align-items:center;font-size:.72em;line-height:1}
+.fr>span b{padding:0 3px;font-weight:800}.fr>span b:first-child{border-bottom:2.5px solid currentColor;padding-bottom:1px}.fr>span b:last-child{padding-top:1px}
+.mbk .fr{font-size:15px}.mbk .fr>span{font-size:.68em}
+.mbtray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:min(100%,440px)}
+.mbp{position:relative;background:linear-gradient(#f3c78c,#dba05c);border:3px solid var(--ink);border-radius:15px;min-height:clamp(52px,calc((var(--ah) - 520px) / 4.2),72px);padding:4px 6px;font-size:25px;font-weight:800;line-height:1.05;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 5px 0 #2b214033}
+.mbp:active{transform:translateY(3px);box-shadow:0 2px 0 #2b214033}
+.mbp small{font-size:14px;font-weight:800;background:#fffbe0;border:2px solid var(--ink);border-radius:9px;padding:0 7px;line-height:1.25}
+.mbp.used{background:#ffffff70;border-style:dashed;box-shadow:none;color:#2b214078}
+.mbctl{display:flex;gap:12px;align-items:center;justify-content:center}.mbctl .big{font-size:23px;padding:7px 38px}.mbctl .ghost{margin:0}
+.mbctl .big:disabled{opacity:.45}
+#hub.inzone .gcards:not(.tall) .gcard[data-g^=mb]{flex:0 1 auto}
+#hub.inzone .gcards:not(.tall) .gcard[data-g^=mb] .gi{width:clamp(130px,calc(var(--ah) - 520px),200px)}
+@media (max-height:700px){#stage.mbst+#pbub{min-height:76px;padding-bottom:6px}#stage.mbst{gap:6px}.mbeq{min-height:38px;font-size:20px}.mbsign{font-size:20px}}
+@media (prefers-reduced-motion:reduce){.mbk,.mbn.cur,.mbpot .pw{animation:none!important}}
 /* Forest: times tables */
 #ttp{align-items:center;gap:12px;padding-bottom:18px;overflow-y:auto}
 #ttp .bar{width:100%}
@@ -1024,6 +1076,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
     <div class="scroll"><table><thead><tr><th>Status</th><th>Ahli</th><th>No. ahli</th><th>Masa kegunaan</th><th>Peranti</th><th>Anak</th><th>Didaftar</th><th>Tindakan</th></tr></thead><tbody id="lBody"></tbody></table></div>
     <p class="note">Dalam talian bermaksud permainan dibuka dalam 2 minit terakhir. Masa kegunaan dikira semasa permainan dibuka dan dilog masuk. Had anak ialah 3 secara lalai; pilih 4 atau 5 untuk menaikkannya. Anak sedia ada tidak dipadam jika had diturunkan.</p>
     <p class="note">Ahli yang didaftarkan oleh ejen tanpa kredit belum boleh log masuk sehingga anda tekan "Sahkan" selepas bayaran diterima. Tekan "Tolak" untuk membuang pendaftaran itu. Tekan "Kad" untuk membuka semula kad keahlian.</p>
+    <p class="note">Tersalah eja? Tekan "Betulkan" untuk menukar nama, e-mel atau telefon tanpa membuang akaun. Tersalah daftar ejen sebagai ahli? Tekan "Tukar jadi ejen".</p>
    </section>
     <form class="cd" id="eReg" autocomplete="off" data-lip="eReg" data-lalai="0">
      <h2>Daftar ejen baharu</h2>
@@ -1199,7 +1252,7 @@ pencil:'pensel',friend:'kawan',bubble:'buih',box:'kotak',Remove:'Buang',
 MORE:'LEBIH',FEWER:'KURANG',LONGER:'LEBIH PANJANG',LONGEST:'PALING PANJANG',SHORTER:'LEBIH PENDEK',SHORTEST:'PALING PENDEK',Big:'Besar',Small:'Kecil',
 /* title, sign in, players */
 'Learning games with Poton, the friendly alien genius. Numbers, letters, colours, shapes and more!':'Permainan belajar bersama Poton, alien genius yang peramah. Nombor, huruf, warna, bentuk dan banyak lagi!',
-'Play!':'Main!','Ages 2 to 6':'Umur 2 hingga 6','Parent sign in':'Log masuk ibu bapa',Email:'E-mel',Password:'Kata laluan','Remember me':'Ingat saya','Sign in':'Log masuk','Forgot password?':'Lupa kata laluan?','Try Stage 1 free':'Cuba Peringkat 1 percuma','Get Planet Poton · RM40':'Dapatkan Planet Poton · RM40','One payment, lifetime access, up to 3 children.':'Bayar sekali, akses seumur hidup, sehingga 3 orang anak.',
+'Play!':'Main!','Ages 2 to 12':'Umur 2 hingga 12','Parent sign in':'Log masuk ibu bapa',Email:'E-mel',Password:'Kata laluan','Remember me':'Ingat saya','Sign in':'Log masuk','Forgot password?':'Lupa kata laluan?','Try Stage 1 free':'Cuba Peringkat 1 percuma','Get Planet Poton · RM40':'Dapatkan Planet Poton · RM40','One payment, lifetime access, up to 3 children.':'Bayar sekali, akses seumur hidup, sehingga 3 orang anak.',
 'Demo mode: any email and password works. Nothing is sent or charged.':'Mod demo: mana-mana e-mel dan kata laluan boleh guna. Tiada apa dihantar atau dicaj.',
 'Create your password':'Cipta kata laluan anda',"You'll use your email and this password to sign in on any device.":'Anda akan guna e-mel dan kata laluan ini untuk log masuk di mana-mana peranti.','New password':'Kata laluan baharu',Save:'Simpan',
 "Who's playing?":'Siapa yang mahu bermain?',Manage:'Urus',Done:'Siap','Parent corner':'Sudut ibu bapa',"Poton's voice":'Suara Poton','Voice and sound effects':'Suara dan kesan bunyi',Music:'Muzik','Sound effects':'Kesan bunyi',Sound:'Bunyi',Voice:'Suara',Effects:'Kesan',On:'Hidup',Off:'Mati','Sound settings':'Tetapan bunyi','These settings are saved on this device.':'Tetapan ini disimpan pada peranti ini.','Sign out':'Log keluar',Agent:'Ejen','New player':'Pemain baru',"Child's first name or nickname":'Nama pertama atau nama panggilan anak','Pick a colour':'Pilih warna',Age:'Umur',Add:'Tambah',Cancel:'Batal','Only a first name or nickname is saved.':'Hanya nama pertama atau nama panggilan disimpan.',
@@ -1271,6 +1324,16 @@ Meadow:'Padang',Village:'Kampung',Forest:'Hutan',Mountain:'Gunung','Coming soon'
 'Drag each shape into its hole!':'Tarik setiap bentuk ke dalam lubangnya!','I am here!':'Saya di sini!','Where is Poton?':'Mana Poton?','Peekaboo!':'Cak!','Not here!':'Bukan di sini!','Tap each one to count':'Tekan setiap satu untuk kira',"Let's count!":'Jom kira!',
 "I'm done!":'Sudah siap!',Pictures:'Gambar','Pick a picture to colour!':'Pilih gambar untuk diwarnakan!','Beautiful! What a lovely picture!':'Cantiknya! Indah sungguh gambar ini!','Pick a colour, then tap the picture to colour it!':'Pilih warna, kemudian tekan gambar untuk warnakan!','You are a music star!':'Kamu bintang muzik!','Tap the pads to make music!':'Tekan pad untuk buat muzik!',
 'Shape Tower':'Menara Bentuk',"Let's build a tall tower!":'Jom bina menara yang tinggi!','Shapes, counting and timing':'Bentuk, mengira dan ketepatan masa','Stack blocks or cups at home and count them together.':'Susun blok atau cawan di rumah dan kira bersama-sama.','Tap to drop the shape!':'Tekan untuk jatuhkan bentuk!','Tap to drop the shape':'Tekan untuk jatuhkan bentuk','Oops, it fell! Try again.':'Alamak, terjatuh! Cuba lagi.','What a tall tower!':'Tingginya menara kamu!',"Crash! Let's build again!":'Gedebuk! Jom bina lagi!','Crash!':'Gedebuk!',Circle:'Bulatan',Square:'Segi empat sama',Rectangle:'Segi empat tepat',Hexagon:'Heksagon',Star:'Bintang',Triangle:'Segi tiga',Heart:'Hati','Animal Pop It':'Pop It Haiwan',"Let's pop the bubbles!":'Jom pecahkan buih!','Finger control and focus':'Kawalan jari dan tumpuan','Pop bubble wrap together and count each pop.':'Pecahkan plastik gelembung bersama-sama dan kira setiap letupan.','Keep going!':'Teruskan!',Hooray:'Hore',
+/* mountain: bridge builder */
+'Bridge Builder':'Bina Jambatan','Summit Explorers':'Peneroka Puncak','‹ Mountain':'‹ Gunung','‹ Trails':'‹ Laluan',Trails:'Laluan','Pine Trail':'Laluan Pokok Pain','Cloud Trail':'Laluan Awan','Summit Trail':'Laluan Puncak',
+'Year 4: fractions and decimals':'Tahun 4: pecahan dan perpuluhan','Year 5: mixed numbers':'Tahun 5: nombor bercampur','Year 6: percentages':'Tahun 6: peratus',
+'Cross!':'Seberang!','Hint':'Petunjuk','Tap the planks':'Tekan papan','of the gap':'daripada gaung',
+'Poton must cross the gap! Pick planks that fit exactly.':'Poton perlu menyeberang gaung! Pilih papan yang muat tepat-tepat.','Pick planks that fit the gap exactly.':'Pilih papan yang muat tepat-tepat dengan gaung.',
+'The fog hides the bridge! Work it out before Poton crosses.':'Kabus menutup jambatan! Kira dulu sebelum Poton menyeberang.',
+'A percent plank is a part of the whole gap. Fifty percent is half the gap!':'Papan peratus ialah sebahagian daripada gaung. Lima puluh peratus ialah separuh gaung!',
+'Too short! Poton came back.':'Pendek sangat! Poton berpatah balik.','Too long! The planks will not lie flat.':'Panjang sangat! Papan tidak boleh rata.',
+'Now every plank uses the same measure.':'Sekarang semua papan guna ukuran yang sama.','Poton made it across!':'Poton berjaya menyeberang!','You reached the summit!':'Kamu sampai ke puncak!',
+'Adding fractions, decimals and percentages':'Menambah pecahan, perpuluhan dan peratus',
 /* forest: times tables */
 'Times Tables':'Sifir Darab',Divide:'Bahagi','Speed Run':'Lumba Laju',Skip:'Langkau','Watch again':'Lihat lagi',Practise:'Berlatih','Now you try!':'Sekarang kamu cuba!','Yes!':'Ya!','Correct!':'Betul!','Great!':'Hebat!','You got it!':'Kamu dapat!',
 'Ready?':'Sedia?','Answer as many as you can in one minute':'Jawab seberapa banyak yang boleh dalam satu minit','Answer as many as you can in one minute.':'Jawab seberapa banyak yang boleh dalam satu minit.','Ready, go!':'Sedia, mula!','Go, go, go!':'Cepat, cepat, cepat!','New best score!':'Markah terbaik baru!',"Time's up!":'Masa tamat!',
@@ -1288,6 +1351,7 @@ var R=[
 [/^You can have up to (\d+) child(?:ren)?\.$/,'Anda boleh tambah sehingga $1 orang anak.'],
 [/^([^.!?]+), locked$/,function(m,a){return T(a)+', berkunci'}],
 [/^(\d+) times (\d+) is (\d+)$/,'$1 darab $2 ialah $3'],[/^(\d+) divided by (\d+) is (\d+)$/,'$1 bahagi $2 ialah $3'],[/^(\d+) times (\d+)$/,'$1 darab $2'],[/^(\d+) divided by (\d+)$/,'$1 bahagi $2'],
+[/^Too short by (.+) m$/,'Pendek $1 m lagi'],[/^Too long by (.+) m$/,'Terlebih $1 m'],[/^(Pine Trail|Cloud Trail|Summit Trail) (\d)$/,function(m,a,b){return D[a]+' '+b}],[/^(Pine Trail|Cloud Trail|Summit Trail) (\d) done$/,function(m,a,b){return D[a]+' '+b+' selesai'}],[/^(\d+) of 15 bridges trails done$/,'$1 daripada 15 tahap selesai'],
 [/^([^.!?]+), so ([^.!?]+)$/,function(m,a,b){return T(a)+', jadi '+T(b)}],
 [/^Let's count in (\w+)$/,function(m,a){var n=N(PLUR[a]||a);return 'Jom kira '+n+'-'+n}],[/^Count in (\w+)$/,function(m,a){var n=N(PLUR[a]||a);return 'Kira '+n+'-'+n}],
 [/^Let's share into groups of (\w+)$/,function(m,a){return 'Jom bahagi kepada kumpulan '+N(a)}],[/^How many groups of (\w+) make (\d+)$/,function(m,a,b){return 'Berapa kumpulan '+N(a)+' untuk jadi '+b}],
@@ -1501,7 +1565,7 @@ document.querySelectorAll('.sbtn[data-s]').forEach(b=>b.onclick=()=>setBunyi(b.d
 document.querySelectorAll('.sw[data-sw]').forEach(b=>b.onclick=()=>setBunyi(b.dataset.sw));
 toggles();
 
-function show(id){if(id!=='map')$('#app').style.setProperty('--gs',0);document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
+function show(id){if(id!=='map')$('#app').style.setProperty('--gs',0);document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('#stage').classList.toggle('mbst',id==='play'&&!!S.mb)}
 /* Demo backend: used until SUPABASE_URL is filled in. Login is simulated and kept in this browser only.
    Any email + password signs in. An email starting with "nobuy" acts like someone who hasn't paid. */
 function lsGetEarly(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -1577,7 +1641,7 @@ let armed=false;
 $('#reset').onclick=()=>{sfx.tap();if(!armed){armed=true;$('#reset').textContent='Tap again to clear';setTimeout(()=>{armed=false;$('#reset').textContent='Start over'},3000);return}armed=false;ST().fill(0);saveStars();lsSet('pnq-board-guest','[]');$('#reset').textContent='Start over';renderMap()};
 $('#go').onclick=()=>{audio();try{VO.warm(PRAISE.concat(TRY))}catch(e){}music();sfx.ok();if(mode==='dev')return renderHub();enter()};
 
-let S={},T;
+var S={},T;
 const FN={0:count,1:balloons,2:stars,3:compare,4:add,5:boss,6:shapes,7:pattern,8:takeaway,9:feed,10:tenframe,11:memory,12:sizes,13:trace,14:sorter,15:frog,16:dice,17:lengths,18:race,19:bubbles,20:traceL};
 function startStage(i){const g=STAGES[i];S={st:i,k:g.k,boss:!!g.boss,round:0,rounds:g.boss?6:(ROUNDS[g.k]||5),miss:0,lock:false,dots:'',introDone:false};$('#back').textContent='‹ Planet';$('#ptitle').textContent=g.name;applyOutfit();show('play');next()}
 function pips(){if(S.rounds>12){$('#pips').innerHTML=`<span class="pbar"><i style="width:${S.round/S.rounds*100}%"></i></span><b class="pcnt">${S.round}/${S.rounds}</b>`;return}$('#pips').innerHTML=Array.from({length:S.rounds},(_,i)=>`<span class="${i<S.round?'on':''}"></span>`).join('')}
@@ -1638,11 +1702,11 @@ function finish(){const st=S.miss<=1?3:S.miss<=3?2:1,ss=ST(),before=ss[S.k],oldT
  $('#dnew').innerHTML=nw;
  if(!full&&S.st===0)setTimeout(showPay,1800);
  $('#dnext').style.display=last?'none':'';$('#dmap').textContent='Planet';applyOutfit();show('done');speak($('#dmsg').textContent+(nw?' You won a prize!':''))}
-$('#dnext').onclick=()=>{sfx.whoosh();S.tt?ttStart(S.tt.n+1,'learn'):startStage(VIS[VIS.indexOf(S.st)+1]??VIS[VIS.length-1])};
-let home='hub';const goHome=()=>home==='map'?renderMap():home==='tt'?renderTT():renderHub();
-$('#dagain').onclick=()=>{sfx.whoosh();S.tt?ttStart(S.tt.n,S.tt.mode):S.tod?startToddler(S.tod):startStage(S.st)};
-$('#dmap').onclick=()=>{sfx.tap();S.tt?renderTT(S.tt.op):renderHub()};
-$('#back').onclick=()=>{sfx.tap();talking=false;talkTok++;try{__hush()}catch(e){}S.tt?renderTT(S.tt.op):renderHub()};
+$('#dnext').onclick=()=>{sfx.whoosh();S.mb?mbNext():S.tt?ttStart(S.tt.n+1,'learn'):startStage(VIS[VIS.indexOf(S.st)+1]??VIS[VIS.length-1])};
+let home='hub';const goHome=()=>home==='map'?renderMap():home==='tt'?renderTT():home==='mb'?renderMB():renderHub();
+$('#dagain').onclick=()=>{sfx.whoosh();S.mb?mbStart(S.mb.t,S.mb.l):S.tt?ttStart(S.tt.n,S.tt.mode):S.tod?startToddler(S.tod):startStage(S.st)};
+$('#dmap').onclick=()=>{sfx.tap();S.mb?renderMB():S.tt?renderTT(S.tt.op):renderHub()};
+$('#back').onclick=()=>{sfx.tap();talking=false;talkTok++;try{__hush()}catch(e){}S.mb?renderMB():S.tt?renderTT(S.tt.op):renderHub()};
 $('#pt').onclick=()=>{if(lastQ)say(lastQ)};
 
 
@@ -1860,7 +1924,7 @@ const TODS=[
 const TOD=Object.fromEntries(TODS.map(t=>[t.id,t]));
 const todPlays=id=>((STATS().tod||{})[id]||0);
 const todTotal=()=>TODS.reduce((a,t)=>a+Math.min(3,todPlays(t.id)),0);
-const allStars=()=>totalStars(ST())+todTotal()+ttTotal();
+const allStars=()=>totalStars(ST())+todTotal()+ttTotal()+mbTotal();
 function kidAge(){const by=player&&((player.stats&&player.stats.by)||+lsGet('pnq-by-'+player.id));return by?new Date().getFullYear()-by:null}
 
 /* hub */
@@ -1870,7 +1934,7 @@ const ZONES=[
  {id:1,name:'Meadow',sub:'Ages 2 to 4',c:'#ffd6ec',box:[15,51,35,35],sign:[37,59],r:'0 0 0 100%',pot:'l'},
  {id:2,name:'Village',sub:'Ages 4 to 6',c:'#fff3a6',box:[50,51,36,35],sign:[62,58],r:'0 0 100% 0',pot:'r'},
  {id:3,name:'Forest',sub:'Ages 7 to 9',c:'#c9f2c4',box:[50,16,36,35],sign:[62,42],r:'0 100% 0 0',pot:'r'},
- {id:4,name:'Mountain',sub:'Year 4 to 6',c:'#e3d8ff',box:[15,16,35,35],sign:[37,43],r:'100% 0 0 0',soon:1}];
+ {id:4,name:'Mountain',sub:'Year 4 to 6',c:'#e3d8ff',box:[15,16,35,35],sign:[37,43],r:'100% 0 0 0'}];
 let curZone=null;
 const star=(x,y,r,c)=>`<path d="M${x} ${y-r}L${x+r*.3} ${y-r*.3}L${x+r} ${y}L${x+r*.3} ${y+r*.3}L${x} ${y+r}L${x-r*.3} ${y+r*.3}L${x-r} ${y}L${x-r*.3} ${y-r*.3}Z" fill="${c}" stroke="#3e3a48" stroke-width="1.5" stroke-linejoin="round"/>`;
 const tree=(x,y,r)=>`<path d="M${x} ${y} V${y+r*1.3}" stroke="#7a4a2a" stroke-width="${r/2.4}"/><circle cx="${x}" cy="${y}" r="${r}" fill="#3fae5a" stroke="#3e3a48" stroke-width="2"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.3}" fill="#7fdc7a"/>`;
@@ -1927,16 +1991,17 @@ function renderHub(z){home='hub';if(z!==undefined)curZone=z;
  $('#hubname').textContent=player?player.name+"'s Planet":'Planet Poton';
  $('#hwho').style.display=curZone?'':'none';$('#hplayt').textContent=mode==='user'?'Players':'Sign in';$('#hplay').style.display=mode==='dev'?'none':'';
  $('#planetv').classList.toggle('gone',!!curZone);$('#zonev').classList.toggle('gone',!curZone);$('#hub').classList.toggle('inzone',!!curZone);$('#hub').classList.toggle('vill',curZone===1||curZone===2);
- if(curZone){const Z=ZONES[curZone-1];$('#zname').textContent=Z.name;$('#zsub').textContent=(curZone===1?'Little Explorers':curZone===3?'Forest Explorers':'Big Explorers')+' · '+Z.sub;
+ if(curZone){const Z=ZONES[curZone-1];$('#zname').textContent=Z.name;$('#zsub').textContent=(curZone===1?'Little Explorers':curZone===3?'Forest Explorers':curZone===4?'Summit Explorers':'Big Explorers')+' · '+Z.sub;
   const ss=ST(),studio=(()=>{const t=TOD.paint2,lk=!full&&!t.free,pl=Math.min(3,todPlays('paint2'));return `<button class="gcard vcard${lk?' lock':''}" data-g="paint2" aria-label="${t.name}${lk?', locked':''}"><span class="gi"><img src="assets/badge-paint2.webp" alt="" draggable="false">${lk?'<i class="lk" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3" fill="#3e3a48"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#3e3a48" stroke-width="3"/></svg></i>':''}</span><b>${t.name}</b><span class="vst">${[1,2,3].map(n=>`<em class="${n<=pl?'on':''}">★</em>`).join('')}</span></button>`})();const vcardOf=i=>{const g=STAGES[i],pw=paywalled(i),st=ss[g.k]||0;return `<button class="gcard vcard${pw?' lock':''}" data-s="${i}" aria-label="${esc(g.name)}${pw?', locked':''}"><span class="gi"><img src="assets/st-${i}.webp" alt="" draggable="false">${pw?'<i class="lk" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3" fill="#3e3a48"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#3e3a48" stroke-width="3"/></svg></i>':''}</span><b>${esc(g.name)}</b><span class="vst">${[1,2,3].map(n=>`<em class="${n<=st?'on':''}">★</em>`).join('')}</span></button>`};const big=`<section class="band"><h2>Big Explorers <span>ages 4 to 6</span></h2><div class="gcards vill">${VIS.map(i=>{if(STAGES[i].boss)return studio+vcardOf(i);return vcardOf(i)}).join('')}</div></section>`;
   const mcardOf=t=>{const lk=!full&&!t.free,pl=Math.min(3,todPlays(t.id));return `<button class="gcard vcard${lk?' lock':''}" data-g="${t.id}" aria-label="${esc(t.name)}${lk?', locked':''}"><span class="gi"><svg viewBox="0 0 80 80">${todSticker(t.id)}</svg>${lk?'<i class="lk" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3" fill="#3e3a48"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#3e3a48" stroke-width="3"/></svg></i>':''}</span><b>${esc(t.name)}</b><span class="vst">${[1,2,3].map(n=>`<em class="${n<=pl?'on':''}">★</em>`).join('')}</span></button>`};
   const lit=`<section class="band"><h2>Little Explorers <span>ages 2 to 4</span></h2><div class="gcards vill">${TODS.filter(t=>!t.zone).map(mcardOf).join('')}</div></section>`;
   const forest=`<section class="band"><h2>Forest Explorers <span>ages 7 to 9</span></h2><div class="gcards">${ttCard('x','Times Tables')}${ttCard('d','Divide')}</div></section>`;
-  $('#bands').innerHTML=curZone===1?lit:curZone===3?forest:big;
-  document.querySelectorAll('.gcard').forEach(b=>b.onclick=()=>{const id=b.dataset.g;if(b.classList.contains('lock')){sfx.tap();return showPay()}sfx.whoosh();if(b.dataset.s!==undefined)return startStage(+b.dataset.s);id.startsWith('tt')?renderTT(id[2]):id.startsWith('nq')?renderMap(+id[2]-1):startToddler(id)})}
- else{const rec=age===null?0:little?1:age>=7?3:2;
+  const peak=`<section class="band"><h2>Summit Explorers <span>Year 4 to 6</span></h2><div class="gcards"><button class="gcard" data-g="mb" aria-label="Bridge Builder"><span class="gi"><svg viewBox="0 0 80 80">${mbBadge(0)}</svg></span><b>Bridge Builder</b></button></div></section>`;
+  $('#bands').innerHTML=curZone===1?lit:curZone===3?forest:curZone===4?peak:big;
+  document.querySelectorAll('.gcard').forEach(b=>b.onclick=()=>{const id=b.dataset.g;if(b.classList.contains('lock')){sfx.tap();return showPay()}sfx.whoosh();if(b.dataset.s!==undefined)return startStage(+b.dataset.s);id==='mb'?renderMB():id.startsWith('tt')?renderTT(id[2]):id.startsWith('nq')?renderMap(+id[2]-1):startToddler(id)})}
+ else{const rec=age===null?0:little?1:age>=10?4:age>=7?3:2;
   document.querySelectorAll('.zone').forEach(b=>b.classList.toggle('here',+b.dataset.z===rec));
-  $('#ppot').className='pw hubp ppot '+(rec===1?'l':'r');
+  $('#ppot').className='pw hubp ppot '+(rec===1||rec===4?'l':'r');
   $('#htip').textContent=rec?'Tap the shaking sign!':'Where shall we go?'}
  applyOutfit();show('hub')}
 document.querySelectorAll('#ages button').forEach(b=>b.onclick=()=>{pickAge=+b.dataset.a;document.querySelectorAll('#ages button').forEach(x=>x.classList.toggle('on',x===b));sfx.tap()});
@@ -2063,6 +2128,111 @@ function ttSpeedEnd(){const op=ttOp,t=TTS(),best=t['best'+op]||0,sc=S.score;S.ov
  $('#dmsg').textContent=sc>best&&best?'New best score!':sc===1?'1 right in one minute!':sc+' right in one minute!';
  $('#dnew').innerHTML=sc>best&&best?`<div class="newb">${sc} right, your old best was ${best}</div>`:'';
  $('#dnext').style.display='none';$('#dmap').textContent='Tables';applyOutfit();show('done');speak($('#dmsg').textContent)}
+/* ---------- Mountain: Bridge Builder (Year 4 to 6) ----------
+   Lengths are whole numbers of 1/120 m, so every sum is exact. Three trails, five levels each, five bridges a level.
+   Stars are kept in stats.mb as {'trail-level': 1..3}. */
+const MBT=[{name:'Pine Trail',sub:'Year 4: fractions and decimals',c:'#c9f2c4'},{name:'Cloud Trail',sub:'Year 5: mixed numbers',c:'#cfe6ff'},{name:'Summit Trail',sub:'Year 6: percentages',c:'#e3d8ff'}];
+/* k: f fractions, d decimals, x both, p percent and metres. den: one group of denominators is picked for each bridge. n: planks in the answer. w: largest whole part. */
+const MBL={
+ '1-1':{k:'f',den:[[4],[5],[6],[8],[10]],n:[2],w:0,max:1,same:1},'1-2':{k:'f',den:[[2,4],[2,4,8],[5,10]],n:[2,2,3],w:0,max:1},'1-3':{k:'d',step:12,n:[2,2,3],hi:9,max:2},
+ '1-4':{k:'f',den:[[2,4,8],[5,10],[3,6]],n:[2,3],w:0,max:1.5,fog:1},'1-5':{k:'d',step:6,n:[2,3],hi:18,max:2,fog:1},
+ '2-1':{k:'f',den:[[4],[5],[8],[10]],n:[2],w:2,max:5,same:1},'2-2':{k:'f',den:[[2,4,8],[5,10],[3,6]],n:[2,3],w:2,max:6},'2-3':{k:'f',den:[[2,3,6],[3,4],[2,5]],n:[2],w:0,max:2,fog:1},
+ '2-4':{k:'x',den:[[2,4,5,10]],step:6,n:[2,3],w:1,hi:30,max:4,fog:1},'2-5':{k:'f',den:[[2,3,4],[2,3,6],[2,5,10]],n:[3],w:2,max:7,fog:1},
+ '3-1':{k:'p',pc:[25,50,75,10],L:[4,8,12,20],n:[2],m:1},'3-2':{k:'p',pc:[10,20,30,40,60,80],L:[5,10,15,20],n:[2,3],m:1},'3-3':{k:'p',pc:[5,15,25,35,45,75],L:[20,40,60],n:[2,3],m:1,fog:1},
+ '3-4':{k:'p',pc:[10,20,25,40,50,75],L:[2,4,6],n:[2,3],m:.1,fog:1},'3-5':{k:'p',pc:[5,10,15,20,25,30,35,40],L:[8,12,16,24],n:[3],m:.1,fog:1}};
+const MBN=5;let mbRun=0;
+function MBS(){const s=STATS();return s.mb=s.mb||{}}
+function mbTotal(){const t=STATS().mb||{};return Object.keys(t).reduce((a,k)=>a+(MBL[k]?+t[k]||0:0),0)}
+const mbLive=r=>r===mbRun&&!!S.mb&&$('#play').classList.contains('on');
+const gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a*b/gcd(a,b);
+const frH=(n,d)=>{const w=Math.floor(n/d),m=n%d;return m?`<span class="fr" data-notr>${w||''}<span><b>${m}</b><b>${d}</b></span></span>`:String(w)};
+const frT=(n,d)=>{const w=Math.floor(n/d),m=n%d;return m?(w?w+' ':'')+m+'/'+d:String(w)};
+const mbDec=u=>String(+(u/120).toFixed(3));
+const mbSimp=u=>{const g=gcd(u,120);return [u/g,120/g]};
+const mbShow=(p,q)=>p.k==='f'?frH(p.n,p.d):p.k==='p'?p.p+'%':mbDec(p.u)+(q?' m':'');
+/* the same length in the unit shared by the whole tray: the hint */
+function mbSame(u){const Q=S.q;return Q.k==='f'?`<span data-notr>${u*Q.cd/120}/${Q.cd}</span>`:Q.k==='p'?mbDec(u)+' m':Math.round(u/1.2)+' cm'}
+function mbPiece(c,L,den){const k=c.k==='x'?pick(['f','d']):c.k;
+ if(k==='f'){const d=pick(den),w=rnd(0,c.w),n=w*d+rnd(1,d-1);if(!c.same&&gcd(n%d,d)>1)return mbPiece(c,L,den);return {k:'f',n,d,u:n*120/d}}
+ if(k==='d'){const u=rnd(1,c.hi)*c.step;return {k:'d',u}}
+ if(Math.random()<.6){const p=pick(c.pc);return {k:'p',p,u:L*120*p/100}}
+ return {k:'d',u:Math.round(rnd(1,Math.floor(L*.8/c.m))*c.m*120)}}
+function mbMake(key){const c=MBL[key];
+ for(let t=0;t<4000;t++){const L=c.L?pick(c.L):0,den=c.den?pick(c.den):null,n=pick(c.n),A=[];
+  for(let i=0;i<n;i++)A.push(mbPiece(c,L,den));
+  if(c.k==='p'){let u=L*120-A.slice(0,-1).reduce((a,p)=>a+p.u,0);if(u<=0)continue;const pc=u/(L*1.2),asM=u%(c.m*120)===0;
+   if(c.pc.includes(pc)&&(!asM||Math.random()<.5))A[n-1]={k:'p',p:pc,u};else if(asM)A[n-1]={k:'d',u};else continue;
+   if(!A.some(p=>p.k==='p'))continue}
+  const u=A.reduce((a,p)=>a+p.u,0),max=c.max?c.max*120:u;
+  if(u>max||u<48||A.some(p=>!Number.isInteger(p.u)||p.u/u<.06)||new Set(A.map(p=>p.u)).size<n)continue;
+  if(c.k==='f'&&!c.same&&new Set(A.map(p=>p.d)).size<2)continue;if(c.k==='x'&&new Set(A.map(p=>p.k)).size<2)continue;
+  const P=[...A];let g=0;while(P.length<6&&g++<400){const p=mbPiece(c,L,den);if(Number.isInteger(p.u)&&p.u<u&&p.u/u>=.06&&!P.some(x=>x.u===p.u))P.push(p)}
+  if(P.length<n+2)continue;
+  const cd=c.k==='f'?P.reduce((a,p)=>lcm(a,p.d),1):0,[sn,sd]=mbSimp(u);
+  return {k:c.k,fog:!!c.fog,u,P:shuffle(P),A,cd,L,html:c.k==='f'||c.k==='x'?(c.same&&u<120?frH(u*cd/120,cd):frH(sn,sd)):mbDec(u)}}
+ return null}
+/* scenery */
+const mbPeak=(x,y,w,h,c)=>`<path d="M${x-w} ${y} L${x-w*.1} ${y-h} L${x+w*.12} ${y-h*.97} L${x+w} ${y} Z" fill="${c}" stroke="#3e3a48" stroke-width="2.5" stroke-linejoin="round"/><path d="M${x-w*.38} ${y-h*.68} L${x-w*.1} ${y-h} L${x+w*.12} ${y-h*.97} L${x+w*.4} ${y-h*.67} L${x+w*.2} ${y-h*.74} L${x+w*.04} ${y-h*.6} L${x-w*.16} ${y-h*.73} Z" fill="#fff" stroke="#3e3a48" stroke-width="2" stroke-linejoin="round"/>`;
+const mbPine=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" stroke="#3e3a48" stroke-width="2.2" stroke-linejoin="round"><rect x="-3" y="-8" width="6" height="9" fill="#8a5232"/><path d="M0 -50 L12 -30 H6 L16 -8 H-16 L-6 -30 H-12 Z" fill="#4fa06c"/></g>`;
+const MBSKY=[['#cfeeff','#b9a6e3','#a08bd6'],['#dbe6ff','#a9b4e6','#8e97d6'],['#ffe0ec','#b293d9','#9276c6']];
+function mbScene(t){const[a,b,c]=MBSKY[t-1];return `<svg viewBox="0 0 400 232" aria-hidden="true"><rect width="400" height="232" fill="${a}"/>${t===3?'<circle cx="330" cy="44" r="20" fill="#ffd97a" stroke="#3e3a48" stroke-width="2.5"/>':''}${mbPeak(118,170,96,112,b)}${mbPeak(292,176,104,126,c)}${mbPeak(204,182,72,74,b)}<path d="M60 182 Q200 158 340 182 V232 H60Z" fill="#8f7cc4"/><path d="M96 232 Q150 196 200 214 T310 232Z" fill="#8fd6f2" stroke="#3e3a48" stroke-width="2"/>
+ <path d="M-4 145 H66 Q72 146 70 154 L62 176 L68 196 L58 236 H-4Z" fill="#c9b3ea" stroke="#3e3a48" stroke-width="3"/><path d="M-4 143 H66 Q74 144 70 153 Q60 160 50 154 Q38 162 26 154 Q12 161 -4 154Z" fill="${t===3?'#fff':'#a5dd8c'}" stroke="#3e3a48" stroke-width="2.5"/>
+ <path d="M404 145 H334 Q328 146 330 154 L338 176 L332 196 L342 236 H404Z" fill="#c9b3ea" stroke="#3e3a48" stroke-width="3"/><path d="M404 143 H334 Q326 144 330 153 Q340 160 350 154 Q362 162 374 154 Q388 161 404 154Z" fill="${t===3?'#fff':'#a5dd8c'}" stroke="#3e3a48" stroke-width="2.5"/>
+ ${mbPine(9,146,.85)}${mbPine(392,146,1)}<path d="M364 145 V98" stroke="#3e3a48" stroke-width="4" stroke-linecap="round"/><path d="M365 99 L389 108 L365 118Z" fill="#ff5fa8" stroke="#3e3a48" stroke-width="2.5" stroke-linejoin="round"/>
+ <g stroke="#3e3a48" stroke-width="2.5" fill="none"><path d="M70 118 V146 M330 118 V146" stroke-width="5" stroke-linecap="round"/><path d="M70 121 Q200 150 330 121" stroke="#8a5232"/></g></svg>`}
+const MBFOG=`<svg viewBox="0 0 272 114" preserveAspectRatio="none" aria-hidden="true"><path d="M14 92 C-10 84 0 52 24 54 C24 26 60 20 74 38 C86 12 126 8 140 32 C158 10 196 16 204 40 C228 26 258 42 252 64 C280 72 272 100 248 98 C236 114 206 112 196 102 C178 116 146 114 136 102 C118 116 86 114 76 102 C56 114 26 110 14 92Z" fill="#fff" stroke="#3e3a48" stroke-width="2.5" vector-effect="non-scaling-stroke"/><path d="M50 72 q14 -14 28 0 M120 66 q16 -16 32 0 M190 74 q14 -14 28 0" fill="none" stroke="#cbd3ea" stroke-width="5" stroke-linecap="round"/></svg>`;
+function mbBadge(i){const c=i?MBT[i-1].c:'#b9a6e3';return `<defs><clipPath id="mbc${i}"><circle cx="40" cy="40" r="35"/></clipPath></defs><circle cx="40" cy="40" r="37" fill="#fff" stroke="#3e3a48" stroke-width="2.5"/><g clip-path="url(#mbc${i})"><rect width="80" height="80" fill="${i?c:'#cfe9ff'}"/>${mbPeak(28,56,24,34,'#b9a6e3')}${mbPeak(56,58,26,42,'#9b86d6')}<path d="M0 56 H22 V80 H0Z M80 56 H58 V80 H80Z" fill="#c9b3ea" stroke="#3e3a48" stroke-width="2"/><path d="M0 54 H24 M80 54 H56" stroke="#6fbf62" stroke-width="5" stroke-linecap="round"/></g><path d="M20 47 Q40 57 60 47" fill="none" stroke="#8a5232" stroke-width="2.5"/>${[0,1,2,3].map(j=>`<rect x="${21+j*9.6}" y="54" width="9" height="7" rx="1.5" fill="${j%2?'#f0c080':'#d99a55'}" stroke="#3e3a48" stroke-width="1.8"/>`).join('')}${i?`<circle cx="62" cy="20" r="11" fill="#ffd23f" stroke="#3e3a48" stroke-width="2.5"/><text x="62" y="26" font-size="17" font-weight="800" text-anchor="middle" fill="#3e3a48">${i+3}</text>`:''}`}
+/* trail list */
+const mbFree=(t,l)=>full||(t===1&&l===1);
+function renderMB(){home='mb';mbRun++;try{__hush()}catch(e){}talking=false;const L=MBS();
+ $('#mbtr').innerHTML=MBT.map((t,i)=>{let cur=0;const g=[1,2,3,4,5].map(l=>{const st=L[i+1+'-'+l]||0,open=l===1||L[i+1+'-'+(l-1)]>0,pay=!mbFree(i+1,l),c=open&&!st&&!pay&&!cur;if(c)cur=l;
+   return `<button class="mbn${open&&!pay?'':' lock'}${c?' cur':''}" data-t="${i+1}" data-l="${l}"${pay?' data-pay="1"':open?'':' disabled'} aria-label="${t.name} ${l}${open&&!pay?'':', locked'}">${l}<span class="tts">${[1,2,3].map(s=>`<em class="${s<=st?'on':''}">★</em>`).join('')}</span>${pay?TTLOCK:''}</button>`}).join('');
+  return `<div class="mbt" style="--tc:${t.c}"><svg viewBox="0 0 220 120" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">${mbPeak(90,124,70,76,'#b9a6e3')}${mbPeak(168,124,84,104,'#a08bd6')}${i===0?mbPine(36,124,.9)+mbPine(120,126,.7):i===1?cloud(40,52,.9)+cloud(120,24,.7):star(150,16,9,'#ffd23f')}</svg><h3>${t.name}</h3><p>${t.sub}</p><div class="mbl">${g}</div></div>`}).join('');
+ document.querySelectorAll('.mbn').forEach(b=>b.onclick=()=>{if(b.dataset.pay){sfx.tap();return showPay()}sfx.whoosh();mbStart(+b.dataset.t,+b.dataset.l)});
+ show('mbp')}
+$('#mbback').onclick=()=>{sfx.tap();renderHub(4)};
+const mbNextOf=(t,l)=>l<5?[t,l+1]:t<3?[t+1,1]:null;
+function mbNext(){const n=mbNextOf(S.mb.t,S.mb.l);n?mbStart(n[0],n[1]):renderMB()}
+function mbStart(t,l){mbRun++;S={mb:{t,l},round:0,rounds:MBN,miss:0,lock:false,last:''};
+ $('#back').textContent='‹ Trails';$('#ptitle').textContent=MBT[t-1].name+' '+l;applyOutfit();show('play');T=$('#stage');mbBridge()}
+/* one bridge */
+function mbBridge(){const {t,l}=S.mb;pips();if(S.round>=S.rounds)return mbFinish();
+ let q;for(let i=0;i<20;i++){q=mbMake(t+'-'+l);if(q&&q.u+q.k!==S.last)break}S.last=q.u+q.k;S.q=q;S.on=[];S.lock=false;S.hint=false;S.tries=0;
+ T.innerHTML=`<div class="mbs">${mbScene(t)}<div class="mbsign" data-notr>${q.html} m</div><div class="mbgap"><div class="mbticks" id="mbticks"></div><div class="mbdeck" id="mbdeck"></div></div><div class="mbpot" id="mbpot">${pw('stand','',curOutfit())}</div>${q.fog?`<div class="mbfog" id="mbfog">${MBFOG}</div>`:''}</div>
+ <div class="mbeq" id="mbeq"></div><div class="mbtray">${q.P.map((p,i)=>`<button class="mbp" data-i="${i}" aria-pressed="false">${mbShow(p,1)}</button>`).join('')}</div>
+ <div class="mbctl"><button class="ghost" id="mbhint">Hint</button><button class="big" id="mbgo" disabled>Cross!</button></div>`;
+ T.querySelectorAll('.mbp').forEach(b=>b.onclick=()=>mbToggle(+b.dataset.i));
+ $('#mbgo').onclick=mbCross;$('#mbhint').onclick=()=>{if(S.lock||S.hint)return;sfx.star(3);S.miss++;mbHint()};mbEq();
+ const line=S.round?'Pick planks that fit the gap exactly.':q.fog&&!(t===3&&l===1)?'The fog hides the bridge! Work it out before Poton crosses.':t===3&&l<3?'A percent plank is a part of the whole gap. Fifty percent is half the gap!':'Poton must cross the gap! Pick planks that fit exactly.';
+ lastQ=line;say(line,S.round?'point':'read')}
+function mbToggle(i){if(S.lock)return;const at=S.on.indexOf(i);if(at>-1){S.on.splice(at,1);sfx.soft()}else{if(S.on.reduce((a,j)=>a+S.q.P[j].u,0)>S.q.u*1.25){sfx.no();return ttBub(TR('Too long! The planks will not lie flat.'))}S.on.push(i);sfx.bop(S.on.length*2)}mbDeck();mbEq()}
+function mbDeck(){const d=$('#mbdeck'),have=new Map([...d.children].map(e=>[+e.dataset.i,e]));have.forEach((e,i)=>{if(!S.on.includes(i))e.remove()});
+ S.on.forEach(i=>{const p=S.q.P[i],w=p.u/S.q.u*100;if(have.has(i))return d.append(have.get(i));const b=document.createElement('button');b.className='mbk';b.dataset.i=i;b.style.width=w+'%';b.textContent=w>=13?(p.k==='f'?frT(p.n,p.d):p.k==='p'?p.p+'%':mbDec(p.u)):'';b.setAttribute('aria-label','-');b.onclick=()=>mbToggle(i);d.append(b)});
+ T.querySelectorAll('.mbp').forEach(b=>{const u=S.on.includes(+b.dataset.i);b.classList.toggle('used',u);b.setAttribute('aria-pressed',u)})}
+function mbEq(done){const e=$('#mbeq');e.classList.toggle('ok',!!done);$('#mbgo').disabled=!S.on.length;
+ e.innerHTML=S.on.length?S.on.map(i=>`<span data-notr>${mbShow(S.q.P[i],S.q.k==='p')}</span>`).join('<span>+</span>')+(done?`<span>=</span><span data-notr>${S.q.html} m</span>`:'<span class="q">= ?</span>'):'<span class="q">Tap the planks</span>'}
+function mbHint(){S.hint=true;const Q=S.q;T.querySelectorAll('.mbp').forEach(b=>{const p=Q.P[+b.dataset.i];if(Q.k==='p'&&p.k!=='p')return;b.insertAdjacentHTML('beforeend',`<small>${mbSame(p.u)}</small>`)});
+ if(Q.k!=='p')$('.mbsign').insertAdjacentHTML('beforeend',`<span style="font-size:.72em;color:#a0522d">= ${mbSame(Q.u)}</span>`);
+ const parts=Q.k==='f'?Q.u*Q.cd/120:Q.k==='p'?0:Q.u/12;if(parts>1&&parts<=30&&Number.isInteger(parts))$('#mbticks').innerHTML=Array.from({length:parts+1},(_,i)=>`<i style="left:${i/parts*100}%"></i>`).join('');
+ $('#mbhint').style.visibility='hidden';say('Now every plank uses the same measure.','idea')}
+const mbGapTxt=u=>S.q.k==='f'?frT(...mbSimp(u)):mbDec(u);
+function mbWalk(to,ms,cls){const p=$('#mbpot');p.style.setProperty('--mt',ms+'ms');p.classList.remove('walk','wob','back');p.classList.add(cls||'walk');if(cls==='back')p.classList.add('walk');void p.offsetWidth;p.style.left=to+'%'}
+function mbCross(){if(S.lock||!S.on.length)return;S.lock=true;const run=mbRun,Q=S.q,sum=S.on.reduce((a,i)=>a+Q.P[i].u,0),fog=$('#mbfog');if(fog)fog.classList.add('off');
+ const later=(f,ms)=>setTimeout(()=>{if(mbLive(run))f()},ms),d0=fog?800:80;
+ const steps=ms=>{for(let i=0;i*260<ms;i++)later(()=>sfx.count(i%8+1),d0+i*260)};
+ const again=()=>{$('#mbdeck').classList.remove('over');$('#mbpot').classList.remove('walk','wob','back');if(fog&&S.tries<2)fog.classList.remove('off');S.lock=false;if(S.tries>1&&!S.hint)mbHint()};
+ if(sum===Q.u){steps(2100);later(()=>mbWalk(91.5,2200),d0);later(()=>{$('#mbpot').classList.remove('walk');setPose($('#mbpot .pw'),'thumbs');mbEq(true);S.round++;pips();sfx.ok();say(pick(PRAISE),'thumbs');burst($('#mbpot'))},d0+2250);later(()=>whenQuiet(()=>{if(mbLive(run))mbBridge()}),d0+3700);return}
+ S.miss++;S.tries++;
+ if(sum<Q.u){const x=17.5+65*sum/Q.u,ms=500+1500*sum/Q.u;steps(ms);later(()=>mbWalk(Math.max(12,x-4),ms),d0);
+  later(()=>{const p=$('#mbpot');p.classList.remove('walk');p.classList.add('wob');sfx.rumble();say('Too short! Poton came back.','idea');ttBub(TR(`Too short by ${mbGapTxt(Q.u-sum)} m!`))},d0+ms+50);
+  later(()=>mbWalk(8.5,900,'back'),d0+ms+1150);later(again,d0+ms+2150)}
+ else{later(()=>{$('#mbdeck').classList.add('over');sfx.no();say('Too long! The planks will not lie flat.','idea');ttBub(TR(`Too long by ${mbGapTxt(sum-Q.u)} m!`))},d0);later(again,d0+2300)}}
+function mbFinish(){const {t,l}=S.mb,st=S.miss<=1?3:S.miss<=4?2:1,L=MBS(),key=t+'-'+l,before=L[key]||0,old=allStars(),had=[1,2,3,4,5].every(x=>L[t+'-'+x]);L[key]=Math.max(before,st);saveStars();sfx.win();
+ $('#dstars').innerHTML=[1,2,3].map(s=>`<em class="${s<=st?'on':''}">★</em>`).join('');
+ const all=[1,2,3,4,5].every(x=>L[t+'-'+x]);$('#dmsg').textContent=l===5?'You reached the summit!':`${MBT[t-1].name} ${l} done!`;
+ let nw=all&&!had?`<div class="newb"><svg viewBox="0 0 80 80">${mbBadge(t)}</svg>New sticker!</div>`:'';
+ const nt=allStars();OUTFITS.forEach((o,i)=>{if(i&&o.need>old&&o.need<=nt)nw+=`<div class="newb">${pw('smile','fx',i)}New outfit: ${o.name}!</div>`});
+ const n=mbNextOf(t,l);$('#dnew').innerHTML=nw;$('#dnext').style.display=n&&mbFree(n[0],n[1])?'':'none';$('#dmap').textContent='Trails';applyOutfit();show('done');speak($('#dmsg').textContent+(nw?' You won a prize!':''))}
 /* toddler engine */
 function startToddler(id){const g=TOD[id];S={tod:id,st:-1,k:null,boss:false,round:0,rounds:g.rounds,miss:0,lock:false,introDone:false,tries:0};$('#back').textContent='‹ Planet';$('#ptitle').textContent=g.name;applyOutfit();show('play');next()}
 function tbad(el,right,msg){if(S.lock)return;S.tries++;sfx.soft();if(el){el.classList.remove('wiggle');void el.offsetWidth;el.classList.add('wiggle')}
@@ -2289,7 +2459,7 @@ function todSticker(id){if(BADGES.includes(id))return `<image href="assets/badge
 const ART={0:`<use href="#flower" x="24" y="10" width="32" height="56" style="color:#fff"/>`,1:`<ellipse cx="40" cy="34" rx="15" ry="18" fill="#fff" stroke="#3e3a48" stroke-width="2.5"/><path d="M40 52 Q36 60 42 68" stroke="#3e3a48" stroke-width="2" fill="none"/>`,2:`<path d="M40 14 L47 32 L66 32 L51 43 L57 62 L40 50 L23 62 L29 43 L14 32 L33 32 Z" fill="#fff" stroke="#3e3a48" stroke-width="2.5" stroke-linejoin="round"/>`,3:`<use href="#buddy" x="18" y="18" width="44" height="44" style="color:#fff"/>`,4:`<use href="#apple" x="20" y="18" width="40" height="44" style="color:#fff"/>`,5:`<g fill="none" stroke-width="5"><path d="M14 58 A26 26 0 0 1 66 58" stroke="#ff5fa8"/><path d="M20 58 A20 20 0 0 1 60 58" stroke="#ffd23f"/><path d="M26 58 A14 14 0 0 1 54 58" stroke="#3fb8ff"/></g>`,6:`<g stroke="#3e3a48" stroke-width="2.5" fill="#fff"><circle cx="28" cy="30" r="11"/><rect x="42" y="20" width="20" height="20" rx="2"/><path d="M40 44 L54 64 H26 Z"/></g>`,7:`<g stroke="#3e3a48" stroke-width="2.5" fill="#fff"><rect x="14" y="30" width="24" height="22" rx="4"/><rect x="42" y="34" width="22" height="18" rx="4"/></g><g fill="#2b2140"><circle cx="20" cy="56" r="4"/><circle cx="32" cy="56" r="4"/><circle cx="47" cy="56" r="4"/><circle cx="59" cy="56" r="4"/></g>`,8:`<use href="#buddy" x="14" y="22" width="36" height="36" style="color:#fff"/><path d="M52 26 h12 v26 h-12 z" fill="#fff" stroke="#3e3a48" stroke-width="2.5"/>`,9:`<use href="#buddy" x="16" y="16" width="48" height="48" style="color:#fff"/><ellipse cx="40" cy="50" rx="7" ry="5" fill="#3e3a48"/>`,10:`<g fill="#fff" stroke="#3e3a48" stroke-width="2.5"><rect x="12" y="26" width="56" height="28" rx="3"/><path d="M23 26 V54 M34 26 V54 M46 26 V54 M57 26 V54 M12 40 H68"/></g><g fill="#3e3a48"><circle cx="18" cy="33" r="3.5"/><circle cx="29" cy="33" r="3.5"/><circle cx="40" cy="33" r="3.5"/></g>`,11:`<g stroke="#3e3a48" stroke-width="2.5"><rect x="14" y="20" width="24" height="36" rx="4" fill="#fff"/><rect x="42" y="24" width="24" height="36" rx="4" fill="#ffd23f"/></g><text x="26" y="45" font-size="18" text-anchor="middle" font-weight="700" fill="#3e3a48">3</text>`,12:`<g fill="#fff" stroke="#3e3a48" stroke-width="2.5"><circle cx="20" cy="48" r="6"/><circle cx="36" cy="44" r="10"/><circle cx="56" cy="40" r="14"/></g>`,13:`<path d="M30 30 L44 18 V62" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="30" r="5" fill="#ffd23f" stroke="#3e3a48" stroke-width="2"/>`,14:`<path d="M16 38 H64 L58 62 H22 Z" fill="#fff" stroke="#3e3a48" stroke-width="2.5"/><use href="#apple" x="24" y="16" width="16" height="18" style="color:#ff4d5e"/><use href="#apple" x="42" y="16" width="16" height="18" style="color:#8ee86f"/>`,15:`<g transform="translate(10 18)"><ellipse cx="30" cy="32" rx="26" ry="17" fill="#fff" stroke="#3e3a48" stroke-width="2.5"/><circle cx="18" cy="14" r="9" fill="#fff" stroke="#3e3a48" stroke-width="2.5"/><circle cx="42" cy="14" r="9" fill="#fff" stroke="#3e3a48" stroke-width="2.5"/><circle cx="18" cy="14" r="4" fill="#2b2140"/><circle cx="42" cy="14" r="4" fill="#2b2140"/></g>`,16:`<rect x="20" y="20" width="40" height="40" rx="8" fill="#fff" stroke="#3e3a48" stroke-width="2.5"/><g fill="#3e3a48"><circle cx="30" cy="30" r="4"/><circle cx="40" cy="40" r="4"/><circle cx="50" cy="50" r="4"/></g>`,17:`<g transform="rotate(-30 40 40)"><rect x="14" y="33" width="44" height="14" rx="2" fill="#fff" stroke="#3e3a48" stroke-width="2.5"/><path d="M58 33 L70 40 L58 47 Z" fill="#f3d3a0" stroke="#3e3a48" stroke-width="2.5"/></g>`,18:`<path d="M26 64 V16" stroke="#3e3a48" stroke-width="2.5"/><rect x="26" y="16" width="30" height="20" fill="#fff" stroke="#3e3a48" stroke-width="2.5"/><g fill="#3e3a48"><rect x="26" y="16" width="7.5" height="5"/><rect x="41" y="16" width="7.5" height="5"/><rect x="33.5" y="21" width="7.5" height="5"/><rect x="48.5" y="21" width="7.5" height="5"/><rect x="26" y="26" width="7.5" height="5"/><rect x="41" y="26" width="7.5" height="5"/><rect x="33.5" y="31" width="7.5" height="5"/><rect x="48.5" y="31" width="7.5" height="5"/></g>`,19:`<g fill="#ffffffcc" stroke="#fff" stroke-width="2.5"><circle cx="30" cy="44" r="14"/><circle cx="52" cy="34" r="10"/><circle cx="50" cy="56" r="7"/></g><circle cx="25" cy="39" r="3" fill="#fff"/>`};
 const STKIMG={'Count the Flowers':'item-flower','Pop the Balloons':'bal-red','Star Steps':'prop-star','Feed the Monster':'item-monster','Which Has More?':'prop-island','Pattern Train':'prop-engine','Sort It Out':'prop-basket','Frog Hop':'item-frog','Add the Apples':'item-apple','Take Away':'item-buddy','Race Day':'prop-flag','Bubble Bath':'bal-bubble','Gloomy Cloud':'item-cloud'};
 function stickerArt(i){if(STAGES[i])return `<image href="assets/st-${i}.webp" x="1" y="1" width="78" height="78"/>`;const g=STAGES[i],bg=`<circle cx="40" cy="40" r="36" fill="${g.color}" stroke="#fff" stroke-width="5"/><circle cx="40" cy="40" r="38" fill="none" stroke="#3e3a48" stroke-width="2"/>`;return bg+(STKIMG[g.name]?artImg(STKIMG[g.name]):ART[g.k])}
-function renderBook(){const ss=ST();$('#stk').innerHTML=STAGES.map((g,i)=>{if(g.hide)return '';const st=ss[g.k];return `<div class="stk${st?' can':' lock'}${st===3?' gold':''}"${st?` data-s="q${i}"`:''}><svg viewBox="0 0 80 80">${stickerArt(i)}</svg>${st?esc(g.name):'?'}${st===3?'<small>Gold!</small>':''}</div>`}).join('');$('#stk').insertAdjacentHTML('beforeend',`<h2 class="stkh">Little Explorers</h2>`+TODS.map(t=>{const p=todPlays(t.id);return `<div class="stk${p?' can':' lock'}${p>=3?' gold':''}"${p?` data-s="t${t.id}"`:''}><svg viewBox="0 0 80 80">${todSticker(t.id)}</svg>${p?esc(t.name):'?'}${p>=3?'<small>Gold!</small>':''}</div>`}).join(''));$('#stk').insertAdjacentHTML('afterbegin','<h2 class="stkh">Number Quest</h2>');const tt=TTS();$('#stk').insertAdjacentHTML('beforeend',`<h2 class="stkh">Forest</h2>`+['x','d'].flatMap(op=>TTK.map(n=>{const st=tt[op+n]||0;return `<div class="stk${st?' can':' lock'}${st===3?' gold':''}"${st?` data-s="f${op}${n}"`:''}><svg viewBox="0 0 80 80">${ttSticker(op,n)}</svg>${st?ttStkName(op,n):'?'}${st===3?'<small>Gold!</small>':''}</div>`})).join(''));renderBoard();show('book')}
+function renderBook(){const ss=ST();$('#stk').innerHTML=STAGES.map((g,i)=>{if(g.hide)return '';const st=ss[g.k];return `<div class="stk${st?' can':' lock'}${st===3?' gold':''}"${st?` data-s="q${i}"`:''}><svg viewBox="0 0 80 80">${stickerArt(i)}</svg>${st?esc(g.name):'?'}${st===3?'<small>Gold!</small>':''}</div>`}).join('');$('#stk').insertAdjacentHTML('beforeend',`<h2 class="stkh">Little Explorers</h2>`+TODS.map(t=>{const p=todPlays(t.id);return `<div class="stk${p?' can':' lock'}${p>=3?' gold':''}"${p?` data-s="t${t.id}"`:''}><svg viewBox="0 0 80 80">${todSticker(t.id)}</svg>${p?esc(t.name):'?'}${p>=3?'<small>Gold!</small>':''}</div>`}).join(''));$('#stk').insertAdjacentHTML('afterbegin','<h2 class="stkh">Number Quest</h2>');const tt=TTS();$('#stk').insertAdjacentHTML('beforeend',`<h2 class="stkh">Forest</h2>`+['x','d'].flatMap(op=>TTK.map(n=>{const st=tt[op+n]||0;return `<div class="stk${st?' can':' lock'}${st===3?' gold':''}"${st?` data-s="f${op}${n}"`:''}><svg viewBox="0 0 80 80">${ttSticker(op,n)}</svg>${st?ttStkName(op,n):'?'}${st===3?'<small>Gold!</small>':''}</div>`})).join(''));$('#stk').insertAdjacentHTML('beforeend',`<h2 class="stkh">Mountain</h2>`+MBT.map((t,i)=>{const L=MBS(),st=[1,2,3,4,5].map(l=>L[i+1+'-'+l]||0),ok=st.every(Boolean),g=st.every(x=>x===3);return `<div class="stk${ok?' can':' lock'}${g?' gold':''}"${ok?` data-s="m${i+1}"`:''}><svg viewBox="0 0 80 80">${mbBadge(i+1)}</svg>${ok?t.name:'?'}${g?'<small>Gold!</small>':''}</div>`}).join(''));renderBoard();show('book')}
 $('#bookb').onclick=()=>{sfx.ok();renderBook()};
 /* sticker board: tap a sticker to stick it, drag it anywhere */
 const BKEY=()=>'pnq-board-'+(player?player.id:'guest');
@@ -2297,7 +2467,7 @@ function bLoad(){try{return JSON.parse(lsGet(BKEY())||'[]')}catch(e){return []}}
 function bSave(b){lsSet(BKEY(),JSON.stringify(b))}
 function ttSticker(op,n){return `<circle cx="40" cy="40" r="36" fill="${TTC[n]}" stroke="#fff" stroke-width="5"/><circle cx="40" cy="40" r="38" fill="none" stroke="#3e3a48" stroke-width="2"/><svg x="15" y="9" width="50" height="50" viewBox="0 0 60 60">${ttIc(n)}</svg><rect x="22" y="57" width="36" height="17" rx="8.5" fill="#fff" stroke="#3e3a48" stroke-width="2"/><text x="40" y="70.5" font-size="13" font-weight="800" text-anchor="middle" fill="#3e3a48">${op==='x'?'×':'÷'}${n}</text>`}
 const ttStkName=(op,n)=>op==='x'?`Times ${n}`:`Divide by ${n}`;
-function bArt(k){if(k[0]==='f'){const op=k[1],n=+k.slice(2);return (op==='x'||op==='d')&&n>=1&&n<=TTN?ttSticker(op,n):''}if(k[0]==='q'){const i=+k.slice(1);return STAGES[i]?stickerArt(i):''}return TOD[k.slice(1)]?todSticker(k.slice(1)):''}
+function bArt(k){if(k[0]==='m')return MBT[+k[1]-1]?mbBadge(+k[1]):'';if(k[0]==='f'){const op=k[1],n=+k.slice(2);return (op==='x'||op==='d')&&n>=1&&n<=TTN?ttSticker(op,n):''}if(k[0]==='q'){const i=+k.slice(1);return STAGES[i]?stickerArt(i):''}return TOD[k.slice(1)]?todSticker(k.slice(1)):''}
 function renderBoard(){const b=bLoad(),el=$('#board');el.querySelectorAll('.pst,.bhint').forEach(e=>e.remove());
  b.forEach((p,n)=>{const a=bArt(p.k);if(!a)return;el.insertAdjacentHTML('beforeend',`<div class="pst" data-n="${n}" style="left:${p.x}%;top:${p.y}%"><svg viewBox="0 0 80 80">${a}</svg><button class="x" aria-label="Remove">×</button></div>`)});
  if(!b.length)el.insertAdjacentHTML('beforeend','<div class="bhint">Your stickers go here</div>');
@@ -2344,6 +2514,7 @@ function renderParent(){
   ${rows.map(x=>`<div class="srow"><b>${esc(x.g.name)}<br><span style="font-weight:500;font-size:13px">${esc(x.g.skill)}</span></b><span class="st">${'★'.repeat(x.stars)}${'☆'.repeat(3-x.stars)}</span>
    <span class="meta">${x.r?`Played ${x.r.p}× · ${x.acc}% correct · ${ago(x.r.t)}`:'Not played yet'}</span>${x.r?`<span class="acc"><span style="width:${x.acc}%"></span></span>`:''}</div>`).join('')}
   <h2 style="font-size:20px;margin-top:8px">Little Explorers</h2>${TODS.filter(t=>!t.zone).map(t=>{const n=((k.stats||{}).tod||{})[t.id]||0;return `<div class="srow"><b>${esc(t.name)}<br><span style="font-weight:500;font-size:13px">${esc(t.skill)}</span></b><span class="st">${n?'Played '+n+'×':'—'}</span></div>`}).join('')}
+  <h2 style="font-size:20px;margin-top:8px">Mountain</h2>${(()=>{const L=(k.stats||{}).mb||{};return MBT.map((t,i)=>`<div class="srow"><b>${t.name}<br><span style="font-weight:500;font-size:13px">${t.sub}</span></b><span class="st">${[1,2,3,4,5].reduce((a,l)=>a+(L[i+1+'-'+l]||0),0)} / 15 ★</span></div>`).join('')})()}
   <button class="danger" data-reset="${ki}">Reset ${esc(k.name)}'s progress</button></div>`}).join('')
   :'<div class="pcard"><p style="margin:0">Add a child first, then their progress shows here.</p></div>';
  $('#plist').insertAdjacentHTML('beforeend',noExtra?'<p class="small">Tip: run the latest SQL in Supabase to save detailed progress.</p>':'');
@@ -2505,6 +2676,18 @@ function demoClient(role){const SK=role==='ejen'?'pnq-demo-ejen-sesi':'pnq-demo-
     ljput('pnq-demo-ahli',A.filter(a=>a.email!==em).map(a=>a.ejen_id===em?Object.assign({},a,{ejen_id:null}):a));ljput('pnq-demo-ejen',E.filter(e=>e.email!==em));ljput('pnq-demo-jualan',jual().map(j=>j.ejen_id===em?Object.assign({},j,{ejen_id:null}):j));
     const H=ljson('pnq-demo-hadir',{});delete H[em];ljput('pnq-demo-hadir',H);const L=ljson('pnq-demo-had',{});delete L[em];ljput('pnq-demo-had',L);
     const d=ljson('pnq-demo',{});if(Array.isArray(d.kids)){d.kids=d.kids.filter(k=>k.owner!==em);if(d.session&&d.session.email===em)d.session=null;ljput('pnq-demo',d)}return ok({dibuang:true,email:em})}
+   if(t==='betulkan'||t==='tukar_ejen'){const old=String(body.user_id||''),a=A.find(x=>x.email===old),e=E.find(x=>x.email===old);if(old===s.user.email)return fail('Akaun admin tidak boleh diubah di sini.');
+    if(t==='tukar_ejen'){if(e)return fail('Akaun ini sudah menjadi ejen.');if(!a)return fail('Hanya akaun ahli boleh ditukar kepada ejen.');if(a.diluluskan_pada===null)return fail('Sahkan pendaftaran ahli ini dahulu.');
+     const f=+body.fee>0&&+body.fee<=100000?r2(+body.fee):null,fd=f&&body.fee_diterima===true?now():null,n={user_id:old,no_ejen:E.reduce((m,x)=>Math.max(m,x.no_ejen),0)+1,nama:a.nama,nama_pengguna:a.nama_pengguna,email:old,telefon:a.telefon||'',aktif:!f||!!fd,didaftar:now(),fee_jumlah:f,fee_diterima_pada:fd,tukar:!!a.tukar};
+     E.push(n);ljput('pnq-demo-ejen',E);ljput('pnq-demo-ahli',A.filter(x=>x!==a));return ok(Object.assign({},n))}
+    const nm=String(body.nama||'').trim().replace(/\s+/g,' '),nw=String(body.email||'').trim().toLowerCase()||old,tl=String(body.telefon||'').trim();
+    if((a||e)&&(!nm||nm.length>40))return fail('Nama mesti antara 1 hingga 40 aksara.');if(!okEmel(nw))return fail('Masukkan e-mel yang sah, contohnya nama@gmail.com.');
+    if(nw!==old&&(A.some(x=>x.email===nw)||E.some(x=>x.email===nw)||nw===s.user.email))return fail('E-mel ini sudah digunakan oleh akaun lain.');
+    [a,e].forEach(x=>{if(x){x.nama=nm;x.telefon=tl||null;x.email=nw;if(x.user_id)x.user_id=nw}});
+    const gn=(k,c)=>{const L=ljson(k,[]);L.forEach(x=>c.forEach(y=>{if(x[y]===old)x[y]=nw}));ljput(k,L)},gk=k=>{const O=ljson(k,{});if(nw!==old&&O[old]!==undefined){O[nw]=O[old];delete O[old];ljput(k,O)}};
+    A.forEach(x=>{if(x.ejen_id===old)x.ejen_id=nw});ljput('pnq-demo-ahli',A);ljput('pnq-demo-ejen',E);gn('pnq-demo-jualan',['ahli_id','ejen_id']);gn('pnq-demo-kredit',['ejen_id']);gk('pnq-demo-hadir');gk('pnq-demo-had');
+    const d=ljson('pnq-demo',{});if(Array.isArray(d.kids)){d.kids.forEach(k=>{if(k.owner===old)k.owner=nw});ljput('pnq-demo',d)}
+    return ok({dibetulkan:true,user_id:nw,nama:a||e?nm:null,email:nw,telefon:tl||null,no_ahli:a?a.no_ahli:null,no_ejen:e?e.no_ejen:null,emel_ditukar:nw!==old,amaran:null})}
    if(t==='lulus'){const a=A.find(x=>x.email===String(body.user_id||''));if(!a)return fail('Ahli tidak dijumpai.');const bila=a.diluluskan_pada||now();a.diluluskan_pada=bila;ljput('pnq-demo-ahli',A);
     ljput('pnq-demo-jualan',jual().map(j=>j.ahli_id===a.email&&j.diluluskan_pada===null?Object.assign({},j,{diluluskan_pada:bila}):j));return ok({diluluskan:true,nama:a.nama,diluluskan_pada:bila})}
    const nama=String(body.nama||'').trim().replace(/\s+/g,' '),em=String(body.email||'').trim().toLowerCase(),p=String(body.kata_laluan||'');
@@ -2580,7 +2763,7 @@ function adDraw(){const rows=adRows,on=rows.filter(r=>r.dalam_talian),tg=rows.fi
   `<td data-l="Peranti">${dv.length?`<details><summary>${dv.length} peranti</summary><ul>${dv.map(d=>`<li>${esc(d.label||'Peranti')} · ${esc(lalu(d.akhir))} · ${esc(tempoh(d.saat))}</li>`).join('')}</ul></details>`:'0 peranti'}</td>`+
   `<td data-l="Anak">${esc(+r.bil_anak||0)} anak<br><select data-had="${esc(r.user_id)}" aria-label="Had anak untuk ${esc(r.nama||r.nama_pengguna||r.email||'')}">${[3,4,5].map(n=>`<option value="${n}"${(+r.had_anak||3)===n?' selected':''}>Had ${n}${n===3?' (lalai)':''}</option>`).join('')}</select><small class="hs"></small></td>`+
   `<td data-l="Didaftar">${esc(tkh(r.didaftar))}</td>`+
-  `<td data-l="Tindakan"><div class="acts">${r.menunggu_kelulusan?`<button class="mini pay" type="button" data-lulus="${esc(r.user_id)}">Sahkan</button>`:''}${(r.no_ahli||r.no_ejen)?`<button class="mini lt" type="button" data-kad="${esc(r.user_id)}">Kad</button>`:''}${r.adalah_admin?'<span class="tag">Admin</span>':`<button class="mini" type="button" data-buang="${esc(r.user_id)}">${r.menunggu_kelulusan?'Tolak':'Buang keahlian'}</button>`}</div><small class="hs"></small></td></tr>`}).join(''):`<tr><td colspan="8" class="empty">${rows.length?'Tiada yang sepadan.':'Belum ada akaun.'}</td></tr>`}
+  `<td data-l="Tindakan"><div class="acts">${r.menunggu_kelulusan?`<button class="mini pay" type="button" data-lulus="${esc(r.user_id)}">Sahkan</button>`:''}${(r.no_ahli||r.no_ejen)?`<button class="mini lt" type="button" data-kad="${esc(r.user_id)}">Kad</button>`:''}${r.adalah_admin?'':`<button class="mini lt" type="button" data-betul="${esc(r.user_id)}">Betulkan</button>${r.no_ahli&&!r.menunggu_kelulusan?`<button class="mini lt" type="button" data-tukar="${esc(r.user_id)}">Tukar jadi ejen</button>`:''}`}${r.adalah_admin?'<span class="tag">Admin</span>':`<button class="mini" type="button" data-buang="${esc(r.user_id)}">${r.menunggu_kelulusan?'Tolak':'Buang keahlian'}</button>`}</div><small class="hs"></small></td></tr>`}).join(''):`<tr><td colspan="8" class="empty">${rows.length?'Tiada yang sepadan.':'Belum ada akaun.'}</td></tr>`}
 $('#lQ').oninput=adDraw;$('#lOn').onchange=adDraw;$('#lRef').onclick=()=>adLoad();
 /* child limit per account: 3 (default), 4 or 5 */
 $('#lBody').addEventListener('change',async e=>{const sel=e.target.closest('select[data-had]');if(!sel)return;
@@ -2595,6 +2778,8 @@ const bgKeyOf=r=>r.nama_pengguna||String(r.email||'').toLowerCase();
 function bgClose(){$('#bgMdl').hidden=true;bgRow=null}
 $('#lBody').addEventListener('click',async e=>{const kb=e.target.closest('button[data-kad]');
  if(kb){const r=adRows.find(x=>String(x.user_id)===kb.dataset.kad);if(!r)return;lastCard=kadDari(r,!!r.no_ejen);await showAdCard();return}
+ const eb=e.target.closest('button[data-betul],button[data-tukar]');
+ if(eb){const r=adRows.find(x=>String(x.user_id)===(eb.dataset.betul||eb.dataset.tukar));if(r)eb.dataset.betul?bukaBetul(r):bukaTukar(r);return}
  const lb=e.target.closest('button[data-lulus]');
  if(lb){const r=adRows.find(x=>String(x.user_id)===lb.dataset.lulus);if(!r)return;const st=lb.closest('td').querySelector('.hs'),who=r.nama||r.email;
   lb.disabled=true;st.className='hs';st.textContent='Sedang meluluskan…';
@@ -2625,6 +2810,7 @@ $('#adReg').onsubmit=async e=>{e.preventDefault();const m=$('#rMsg');m.className
  const body={nama:$('#rNama').value.trim(),email:$('#rEmail').value.trim().toLowerCase(),kata_laluan:$('#rPass').value,akses_penuh:true,telefon:$('#rTel').value.trim()};
  if(!okEmel(body.email)){m.textContent='Masukkan e-mel yang sah, contohnya nama@gmail.com.';return}
  if(body.kata_laluan.length<8){m.textContent='Kata laluan mesti sekurang-kurangnya 8 aksara.';return}
+ const em=await semakDaftar($('#adm'),{nama:body.nama,email:body.email,telefon:body.telefon,nota:'Kalau orang ini mahu menjadi ejen, tekan "Ubah semula" dan guna borang "Daftar ejen baharu".'});if(!em)return;$('#rEmail').value=body.email=em;
  m.textContent='Sedang mendaftar…';$('#rGo').disabled=true;
  const {data,error}=await adSb.functions.invoke('daftar-ahli',{body});$('#rGo').disabled=false;
  if(error){m.textContent=await fnErr(error);return}
@@ -2721,7 +2907,7 @@ function adDrawEjen(){const rows=ejAdRows;
   `<td data-l="No. ejen"><b class="nilai">${esc(noEjen(r.no_ejen))}</b><small>Sejak ${esc(tkh(r.didaftar))}</small></td>`+
   `<td data-l="Ahli didaftar">${esc(+r.bil_ahli||0)} ahli${+r.bil_menunggu?`<small>${esc(+r.bil_menunggu)} menunggu pengesahan</small>`:''}</td>`+
   `<td data-l="Kredit"><b class="nilai">${esc(+r.kredit||0)} kredit</b>${+r.kredit_menunggu?`<small>${esc(+r.kredit_menunggu)} kredit sedang diminta</small>`:''}</td>`+
-  `<td data-l="Tindakan"><div class="acts">${feeBlm?`<button class="mini pay" type="button" data-fee="${id}">Tandakan fee diterima</button>`:''}<button class="mini lt" type="button" data-aktif="${id}" data-on="${r.aktif?0:1}">${r.aktif?'Nyahaktifkan':feeBlm?'Aktifkan tanpa fee':'Aktifkan semula'}</button><button class="mini lt" type="button" data-ekad="${id}">Kad</button><button class="mini" type="button" data-ebuang="${id}">Buang ejen</button></div>`+
+  `<td data-l="Tindakan"><div class="acts">${feeBlm?`<button class="mini pay" type="button" data-fee="${id}">Tandakan fee diterima</button>`:''}<button class="mini lt" type="button" data-aktif="${id}" data-on="${r.aktif?0:1}">${r.aktif?'Nyahaktifkan':feeBlm?'Aktifkan tanpa fee':'Aktifkan semula'}</button><button class="mini lt" type="button" data-ekad="${id}">Kad</button><button class="mini lt" type="button" data-ebetul="${id}">Betulkan</button><button class="mini" type="button" data-ebuang="${id}">Buang ejen</button></div>`+
   `<details><summary>Laraskan kredit</summary><div class="krf"><input type="text" inputmode="numeric" maxlength="5" data-krin="${id}" placeholder="Contoh: 10 atau -2" aria-label="Bilangan kredit untuk ${esc(r.nama||r.email||'ejen')}"><button class="mini pay" type="button" data-kr="${id}">Simpan</button></div></details><small class="hs"></small></td></tr>`}).join('')
   :'<tr><td colspan="5" class="empty">Belum ada ejen. Daftar ejen pertama di atas.</td></tr>'}
 $('#eRef').onclick=()=>adLoadEjen();
@@ -2746,7 +2932,8 @@ $('#eRef').onclick=()=>adLoadEjen();
   tb.addEventListener('keydown',e=>{if(!kecil.matches||(e.key!=='Enter'&&e.key!==' '))return;const td=e.target.closest(sel);if(!td||e.target!==td)return;e.preventDefault();togol(td)});});
  kecil.addEventListener?.('change',()=>['lBody','eBody','kBody'].forEach(id=>{const tb=document.getElementById(id);if(tb)tanda(tb)}));}
 let bayarT=null;
-$('#eBody').addEventListener('click',async e=>{const kb=e.target.closest('button[data-ekad],button[data-ebuang]');
+$('#eBody').addEventListener('click',async e=>{const eb=e.target.closest('button[data-ebetul]');if(eb){const r=ejAdRows.find(x=>String(x.user_id)===eb.dataset.ebetul);if(r)bukaBetul(r);return}
+ const kb=e.target.closest('button[data-ekad],button[data-ebuang]');
  if(kb){const r=ejAdRows.find(x=>String(x.user_id)===(kb.dataset.ekad||kb.dataset.ebuang));if(!r)return;
   if(kb.dataset.ekad){lastCard=kadDari(r,true);await showAdCard();return}
   bukaBuang({user_id:r.user_id,email:r.email,nama:r.nama,nama_pengguna:r.nama_pengguna,no_ejen:r.no_ejen,menunggu_kelulusan:false});return}
@@ -2793,6 +2980,70 @@ function lihatSlip(host,url){const old=host.querySelector('.mdl.slipm');if(old)o
  const tutup=()=>{m.remove();if(href!==url)URL.revokeObjectURL(href)};
  m.querySelector('button').onclick=tutup;m.addEventListener('click',e=>{if(e.target===m)tutup()});host.appendChild(m);m.querySelector('button').focus()}
 
+/* ---------- Semakan sebelum daftar, betulkan akaun, tukar ahli kepada ejen ---------- */
+const EMEL_BIASA=['gmail.com','yahoo.com','yahoo.com.my','hotmail.com','outlook.com','icloud.com','live.com','ymail.com'];
+const EMEL_LAIN=['googlemail.com','rocketmail.com','yahoo.com.sg','yahoo.co.uk','yahoo.co.id','hotmail.my','hotmail.co.uk','outlook.my','live.com.my','mail.com','email.com','gmx.com','me.com','mac.com','msn.com','aol.com','proton.me','protonmail.com'];
+/* edit distance; two swapped letters count as one mistake */
+function jarak(a,b){const D=[];for(let i=0;i<=a.length;i++){D[i]=[i];for(let j=1;j<=b.length;j++){if(!i){D[0][j]=j;continue}
+ D[i][j]=Math.min(D[i-1][j]+1,D[i][j-1]+1,D[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])D[i][j]=Math.min(D[i][j],D[i-2][j-2]+1)}}return D[a.length][b.length]}
+/* likely typing mistake in the part after @: the corrected address, or '' */
+function cadangEmel(v){v=String(v||'').trim().toLowerCase();const i=v.lastIndexOf('@');if(i<1)return '';const d=v.slice(i+1);
+ if(EMEL_BIASA.includes(d)||EMEL_LAIN.includes(d))return '';
+ let best='',m=3;if(d==='gmail.com.my')best='gmail.com';
+ else EMEL_BIASA.forEach(t=>{const n=jarak(d,t);if(n<m&&n<=(t.length<9?1:2)){m=n;best=t}});
+ if(!best){const e=d.replace(/\.(con|cmo|ocm|comm|coom|cpm|xom|vom|cim|cok)$/,'.com');if(e!==d)best=e}
+ return best?v.slice(0,i+1)+best:''}
+/* small window; onTutup runs when it is dismissed (Escape, or a tap outside) */
+function tetingkap(host,label,html,onTutup){const old=host.querySelector('.mdl.semak');if(old)old.remove();
+ const m=document.createElement('div');m.className='mdl semak';m.innerHTML=`<div class="cd mbox" role="dialog" aria-modal="true" aria-label="${esc(label)}" tabindex="-1" style="outline:none">${html}</div>`;
+ m.addEventListener('click',e=>{if(e.target===m)onTutup()});m.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();onTutup()}});
+ host.appendChild(m);m.firstElementChild.focus();return m}
+const ralatEmel=em=>cadangEmel(em)?`<p class="warn">E-mel ini nampak macam tersalah eja. Adakah maksud anda <b>${esc(cadangEmel(em))}</b>?<br><button class="lk" type="button" data-cadang>Guna ${esc(cadangEmel(em))}</button></p>`:'';
+/* resolves to the confirmed email, or null to go back to the form */
+function semakDaftar(host,d){return new Promise(ok=>{let em=d.email,m=null;const siap=v=>{if(m)m.remove();ok(v)};
+ const lukis=()=>{m=tetingkap(host,'Semak sebelum daftar',`<h2>Semak sebelum daftar</h2><div class="byr"><span>Daftar sebagai</span><b>${d.ejen?'Ejen':'Ahli'}</b><span>Nama</span><b>${esc(d.nama)}</b><span>E-mel</span><b>${esc(em)}</b><span>No. telefon</span><b>${esc(d.telefon||'Tiada')}</b></div>${ralatEmel(em)}${d.nota?`<p class="note">${esc(d.nota)}</p>`:''}<div class="tools"><button class="sec" type="button" data-tidak>Ubah semula</button><button class="pri" type="button" data-ya>Ya, betul. Daftar</button></div>`,()=>siap(null));
+  m.querySelector('[data-tidak]').onclick=()=>siap(null);m.querySelector('[data-ya]').onclick=()=>siap(em);
+  const c=m.querySelector('[data-cadang]');if(c)c.onclick=()=>{em=cadangEmel(em);lukis()}};
+ lukis()})}
+/* admin: correct the name, email or phone of an account; password, children and stars stay as they are */
+function bukaBetul(r){const rekod=!!(r.no_ahli||r.no_ejen),lama=String(r.email||'').toLowerCase();let sibuk=false,m=null;const tutup=()=>{if(!sibuk)m.remove()};
+ m=tetingkap($('#adm'),'Betulkan butiran',`<h2>Betulkan butiran</h2><p class="note">${esc(r.no_ejen?'Ejen '+noEjen(r.no_ejen):r.no_ahli?'Ahli '+noAhli(r.no_ahli):'Ibu bapa (e-mel)')}. Kata laluan, nama anak dan bintang tidak berubah.</p><form autocomplete="off" style="display:grid;gap:12px">`+
+  (rekod?`<label>Nama (dicetak pada kad)<input data-nama type="text" maxlength="40" required value="${esc(r.nama||'')}"></label>`:'')+
+  (r.nama_pengguna?`<p class="note">Akaun ini log masuk dengan nama pengguna <b>${esc(r.nama_pengguna)}</b>, jadi e-melnya tidak boleh ditukar.</p>`:`<label>E-mel<input data-emel type="email" maxlength="254" autocapitalize="none" autocorrect="off" spellcheck="false" required value="${esc(lama)}"></label><div data-hint></div>`)+
+  (rekod?`<label>No. telefon (pilihan)<input data-tel type="tel" maxlength="20" value="${esc(r.telefon||'')}"></label>`:'')+
+  `<div class="tools"><button class="sec" type="button" data-tidak>Batal</button><button class="pri" type="submit">Simpan pembetulan</button></div><p class="msg"></p></form>`,()=>tutup());
+ const q=s=>m.querySelector(s),iN=q('[data-nama]'),iE=q('[data-emel]'),iT=q('[data-tel]'),msg=q('.msg'),go=q('[type=submit]');
+ const hint=()=>{const v=iE.value.trim().toLowerCase(),tukar=v!==lama;q('[data-hint]').innerHTML=ralatEmel(v)+(tukar?'<p class="note">Selepas disimpan, pemilik akaun log masuk dengan e-mel baharu ini dan kata laluan yang sama.</p>':'');
+  const c=q('[data-cadang]');if(c)c.onclick=()=>{iE.value=cadangEmel(iE.value);hint()}};
+ if(iE){iE.oninput=hint;hint()}q('[data-tidak]').onclick=tutup;(iN||iE).focus();
+ q('form').onsubmit=async e=>{e.preventDefault();if(sibuk)return;msg.className='msg';
+  const body={tindakan:'betulkan',user_id:r.user_id,nama:iN?iN.value.trim().replace(/\s+/g,' '):'',email:iE?iE.value.trim().toLowerCase():'',telefon:iT?iT.value.trim():''};
+  if(iN&&!body.nama){msg.textContent='Masukkan nama.';return}
+  if(iE&&!okEmel(body.email)){msg.textContent='Masukkan e-mel yang sah, contohnya nama@gmail.com.';return}
+  if((!iN||body.nama===(r.nama||''))&&(!iE||body.email===lama)&&(!iT||body.telefon===(r.telefon||''))){msg.textContent='Tiada perubahan untuk disimpan.';return}
+  sibuk=true;go.disabled=true;msg.textContent='Sedang simpan…';
+  const {data,error}=await adSb.functions.invoke('daftar-ahli',{body});sibuk=false;go.disabled=false;
+  if(error){msg.textContent=await fnErr(error);return}
+  m.remove();await Promise.all([adLoad(),adLoadEjen()]);adLoadKredit();
+  const id=String(data.user_id),b=(data.no_ejen?ejAdRows:adRows).find(x=>String(x.user_id)===id),t='Butiran '+(data.nama||data.email)+' telah dibetulkan.'+(data.amaran?' '+data.amaran:'');
+  (data.no_ejen?$('#eTime'):$('#lTime')).textContent=t;
+  if(b&&rekod){lastCard=kadDari(b,!!data.no_ejen);await showAdCard();$('#cMsg').className=data.amaran?'msg':'msg ok';$('#cMsg').textContent=t+' Ini kad yang baharu.'}}}
+/* admin: a member registered by mistake becomes an agent, with the same sign-in */
+function bukaTukar(r){let sibuk=false,m=null;const tutup=()=>{if(!sibuk)m.remove()},anak=+r.bil_anak||0;
+ m=tetingkap($('#adm'),'Tukar jadi ejen',`<h2>Tukar jadi ejen?</h2><p class="who"><b>${esc(r.nama||r.email)}</b><br><small>${esc(r.nama_pengguna||r.email||'')} · ${esc(noAhli(r.no_ahli))}</small></p><ul class="note"><li>Dia log masuk di halaman ejen dengan ${r.nama_pengguna?'nama pengguna':'e-mel'} dan kata laluan yang sama.</li><li>Nombor ahli ${esc(noAhli(r.no_ahli))} diganti dengan nombor ejen baharu.</li>${anak?`<li>${anak} nama anak dan bintangnya kekal.</li>`:''}<li>Kredit bermula dengan 0. Tambah dalam "Laraskan kredit" di senarai ejen.</li><li>Akaun ini tidak boleh ditukar semula kepada ahli di sini.</li></ul>`+
+  (r.no_ejen_pendaftar?`<p class="warn">Ahli ini didaftarkan oleh ejen ${esc(noEjen(r.no_ejen_pendaftar))}. Jika 1 kredit ejen itu sudah digunakan, kredit itu tidak dipulangkan secara automatik.</p>`:'')+
+  `<form autocomplete="off" style="display:grid;gap:12px"><label>Fee pengurusan ejen (RM, pilihan)<input data-fee type="text" maxlength="10" inputmode="decimal" placeholder="Tiada fee"></label><div data-kotak hidden><label class="ck"><input data-terima type="checkbox"><span></span></label><p class="note">Jika belum diterima, akaun ejen tidak aktif sehingga anda tandakan fee sudah diterima dalam senarai ejen.</p></div><div class="tools"><button class="sec" type="button" data-tidak>Batal</button><button class="pri" type="submit">Tukar jadi ejen</button></div><p class="msg"></p></form>`,()=>tutup());
+ const q=s=>m.querySelector(s),iF=q('[data-fee]'),msg=q('.msg'),go=q('[type=submit]');
+ iF.oninput=()=>{const f=nomRM(iF.value);q('[data-kotak]').hidden=!(f>0);q('[data-kotak] span').textContent='Fee pengurusan '+rm(f>0?f:0)+' sudah diterima'};
+ q('[data-tidak]').onclick=tutup;
+ q('form').onsubmit=async e=>{e.preventDefault();if(sibuk)return;const f=nomRM(iF.value);msg.className='msg';
+  if(Number.isNaN(f)||f>100000){msg.textContent='Masukkan fee pengurusan yang sah, contohnya 50 atau 50.00, atau kosongkan jika tiada fee.';return}
+  sibuk=true;go.disabled=true;msg.textContent='Sedang menukar…';
+  const {data,error}=await adSb.functions.invoke('daftar-ahli',{body:{tindakan:'tukar_ejen',user_id:r.user_id,fee:f>0?f:null,fee_diterima:f>0&&q('[data-terima]').checked}});sibuk=false;go.disabled=false;
+  if(error){msg.textContent=await fnErr(error);return}
+  m.remove();await Promise.all([adLoad(),adLoadEjen()]);lastCard=kadDari(data,true);await showAdCard();
+  const t=data.nama+' kini ejen '+noEjen(data.no_ejen)+'.';$('#lTime').textContent=t;$('#cMsg').className='msg ok';$('#cMsg').textContent=t+(data.aktif===false?' Akaun ejen ini tidak aktif sehingga anda tandakan fee sudah diterima dalam senarai ejen.':' Tambah kreditnya dalam senarai ejen.')}}
+
 /* ---------- Admin: permintaan kredit ---------- */
 let krAdRows=[],krAdLast=null,krT=null;
 const krStatus=r=>r.status==='disahkan'?(r.oleh_admin?(r.bil>0?'Ditambah oleh admin':'Ditolak oleh admin'):'Disahkan')+(r.diproses_pada?', '+tkh(r.diproses_pada):''):r.status==='dibatalkan'?'Dibatalkan'+(r.diproses_pada?', '+tkh(r.diproses_pada):''):'Menunggu bayaran disahkan';
@@ -2829,6 +3080,7 @@ $('#eReg').onsubmit=async e=>{e.preventDefault();const m=$('#eMsg');m.className=
  if(!(body.fee>0))body.fee=null;
  if(!okEmel(body.email)){m.textContent='Masukkan e-mel yang sah, contohnya nama@gmail.com.';return}
  if(body.kata_laluan.length<8){m.textContent='Kata laluan mesti sekurang-kurangnya 8 aksara.';return}
+ const em=await semakDaftar($('#adm'),{ejen:true,nama:body.nama,email:body.email,telefon:body.telefon,nota:body.fee?'Fee pengurusan '+rm(body.fee)+': '+(body.fee_diterima?'sudah diterima.':'belum diterima, jadi akaun ejen belum aktif.'):'Tiada fee pengurusan.'});if(!em)return;$('#eEmail').value=body.email=em;
  m.textContent='Sedang mendaftar…';$('#eGo').disabled=true;
  const {data,error}=await adSb.functions.invoke('daftar-ahli',{body});$('#eGo').disabled=false;
  if(error){m.textContent=await fnErr(error);return}
@@ -2952,6 +3204,7 @@ $('#kReg').onsubmit=async e=>{e.preventDefault();const m=$('#kRmsg');m.className
  const body={tindakan:'daftar',nama:$('#kNama').value.trim(),email:$('#kEmail').value.trim().toLowerCase(),kata_laluan:$('#kPass').value,telefon:$('#kTel').value.trim()};
  if(!okEmel(body.email)){m.textContent='Masukkan e-mel yang sah, contohnya nama@gmail.com.';return}
  if(body.kata_laluan.length<8){m.textContent='Kata laluan mesti sekurang-kurangnya 8 aksara.';return}
+ const em=await semakDaftar($('#ejn'),{nama:body.nama,email:body.email,telefon:body.telefon,nota:ejMe&&+ejMe.kredit>0?'1 kredit akan digunakan. Semak betul-betul: hanya Planet Poton boleh membetulkan butiran selepas ini.':'Semak betul-betul: hanya Planet Poton boleh membetulkan butiran selepas ini.'});if(!em)return;$('#kEmail').value=body.email=em;
  m.textContent='Sedang mendaftar…';$('#kGo').disabled=true;
  const {data,error}=await ejSb.functions.invoke('daftar-ahli',{body});$('#kGo').disabled=false;
  if(error){m.textContent=await fnErr(error);return}
