@@ -144,7 +144,7 @@ h1 span{color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}
  </form>
  <div class="card">
   <button class="ghost" id="guest">Try Stage 1 free</button>
-  <a class="buy buylink" href="#" target="_blank" rel="noopener">Get Planet Poton · RM39</a>
+  <a class="buy buylink" href="#" target="_blank" rel="noopener">Get Planet Poton · RM40</a>
   <p class="small">One payment, lifetime access, up to 3 children.</p>
  </div>
  <div class="stafl"><button class="link" type="button" id="admLink" style="font-size:14px;opacity:.55;min-height:36px">Admin</button><button class="link" type="button" id="ejnLink" style="font-size:14px;opacity:.55;min-height:36px">Agent</button></div>
@@ -812,7 +812,7 @@ input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:d
   <span class="pw sm" style="margin:0 auto" data-pose="point"></span>
   <h2 id="payh">Unlock all of Planet Poton!</h2>
   <p id="paytxt" style="margin:0">Help Poton bring every colour back to Rainbow Land.</p>
-  <a class="buy buylink" href="#" target="_blank" rel="noopener">Get Planet Poton · RM39</a>
+  <a class="buy buylink" href="#" target="_blank" rel="noopener">Get Planet Poton · RM40</a>
   <p class="small">One payment, lifetime access, up to 3 children.</p>
   <button class="link" id="paysign">I already bought it · Sign in</button>
   <button class="ghost" id="payclose">Not now</button>
@@ -1199,7 +1199,7 @@ pencil:'pensel',friend:'kawan',bubble:'buih',box:'kotak',Remove:'Buang',
 MORE:'LEBIH',FEWER:'KURANG',LONGER:'LEBIH PANJANG',LONGEST:'PALING PANJANG',SHORTER:'LEBIH PENDEK',SHORTEST:'PALING PENDEK',Big:'Besar',Small:'Kecil',
 /* title, sign in, players */
 'Learning games with Poton, the friendly alien genius. Numbers, letters, colours, shapes and more!':'Permainan belajar bersama Poton, alien genius yang peramah. Nombor, huruf, warna, bentuk dan banyak lagi!',
-'Play!':'Main!','Ages 2 to 6':'Umur 2 hingga 6','Parent sign in':'Log masuk ibu bapa',Email:'E-mel',Password:'Kata laluan','Remember me':'Ingat saya','Sign in':'Log masuk','Forgot password?':'Lupa kata laluan?','Try Stage 1 free':'Cuba Peringkat 1 percuma','Get Planet Poton · RM39':'Dapatkan Planet Poton · RM39','One payment, lifetime access, up to 3 children.':'Bayar sekali, akses seumur hidup, sehingga 3 orang anak.',
+'Play!':'Main!','Ages 2 to 6':'Umur 2 hingga 6','Parent sign in':'Log masuk ibu bapa',Email:'E-mel',Password:'Kata laluan','Remember me':'Ingat saya','Sign in':'Log masuk','Forgot password?':'Lupa kata laluan?','Try Stage 1 free':'Cuba Peringkat 1 percuma','Get Planet Poton · RM40':'Dapatkan Planet Poton · RM40','One payment, lifetime access, up to 3 children.':'Bayar sekali, akses seumur hidup, sehingga 3 orang anak.',
 'Demo mode: any email and password works. Nothing is sent or charged.':'Mod demo: mana-mana e-mel dan kata laluan boleh guna. Tiada apa dihantar atau dicaj.',
 'Create your password':'Cipta kata laluan anda',"You'll use your email and this password to sign in on any device.":'Anda akan guna e-mel dan kata laluan ini untuk log masuk di mana-mana peranti.','New password':'Kata laluan baharu',Save:'Simpan',
 "Who's playing?":'Siapa yang mahu bermain?',Manage:'Urus',Done:'Siap','Parent corner':'Sudut ibu bapa',"Poton's voice":'Suara Poton','Voice and sound effects':'Suara dan kesan bunyi',Music:'Muzik','Sound effects':'Kesan bunyi',Sound:'Bunyi',Voice:'Suara',Effects:'Kesan',On:'Hidup',Off:'Mati','Sound settings':'Tetapan bunyi','These settings are saved on this device.':'Tetapan ini disimpan pada peranti ini.','Sign out':'Log keluar',Agent:'Ejen','New player':'Pemain baru',"Child's first name or nickname":'Nama pertama atau nama panggilan anak','Pick a colour':'Pilih warna',Age:'Umur',Add:'Tambah',Cancel:'Batal','Only a first name or nickname is saved.':'Hanya nama pertama atau nama panggilan disimpan.',
@@ -2447,7 +2447,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&hadirT)ha
 const demoKids=()=>{const d=ljson('pnq-demo',{});return Array.isArray(d.kids)?d.kids:[]};
 function demoClient(role){const SK=role==='ejen'?'pnq-demo-ejen-sesi':'pnq-demo-admin';let s=null;try{s=JSON.parse(sessionStorage.getItem(SK))}catch(e){}
  const r2=v=>Math.round((+v||0)*100)/100,now=()=>new Date().toISOString();
- const ejList=()=>ljson('pnq-demo-ejen',[]),jual=()=>ljson('pnq-demo-jualan',[]),tet=()=>Object.assign({harga_ahli:39,komisen_peratus:50,fee_ejen:null},ljson('pnq-demo-tetapan',{}));
+ const ejList=()=>ljson('pnq-demo-ejen',[]),jual=()=>ljson('pnq-demo-jualan',[]),tet=()=>Object.assign({harga_ahli:25,komisen_peratus:50,fee_ejen:null},ljson('pnq-demo-tetapan',{}));
  const ejOf=em=>ejList().find(e=>e.email===em),myEj=()=>s&&ejOf(s.user.email);
  const lulus=j=>j.diluluskan_pada!==null,adaAhli=id=>ljson('pnq-demo-ahli',[]).some(a=>a.email===id);
  const krList=()=>ljson('pnq-demo-kredit',[]);
