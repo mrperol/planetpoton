@@ -249,7 +249,7 @@ em{font-style:normal;color:#ffffff;-webkit-text-stroke:3px var(--ink);paint-orde
 <section id="hub" class="scr panel" style="justify-content:flex-start">
  <div class="top"><button class="chip" id="hwho">‹ Planet</button><button class="langb" type="button" aria-label="Language / Bahasa" data-notr><span data-l="en">EN</span><span data-l="ms">BM</span></button><div class="sndg " role="group" aria-label="Sound settings"><button class="sbtn" type="button" data-s="voice" aria-label="Voice and sound effects" aria-pressed="true"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.2h3.6l4.6-3.9v13.4l-4.6-3.9H3.5z" fill="#ffd23f" stroke="#2b2140" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="#2b2140" stroke-width="1.8" stroke-linecap="round"/></svg></span></button><button class="sbtn" type="button" data-s="music" aria-label="Music" aria-pressed="true"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6.2l10-2.4v11.4" fill="none" stroke="#2b2140" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="6.6" cy="17.6" rx="2.9" ry="2.3" fill="#ff5fa8" stroke="#2b2140" stroke-width="1.6"/><ellipse cx="16.6" cy="15.3" rx="2.9" ry="2.3" fill="#ff5fa8" stroke="#2b2140" stroke-width="1.6"/></svg></span></button></div><h1 id="hubname">Planet Poton</h1></div>
  <div id="planetv">
-  <p id="htip" aria-live="polite">Where shall we go?</p>
+  <p id="htip" aria-live="polite">Tap the sign for your age!</p>
   <div id="planet"><div id="part"></div><div id="zones"></div><span class="pw hubp ppot r" id="ppot" data-pose="wave"></span></div>
  </div>
  <div id="zonev" class="gone">
@@ -448,6 +448,10 @@ em{font-style:normal;color:#ffffff;-webkit-text-stroke:3px var(--ink);paint-orde
  <div class="bar"><button class="chip" id="mbback">‹ Mountain</button><div class="ptitle"><h2>Bridge Builder</h2></div></div>
  <div id="mbtr"></div>
 </section>
+<section id="mmp" class="scr">
+ <div class="bar"><button class="chip" id="mmback">‹ Mountain</button><div class="ptitle"><h2>Money Master</h2></div></div>
+ <div id="mmtr"></div>
+</section>
 <section id="done" class="scr">
  <span class="pw hero2" data-pose="thumbs"></span>
  <div class="bigstars" id="dstars"></div>
@@ -639,9 +643,9 @@ em{font-style:normal;color:#ffffff;-webkit-text-stroke:3px var(--ink);paint-orde
 #map .node.lock .pl{filter:grayscale(1)}
 #map .pl .pn{position:absolute;right:-6px;bottom:-4px;min-width:32px;height:32px;padding:0 5px;border-radius:16px;background:#fff;border:3px solid var(--ink);display:grid;place-items:center;font-size:17px;font-style:normal;font-weight:800;line-height:1;color:var(--ink);-webkit-text-stroke:0}
 /* Mountain: Bridge Builder (Year 4 to 6) */
-#mbp{align-items:center;gap:12px;padding-bottom:18px;overflow-y:auto}
-#mbp .bar{width:100%}
-#mbtr{display:flex;flex-direction:column;gap:14px;width:min(100% - 28px,460px);margin:2px auto 0}
+#mbp,#mmp{align-items:center;gap:12px;padding-bottom:18px;overflow-y:auto}
+#mbp .bar,#mmp .bar{width:100%}
+#mbtr,#mmtr{display:flex;flex-direction:column;gap:14px;width:min(100% - 28px,460px);margin:2px auto 0}
 .mbt{position:relative;border:3px solid var(--ink);border-radius:24px;padding:10px 12px 12px;background:var(--tc);box-shadow:0 6px 0 #2b214033;overflow:hidden}
 .mbt>svg{position:absolute;right:0;bottom:0;width:62%;height:100%;opacity:.55;pointer-events:none}
 .mbt h3{position:relative;margin:0;font-size:22px;line-height:1.15}.mbt p{position:relative;margin:0 0 8px;font-weight:700;font-size:15px}
@@ -682,10 +686,50 @@ em{font-style:normal;color:#ffffff;-webkit-text-stroke:3px var(--ink);paint-orde
 .mbp.used{background:#ffffff70;border-style:dashed;box-shadow:none;color:#2b214078}
 .mbctl{display:flex;gap:12px;align-items:center;justify-content:center}.mbctl .big{font-size:23px;padding:7px 38px}.mbctl .ghost{margin:0}
 .mbctl .big:disabled{opacity:.45}
-#hub.inzone .gcards:not(.tall) .gcard[data-g^=mb]{flex:0 1 auto}
-#hub.inzone .gcards:not(.tall) .gcard[data-g^=mb] .gi{width:clamp(130px,calc(var(--ah) - 520px),200px)}
+#hub.inzone .gcards:not(.tall) .gcard:is([data-g=mb],[data-g=mm]){flex:0 1 auto}
+#hub.inzone .gcards:not(.tall) .gcard:is([data-g=mb],[data-g=mm]) .gi{width:clamp(120px,calc(var(--ah) - 560px),170px)}
 @media (max-height:700px){#stage.mbst+#pbub{min-height:76px;padding-bottom:6px}#stage.mbst{gap:6px}.mbeq{min-height:38px;font-size:20px}.mbsign{font-size:20px}}
 @media (prefers-reduced-motion:reduce){.mbk,.mbn.cur,.mbpot .pw{animation:none!important}}
+/* Mountain: Money Master (Year 4 to 6) */
+.mms{position:relative;flex:none;width:min(100%,480px);border:3px solid var(--ink);border-radius:24px;overflow:hidden;background:linear-gradient(var(--wc) 0 78%,#e2b074 78%);display:flex;align-items:flex-end;gap:4px;padding:34px 10px 10px 6px;min-height:clamp(150px,calc(var(--ah) - 590px),230px)}
+.mmaw{position:absolute;left:0;top:0;width:100%;height:26px;background:repeating-linear-gradient(90deg,var(--ac) 0 26px,#fff 26px 52px);border-bottom:3px solid var(--ink);border-radius:0 0 12px 12px}
+#stage .mmpot{flex:none}#stage .mmpot .pw{height:clamp(84px,calc(var(--ah) - 690px),130px)}
+.mmsh{flex:1;min-width:0;display:flex;justify-content:center;align-items:flex-end;gap:6px}
+.mmi{flex:1 1 0;min-width:0;max-width:118px;display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center}
+#stage .mmi em{font-style:normal;font-size:13px;font-weight:700;line-height:1.1;color:var(--ink);-webkit-text-stroke:0;background:#fff;border-radius:8px;padding:2px 7px;margin-bottom:3px}
+.mmp{position:relative;width:min(100%,74px);aspect-ratio:1;display:block}.mmp>svg,.mmp>img{width:100%;height:100%;object-fit:contain;display:block}
+.mmx,.mmoff{position:absolute;border:2.5px solid var(--ink);border-radius:12px;font-size:16px;font-weight:800;line-height:1.15;padding:0 6px;background:#fff}
+.mmx{right:-6px;bottom:-2px}.mmoff{left:-6px;top:-4px;background:#ff4f6d;color:#fff}
+.mmnm{font-size:13px;font-weight:700;line-height:1.05}
+.mmtag{background:#fffbe0;border:2.5px solid var(--ink);border-radius:9px;padding:0 7px;font-size:16px;font-weight:800;line-height:1.35;white-space:nowrap}
+.mmar{align-self:center;font-size:28px;font-weight:800}
+.mmbk{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.mmbk>img,.mmbk>svg{width:88px;height:88px;object-fit:contain}
+.mmbk b{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:1px 14px;font-size:24px;font-weight:800;line-height:1.3}
+.mmq,.mmhow,.mmbox,.mmtray,.mmopt,.mmgrid,#stage .mbctl,#mmeq{flex:none}
+.mms.sm{min-height:0;padding-top:27px;padding-bottom:5px}.mms.sm .mmaw{height:18px}#stage .mms.sm .mmpot .pw{height:72px}.mms.sm .mmp{width:min(100%,52px)}.mms.sm .mmbk>img,.mms.sm .mmbk>svg{width:58px;height:58px}
+#mmtr .mbt>svg{width:42%;opacity:.42}
+.mmq{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 9px;font-size:19px;font-weight:800;line-height:1.2}
+.mmhow{background:#fffbe0;border:2.5px solid var(--ink);border-radius:14px;padding:3px 14px;font-size:16px;font-weight:800;line-height:1.24;text-align:center;max-width:100%}.mmhow[hidden]{display:none}.mmhow.ok{background:#e2ffd0}
+.mmn{display:grid;place-items:center;width:54px;height:31px;border:2.5px solid var(--ink);border-radius:6px;background:radial-gradient(circle at 50% 50%,#ffffffb0 0 11px,transparent 12px),var(--nc);font-size:15px;line-height:1}
+.mmn b,.mmc b{font-weight:800}
+.mmc{display:flex;flex-direction:column;align-items:center;justify-content:center;width:38px;height:38px;border:2.5px solid var(--ink);border-radius:50%;background:#ffd24d;box-shadow:inset 0 0 0 2.5px #fff7;font-size:15px;line-height:.95}.mmc.sv{background:#d5dae3}.mmc i{font-style:normal;font-size:10px;font-weight:700}
+.mmbox{display:flex;align-items:center;gap:8px;width:min(100%,460px);min-height:58px;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:5px 10px}
+.mmbox.ok{background:#e2ffd0}.mmbox strong{font-size:22px;font-weight:800;white-space:nowrap}.mmpl{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.mmbox .q{color:#2b2140a8;font-weight:700;font-size:16px}
+.mmk{position:relative;border:0;background:none;padding:2px;min-height:40px;display:flex;align-items:center;gap:2px;color:var(--ink)}.mmk>b{font-size:15px;font-weight:800}
+.mmbox .mmn{width:44px;height:27px;font-size:13px}.mmbox .mmc{width:32px;height:32px;font-size:13px}.mmbox .mmc i{font-size:9px}.mms.sm~.mmbox{min-height:46px;padding:2px 10px}.mms.sm~.mmbox .mmk{min-height:34px;padding:0}.mms.sm~.mmtray .mmd{min-height:44px}
+.mmtray{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:7px;width:min(100%,460px)}
+.mmd{background:#ffffffc9;border:2.5px solid var(--ink);border-radius:15px;min-height:50px;padding:3px 0;display:grid;place-items:center;color:var(--ink);box-shadow:0 4px 0 #2b214033}
+.mmd:active{transform:translateY(3px);box-shadow:0 1px 0 #2b214033}
+.mmopt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(100%,460px)}
+.mmo{background:#fff;border:3px solid var(--ink);border-radius:20px;min-height:112px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--ink);box-shadow:0 5px 0 #2b214033}
+.mmo>b{font-size:28px;font-weight:800;line-height:1}.mmo .mmred{background:#ff4f6d;color:#fff;border-radius:12px;padding:4px 9px;font-size:24px}.mmo .mmtag{font-size:18px}
+.mmo.right{background:#c9f7b4}.mmo.no{opacity:.45}
+.mmgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:min(100%,460px)}
+.mmg{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:4px 8px;min-height:60px;display:flex;align-items:center;gap:8px;color:var(--ink);box-shadow:0 4px 0 #2b214033;text-align:left}
+.mmg>img,.mmg>svg{flex:none;width:46px;height:46px;object-fit:contain}.mmg span{display:flex;flex-direction:column;line-height:1.1;min-width:0}.mmg i{font-style:normal;font-size:14px;font-weight:700}.mmg b{font-size:19px;font-weight:800}
+.mmg.used{background:#d7f7ff;box-shadow:inset 0 0 0 3px #3fb8ff}.mmg.tip{background:#fff3a8}.mmg.tip.used{background:#d7f7ff}
+@media (max-height:700px){.mms{min-height:128px;padding-top:28px;padding-bottom:6px}.mmaw{height:18px}#stage .mmpot .pw{height:76px}.mmp{width:min(100%,58px)}.mmbk>img,.mmbk>svg{width:66px;height:66px}.mmbox{min-height:50px}.mmd{min-height:46px}.mmg{min-height:52px}.mmo{min-height:92px}}
 /* Forest: times tables */
 #ttp{align-items:center;gap:12px;padding-bottom:18px;overflow-y:auto}
 #ttp .bar{width:100%}
@@ -1249,25 +1293,25 @@ circle:'bulatan',square:'segi empat sama',triangle:'segi tiga',rectangle:'segi e
 cat:'kucing',goat:'kambing',cow:'lembu',duck:'itik',chicken:'ayam',sheep:'biri-biri',lion:'singa',rabbit:'arnab',
 house:'rumah',fish:'ikan',butterfly:'rama-rama',car:'kereta',rocket:'roket',turtle:'penyu',kampung:'kampung',playground:'taman permainan',fruits:'buah-buahan',towers:'menara',
 pencil:'pensel',friend:'kawan',bubble:'buih',box:'kotak',Remove:'Buang',
-MORE:'LEBIH',FEWER:'KURANG',LONGER:'LEBIH PANJANG',LONGEST:'PALING PANJANG',SHORTER:'LEBIH PENDEK',SHORTEST:'PALING PENDEK',Big:'Besar',Small:'Kecil',
+MORE:'LEBIH RAMAI',FEWER:'LEBIH SEDIKIT',LONGER:'LEBIH PANJANG',LONGEST:'PALING PANJANG',SHORTER:'LEBIH PENDEK',SHORTEST:'PALING PENDEK',Big:'Besar',Small:'Kecil',
 /* title, sign in, players */
 'Learning games with Poton, the friendly alien genius. Numbers, letters, colours, shapes and more!':'Permainan belajar bersama Poton, alien genius yang peramah. Nombor, huruf, warna, bentuk dan banyak lagi!',
 'Play!':'Main!','Ages 2 to 12':'Umur 2 hingga 12','Parent sign in':'Log masuk ibu bapa',Email:'E-mel',Password:'Kata laluan','Remember me':'Ingat saya','Sign in':'Log masuk','Forgot password?':'Lupa kata laluan?','Try Stage 1 free':'Cuba Peringkat 1 percuma','Get Planet Poton · RM40':'Dapatkan Planet Poton · RM40','One payment, lifetime access, up to 3 children.':'Bayar sekali, akses seumur hidup, sehingga 3 orang anak.',
 'Demo mode: any email and password works. Nothing is sent or charged.':'Mod demo: mana-mana e-mel dan kata laluan boleh guna. Tiada apa dihantar atau dicaj.',
 'Create your password':'Cipta kata laluan anda',"You'll use your email and this password to sign in on any device.":'Anda akan guna e-mel dan kata laluan ini untuk log masuk di mana-mana peranti.','New password':'Kata laluan baharu',Save:'Simpan',
-"Who's playing?":'Siapa yang mahu bermain?',Manage:'Urus',Done:'Siap','Parent corner':'Sudut ibu bapa',"Poton's voice":'Suara Poton','Voice and sound effects':'Suara dan kesan bunyi',Music:'Muzik','Sound effects':'Kesan bunyi',Sound:'Bunyi',Voice:'Suara',Effects:'Kesan',On:'Hidup',Off:'Mati','Sound settings':'Tetapan bunyi','These settings are saved on this device.':'Tetapan ini disimpan pada peranti ini.','Sign out':'Log keluar',Agent:'Ejen','New player':'Pemain baru',"Child's first name or nickname":'Nama pertama atau nama panggilan anak','Pick a colour':'Pilih warna',Age:'Umur',Add:'Tambah',Cancel:'Batal','Only a first name or nickname is saved.':'Hanya nama pertama atau nama panggilan disimpan.',
+"Who's playing?":'Siapa yang mahu bermain?',Manage:'Urus',Done:'Siap','Parent corner':'Sudut ibu bapa',"Poton's voice":'Suara Poton','Voice and sound effects':'Suara dan kesan bunyi',Music:'Muzik','Sound effects':'Kesan bunyi',Sound:'Bunyi',Voice:'Suara',Effects:'Kesan',On:'Hidup',Off:'Mati','Sound settings':'Tetapan bunyi','These settings are saved on this device.':'Tetapan ini disimpan pada peranti ini.','Sign out':'Log keluar','Tap again to sign out':'Tekan lagi untuk log keluar',Agent:'Ejen','New player':'Pemain baharu',"Child's first name or nickname":'Nama pertama atau nama panggilan anak','Pick a colour':'Pilih warna',Age:'Umur',Add:'Tambah',Cancel:'Batal','Only a first name or nickname is saved.':'Hanya nama pertama atau nama panggilan disimpan.',
 'Add child':'Tambah anak','Add your child':'Tambah anak anda','Sure?':'Pasti?','Could not remove.':'Tidak dapat buang.','Try again.':'Cuba lagi.','You can have up to 5 children.':'Anda boleh tambah sehingga 5 orang anak.','Could not add.':'Tidak dapat tambah.',
 'Signing in…':'Sedang log masuk…','Email or password is not right.':'E-mel atau kata laluan tidak betul.','Email or username':'E-mel atau nama pengguna','Username or password is not right.':'Nama pengguna atau kata laluan tidak betul.','Ask Planet Poton for a new password.':'Minta kata laluan baharu daripada Planet Poton.','Accounts with a username cannot reset by email. Ask Planet Poton for a new password.':'Akaun dengan nama pengguna tidak boleh ditetapkan semula melalui e-mel. Minta kata laluan baharu daripada Planet Poton.','Your account is waiting for confirmation from Planet Poton. Try again after it is confirmed.':'Akaun anda sedang menunggu pengesahan Planet Poton. Cuba lagi selepas akaun disahkan.','Type your email first.':'Taip e-mel anda dulu.','Could not send.':'Tidak dapat hantar.','Try again later.':'Cuba lagi nanti.','Check your email for a reset link.':'Semak e-mel anda untuk pautan tetapan semula.','Saving…':'Sedang simpan…','Could not save.':'Tidak dapat simpan.','Use at least 6 characters.':'Guna sekurang-kurangnya 6 aksara.','Use at least 8 characters.':'Guna sekurang-kurangnya 8 aksara.','Type it again':'Taip sekali lagi','The two passwords are not the same.':'Kedua-dua kata laluan tidak sama.','Choose a new password, not the one you were given.':'Pilih kata laluan baharu, bukan kata laluan yang diberi.','Change your password':'Tukar kata laluan anda','This is your first sign in.':'Ini kali pertama anda log masuk.','Choose your own password before you play.':'Pilih kata laluan anda sendiri sebelum bermain.','Use it every time you sign in after this.':'Guna kata laluan ini setiap kali log masuk selepas ini.','Sign out':'Log keluar',
 'Unlock all of Planet Poton!':'Buka semua Planet Poton!','Help Poton bring every colour back to Rainbow Land.':'Bantu Poton bawa semua warna kembali ke Tanah Pelangi.','I already bought it · Sign in':'Saya sudah beli · Log masuk','Not now':'Bukan sekarang',
 "We couldn't find a purchase for this email yet. If you just paid, wait a minute, then sign out and sign in again.":'Kami belum jumpa pembelian untuk e-mel ini. Kalau anda baru bayar, tunggu seminit, kemudian log keluar dan log masuk semula.',
 'Every game and every level, for up to 3 children.':'Semua permainan dan semua tahap, untuk sehingga 3 orang anak.',
 /* hub */
-'Planet Poton':'Planet Poton','Where shall we go?':'Kita mahu ke mana?','Tap the shaking sign!':'Tekan papan tanda yang bergoyang!',Stickers:'Pelekat',"Poton's closet":'Almari Poton',Players:'Pemain','‹ Planet':'‹ Planet','‹ Players':'‹ Pemain','‹ Map':'‹ Peta','‹ Forest':'‹ Hutan','‹ Tables':'‹ Sifir',
+'Planet Poton':'Planet Poton','Tap the sign for your age!':'Tekan papan tanda mengikut umur!',Stickers:'Pelekat',"Poton's closet":'Almari Poton',Players:'Pemain','‹ Planet':'‹ Planet','‹ Players':'‹ Pemain','‹ Map':'‹ Peta','‹ Forest':'‹ Hutan','‹ Tables':'‹ Sifir',
 Meadow:'Padang',Village:'Kampung',Forest:'Hutan',Mountain:'Gunung','Coming soon':'Akan datang','coming soon':'akan datang','Little Explorers':'Peneroka Cilik','Big Explorers':'Peneroka Besar','Forest Explorers':'Peneroka Hutan','Number Quest':'Misi Nombor','Hear again':'Dengar lagi',
 'Rainbow Land':'Tanah Pelangi','Start over':'Mula semula','Tap again to clear':'Tekan lagi untuk padam',Next:'Seterusnya','Play again':'Main lagi',Map:'Peta',Tables:'Sifir',
 'Sticker book':'Buku pelekat','Tap a sticker to stick it on the picture. Drag it anywhere you like!':'Tekan pelekat untuk lekat atas gambar. Tarik ke mana-mana kamu suka!',Clear:'Padam','Tap again':'Tekan lagi','Finish a game to win its sticker. Get 3 stars, or play 3 times, to make it gold!':'Habiskan permainan untuk menang pelekatnya. Dapat 3 bintang, atau main 3 kali, untuk jadikan ia emas!','Gold!':'Emas!','Your stickers go here':'Pelekat kamu di sini',
 'For grown-ups':'Untuk orang dewasa',Enter:'Masuk','Not quite.':'Belum betul.',
-'Collect stars to unlock new outfits!':'Kumpul bintang untuk buka baju baru!',
+'Collect stars to unlock new outfits!':'Kumpul bintang untuk buka baju baharu!',
 'Just Poton':'Poton Biasa','Party hat':'Topi parti','Leaf crown':'Mahkota daun','Royal crown':'Mahkota diraja',Headphones:'Fon kepala','Space helmet':'Topi angkasa','Cowboy hat':'Topi koboi','Star cap':'Topi bintang','Graduation cap':'Topi graduasi',
 /* parent corner */
 'stages done':'peringkat selesai','games played':'permainan dimainkan','Strong at:':'Kuat dalam:','Practise together:':'Berlatih bersama:','Up next:':'Seterusnya:','Not played yet':'Belum dimainkan','not yet':'belum',today:'hari ini',yesterday:'semalam','Tap again to reset':'Tekan lagi untuk set semula','Add a child first, then their progress shows here.':'Tambah anak dulu, kemudian kemajuan mereka akan keluar di sini.',
@@ -1298,9 +1342,9 @@ Meadow:'Padang',Village:'Kampung',Forest:'Hutan',Mountain:'Gunung','Coming soon'
 'Correct! Genius!':'Betul! Genius!','Amazing!':'Hebat!','So smart!':'Pandainya!','Perfect!':'Sempurna!','Great job!':'Bagus!','Wonderful!':'Syabas!',
 'Hmm, try again!':'Hmm, cuba lagi!','So close! Try again.':'Hampir betul! Cuba sekali lagi.',"That's okay, count again.":'Tidak mengapa, kira semula.',
 'Oops! Try again, Poton!':'Alamak! Cuba lagi, Poton!','Rainbow splash!':'Simbah pelangi!','The cloud is happy now!':'Awan sudah gembira!','You did it! Rainbow Land is bright again!':'Kamu berjaya! Tanah Pelangi ceria semula!',
-'New sticker!':'Pelekat baru!','Gold sticker!':'Pelekat emas!','You won a prize!':'Kamu menang hadiah!',
+'New sticker!':'Pelekat baharu!','Gold sticker!':'Pelekat emas!','You won a prize!':'Kamu menang hadiah!',
 'Tap the flowers to count':'Tekan bunga untuk kira','How many flowers are there?':'Ada berapa bunga?','Start from one, then keep going.':'Mula dari satu, kemudian teruskan.',
-'Which island has more friends?':'Pulau mana yang lebih ramai kawan?','Which island has fewer friends?':'Pulau mana yang kurang kawan?','How many?':'Berapa semuanya?','How many are left?':'Berapa yang tinggal?',
+'Which island has more friends?':'Pulau mana yang lebih ramai kawan?','Which island has fewer friends?':'Pulau mana yang lebih sedikit kawan?','How many?':'Berapa semuanya?','How many are left?':'Berapa yang tinggal?',
 'What comes next on the train?':'Apa yang seterusnya atas kereta api?','Too many! Tap me to spit some out.':'Terlalu banyak! Tekan saya untuk luahkan semula.','Then tap Done.':'Kemudian tekan Siap.','Eaten:':'Dimakan:','Done!':'Siap!',
 'How many more to make ten?':'Berapa lagi untuk jadi sepuluh?','Find the pairs! Match each number with its apples.':'Cari pasangan! Padankan setiap nombor dengan epalnya.',
 'Tap the biggest one!':'Tekan yang paling besar!','Tap the smallest one!':'Tekan yang paling kecil!','Tap them from smallest to biggest.':'Tekan dari yang paling kecil ke paling besar.','Start at the yellow dot':'Mula di titik kuning',
@@ -1326,7 +1370,7 @@ Meadow:'Padang',Village:'Kampung',Forest:'Hutan',Mountain:'Gunung','Coming soon'
 'Shape Tower':'Menara Bentuk',"Let's build a tall tower!":'Jom bina menara yang tinggi!','Shapes, counting and timing':'Bentuk, mengira dan ketepatan masa','Stack blocks or cups at home and count them together.':'Susun blok atau cawan di rumah dan kira bersama-sama.','Tap to drop the shape!':'Tekan untuk jatuhkan bentuk!','Tap to drop the shape':'Tekan untuk jatuhkan bentuk','Oops, it fell! Try again.':'Alamak, terjatuh! Cuba lagi.','What a tall tower!':'Tingginya menara kamu!',"Crash! Let's build again!":'Gedebuk! Jom bina lagi!','Crash!':'Gedebuk!',Circle:'Bulatan',Square:'Segi empat sama',Rectangle:'Segi empat tepat',Hexagon:'Heksagon',Star:'Bintang',Triangle:'Segi tiga',Heart:'Hati','Animal Pop It':'Pop It Haiwan',"Let's pop the bubbles!":'Jom pecahkan buih!','Finger control and focus':'Kawalan jari dan tumpuan','Pop bubble wrap together and count each pop.':'Pecahkan plastik gelembung bersama-sama dan kira setiap letupan.','Keep going!':'Teruskan!',Hooray:'Hore',
 /* mountain: bridge builder */
 'Bridge Builder':'Bina Jambatan','Summit Explorers':'Peneroka Puncak','‹ Mountain':'‹ Gunung','‹ Trails':'‹ Laluan',Trails:'Laluan','Pine Trail':'Laluan Pokok Pain','Cloud Trail':'Laluan Awan','Summit Trail':'Laluan Puncak',
-'Year 4: fractions and decimals':'Tahun 4: pecahan dan perpuluhan','Year 5: mixed numbers':'Tahun 5: nombor bercampur','Year 6: percentages':'Tahun 6: peratus',
+'Age 10 (Year 4): fractions and decimals':'Umur 10 (Tahun 4): pecahan dan perpuluhan','Age 11 (Year 5): mixed numbers':'Umur 11 (Tahun 5): nombor bercampur','Age 12 (Year 6): percentages':'Umur 12 (Tahun 6): peratus',
 'Cross!':'Seberang!','Hint':'Petunjuk','Tap the planks':'Tekan papan','of the gap':'daripada gaung',
 'Poton must cross the gap! Pick planks that fit exactly.':'Poton perlu menyeberang gaung! Pilih papan yang muat tepat-tepat.','Pick planks that fit the gap exactly.':'Pilih papan yang muat tepat-tepat dengan gaung.',
 'The fog hides the bridge! Work it out before Poton crosses.':'Kabus menutup jambatan! Kira dulu sebelum Poton menyeberang.',
@@ -1334,9 +1378,22 @@ Meadow:'Padang',Village:'Kampung',Forest:'Hutan',Mountain:'Gunung','Coming soon'
 'Too short! Poton came back.':'Pendek sangat! Poton berpatah balik.','Too long! The planks will not lie flat.':'Panjang sangat! Papan tidak boleh rata.',
 'Now every plank uses the same measure.':'Sekarang semua papan guna ukuran yang sama.','Poton made it across!':'Poton berjaya menyeberang!','You reached the summit!':'Kamu sampai ke puncak!',
 'Adding fractions, decimals and percentages':'Menambah pecahan, perpuluhan dan peratus',
+/* mountain: money master */
+'School Canteen':'Kantin Sekolah','Night Market':'Pasar Malam',Supermarket:'Pasar Raya','‹ Shops':'‹ Kedai',Shops:'Kedai',
+'Age 10 (Year 4): totals and change':'Umur 10 (Tahun 4): jumlah dan baki','Age 11 (Year 5): quantity and best buy':'Umur 11 (Tahun 5): kuantiti dan harga berbaloi','Age 12 (Year 6): discount and profit':'Umur 12 (Tahun 6): diskaun dan untung',
+'Nasi lemak':'Nasi lemak','Curry puff':'Karipap','Syrup drink':'Air sirap',Apple:'Epal',Orange:'Oren',Pudding:'Puding','Ice cream':'Aiskrim',Satay:'Satay',Corn:'Jagung',Durian:'Durian',Pineapple:'Nanas',Fish:'Ikan',Egg:'Telur',Ball:'Bola',Hat:'Topi',Umbrella:'Payung','Wau kite':'Wau',Clock:'Jam',Mug:'Cawan','Yo-yo':'Yoyo',Xylophone:'Xilofon','School bag':'Beg sekolah',Book:'Buku',
+Paid:'Dibayar',Change:'Baki','Total to pay':'Jumlah bayaran',Profit:'Untung','Bought (all)':'Dibeli (semua)','Sold (each)':'Dijual (satu)','Best buy?':'Paling berbaloi?','Cheapest?':'Paling murah?',
+'Tap the money':'Tekan duit','Tap things to buy':'Tekan barang untuk beli','Pay!':'Bayar!','Give change!':'Beri baki!','Check!':'Semak!',
+'Poton is buying these. Pay the exact amount!':'Poton mahu beli barang ini. Bayar tepat-tepat!','You are the cashier! Give Poton the right change.':'Kamu juruwang! Beri Poton baki yang betul.',
+'There is a sale! Take off the discount, then pay.':'Ada jualan murah! Tolak diskaun, kemudian bayar.','There is a sale! Take off the discount, then give the change.':'Ada jualan murah! Tolak diskaun, kemudian beri baki.',
+'Fill the basket so it costs exactly this much!':'Isi bakul supaya jumlah harganya tepat sebanyak ini!','Which pack is the best buy? Find the price of one.':'Pek mana paling berbaloi? Cari harga untuk satu.',
+'Find the price of one first, then pay for what Poton needs.':'Cari harga satu dahulu, kemudian bayar untuk yang Poton perlukan.','Which one is the cheapest after the discount?':'Yang mana paling murah selepas diskaun?',
+'Poton runs a shop! How much profit did Poton make?':'Poton buka kedai! Berapa untung Poton?','Follow these steps.':'Ikut langkah ini.',
+'Too little! Work it out again.':'Tidak cukup! Kira sekali lagi.','Too much! Work it out again.':'Terlebih! Kira sekali lagi.','That is not the best buy. Compare again!':'Itu bukan yang paling berbaloi. Banding sekali lagi!','That is not the cheapest. Compare again!':'Itu bukan yang paling murah. Banding sekali lagi!',
+'You are a Money Master!':'Kamu memang Money Master!',
 /* forest: times tables */
 'Times Tables':'Sifir Darab',Divide:'Bahagi','Speed Run':'Lumba Laju',Skip:'Langkau','Watch again':'Lihat lagi',Practise:'Berlatih','Now you try!':'Sekarang kamu cuba!','Yes!':'Ya!','Correct!':'Betul!','Great!':'Hebat!','You got it!':'Kamu dapat!',
-'Ready?':'Sedia?','Answer as many as you can in one minute':'Jawab seberapa banyak yang boleh dalam satu minit','Answer as many as you can in one minute.':'Jawab seberapa banyak yang boleh dalam satu minit.','Ready, go!':'Sedia, mula!','Go, go, go!':'Cepat, cepat, cepat!','New best score!':'Markah terbaik baru!',"Time's up!":'Masa tamat!',
+'Ready?':'Sedia?','Answer as many as you can in one minute':'Jawab seberapa banyak yang boleh dalam satu minit','Answer as many as you can in one minute.':'Jawab seberapa banyak yang boleh dalam satu minit.','Ready, go!':'Sedia, mula!','Go, go, go!':'Cepat, cepat, cepat!','New best score!':'Markah terbaik baharu!',"Time's up!":'Masa tamat!',
 'Finish one table first, then try the Speed Run!':'Habiskan satu sifir dulu, kemudian cuba Lumba Laju!','Dividing is times tables backwards.':'Bahagi ialah sifir darab secara terbalik.',
 'There is just one moon.':'Bulan ada satu sahaja.','Cherries come in twos.':'Buah ceri datang berpasangan.','This ice cream has three scoops.':'Aiskrim ini ada tiga skop.','A lucky clover has four leaves.':'Daun semanggi bertuah ada empat helai.','A starfish has five arms.':'Tapak sulaiman ada lima lengan.','A dice has six dots.':'Dadu ada enam titik.','A rainbow has seven colours.':'Pelangi ada tujuh warna.','An octopus has eight legs.':'Sotong kurita ada lapan kaki.','This box has nine chocolates.':'Kotak ini ada sembilan coklat.','There are ten bowling pins.':'Ada sepuluh pin boling.','This caterpillar has eleven parts.':'Beluncas ini ada sebelas bahagian.','An egg box holds twelve eggs.':'Kotak telur ini memuatkan dua belas biji telur.',
 'Any number times 1 stays the same!':'Apa-apa nombor darab 1 kekal sama!','Times 2 is just doubling. Every answer is even.':'Darab 2 maksudnya gandakan. Semua jawapan nombor genap.','Count up in threes: 3, 6, 9, 12.':'Kira tiga-tiga: 3, 6, 9, 12.','Times 4 is double, then double again.':'Darab 4 ialah gandakan, kemudian gandakan lagi.','Times 5 answers always end in 5 or 0.':'Jawapan darab 5 sentiasa berakhir dengan 5 atau 0.','Times 6 is times 3, then double it.':'Darab 6 ialah darab 3, kemudian gandakan.','Remember 5, 6, 7, 8: 56 is 7 times 8!':'Ingat 5, 6, 7, 8: 56 ialah 7 darab 8!','Times 8 is double, double, then double again.':'Darab 8 ialah gandakan, gandakan, kemudian gandakan lagi.','In the 9 times table, the digits add up to 9: 18, 27, 36.':'Dalam sifir 9, digitnya kalau dicampur jadi 9: 18, 27, 36.','Times 10: just put a zero on the end!':'Darab 10: letak kosong di hujung sahaja!','Times 11 up to 9: write the number twice, like 22, 33, 44.':'Darab 11 hingga 9: tulis nombor itu dua kali, macam 22, 33, 44.','Times 12 is times 10 plus times 2: 12 × 3 is 30 + 6.':'Darab 12 ialah darab 10 tambah darab 2: 12 × 3 ialah 30 + 6.'
@@ -1351,7 +1408,7 @@ var R=[
 [/^You can have up to (\d+) child(?:ren)?\.$/,'Anda boleh tambah sehingga $1 orang anak.'],
 [/^([^.!?]+), locked$/,function(m,a){return T(a)+', berkunci'}],
 [/^(\d+) times (\d+) is (\d+)$/,'$1 darab $2 ialah $3'],[/^(\d+) divided by (\d+) is (\d+)$/,'$1 bahagi $2 ialah $3'],[/^(\d+) times (\d+)$/,'$1 darab $2'],[/^(\d+) divided by (\d+)$/,'$1 bahagi $2'],
-[/^Too short by (.+) m$/,'Pendek $1 m lagi'],[/^Too long by (.+) m$/,'Terlebih $1 m'],[/^(Pine Trail|Cloud Trail|Summit Trail) (\d)$/,function(m,a,b){return D[a]+' '+b}],[/^(Pine Trail|Cloud Trail|Summit Trail) (\d) done$/,function(m,a,b){return D[a]+' '+b+' selesai'}],[/^(\d+) of 15 bridges trails done$/,'$1 daripada 15 tahap selesai'],
+[/^Too short by (.+) m$/,'Pendek $1 m lagi'],[/^Too long by (.+) m$/,'Terlebih $1 m'],[/^(Pine Trail|Cloud Trail|Summit Trail) (\d)$/,function(m,a,b){return D[a]+' '+b}],[/^(Pine Trail|Cloud Trail|Summit Trail) (\d) done$/,function(m,a,b){return D[a]+' '+b+' selesai'}],[/^(School Canteen|Night Market|Supermarket) (\d)$/,function(m,a,b){return D[a]+' '+b}],[/^(School Canteen|Night Market|Supermarket) (\d) done$/,function(m,a,b){return D[a]+' '+b+' selesai'}],[/^(\d+) of 15 bridges trails done$/,'$1 daripada 15 tahap selesai'],
 [/^([^.!?]+), so ([^.!?]+)$/,function(m,a,b){return T(a)+', jadi '+T(b)}],
 [/^Let's count in (\w+)$/,function(m,a){var n=N(PLUR[a]||a);return 'Jom kira '+n+'-'+n}],[/^Count in (\w+)$/,function(m,a){var n=N(PLUR[a]||a);return 'Kira '+n+'-'+n}],
 [/^Let's share into groups of (\w+)$/,function(m,a){return 'Jom bahagi kepada kumpulan '+N(a)}],[/^How many groups of (\w+) make (\d+)$/,function(m,a,b){return 'Berapa kumpulan '+N(a)+' untuk jadi '+b}],
@@ -1359,7 +1416,7 @@ var R=[
 [/^Your best: (\d+) right in one minute$/,'Terbaik kamu: $1 betul dalam satu minit'],[/^(\d+) right in one minute$/,'$1 betul dalam satu minit'],[/^(\d+) right, your old best was (\d+)$/,'$1 betul, terbaik lama kamu $2'],
 [/^Find (?:the )?number (\w+)$/,function(m,a){return 'Cari nombor '+N(a)}],[/^Find the letter (\w)$/,'Cari huruf $1'],[/^Find the (\w+)$/,function(m,a){return 'Cari '+O(a)}],
 [/^Start from (\w+), then keep going$/,function(m,a){return 'Mula dari '+N(a)+', kemudian teruskan'}],[/^(\w+) plus (\w+)$/,function(m,a,b){return N(a)+' tambah '+N(b)}],
-[/^([^.!?]+) complete$/,function(m,a){return T(a)+' selesai'}],[/^New outfit: ([^.!?]+)$/,function(m,a){return 'Baju baru: '+T(a)}],
+[/^([^.!?]+) complete$/,function(m,a){return T(a)+' selesai'}],[/^New outfit: ([^.!?]+)$/,function(m,a){return 'Baju baharu: '+T(a)}],
 [/^Tap the (\w+)s to count$/,function(m,a){return 'Tekan '+O(a)+' untuk kira'}],[/^How many (\w+)s can you see$/,function(m,a){return 'Berapa '+O(a)+' yang kamu nampak'}],[/^How many (flowers|apples|friends|stars|balloons)$/,function(m,a){return a==='friends'?'Ada berapa orang kawan':'Ada berapa '+Pl(a)}],
 [/^Feed me (\w+) cookies?$/,function(m,a){return 'Suap saya '+N(a)+' biskut'}],[/^Put (\w+) counters in the ten frame, then tap Done$/,function(m,a){return 'Letak '+N(a)+' penanda dalam bingkai sepuluh, kemudian tekan Siap'}],
 [/^Trace the number (\w+) with your finger$/,function(m,a){return 'Surih nombor '+N(a)+' dengan jari kamu'}],[/^Trace the letter (\w)$/,'Surih huruf $1'],
@@ -1545,7 +1602,7 @@ function warm(list){if(!ok())return;list.forEach(t=>{const p=plan(window.bmL?bmL
 return{plan,play,stop,ok,warm,dur:i=>T[i][3]}})();
 window.__hush=()=>{try{speechSynthesis.cancel()}catch(e){}try{VO.stop()}catch(e){}};
 function ttsSpeak(t,tok){try{talkUntil=Date.now()+1500+t.split(/\s+/).length*480;const u=new SpeechSynthesisUtterance(t);u.onend=u.onerror=()=>{if(tok===talkTok)talking=false};u.lang=voice?voice.lang:(window.LANG==='ms'?'ms-MY':'en-US');if(voice)u.voice=voice;u.rate=1.12;u.pitch=2;u.volume=1;speechSynthesis.speak(u)}catch(e){talking=false}}
-function bmL(t){if(typeof ABCNM==='undefined')return t;const n=c=>ABCNM[c]||c;if(/^[A-Z][.!?]?$/.test(t))return n(t[0])+t.slice(1);return t.replace(/\bhuruf ([A-Z])\b/g,(m,c)=>'huruf '+n(c)).replace(/(^|[.!?]\s+)([A-Z])(?=\s+untuk\b|[.!?](?:\s|$))/g,(m,a,c)=>a+n(c))}
+function bmL(t){t=t.replace('lebih sedikit kawan','kurang kawan').replace('Markah terbaik baharu','Markah terbaik baru');if(typeof ABCNM==='undefined')return t;const n=c=>ABCNM[c]||c;if(/^[A-Z][.!?]?$/.test(t))return n(t[0])+t.slice(1);return t.replace(/\bhuruf ([A-Z])\b/g,(m,c)=>'huruf '+n(c)).replace(/(^|[.!?]\s+)([A-Z])(?=\s+untuk\b|[.!?](?:\s|$))/g,(m,a,c)=>a+n(c))}
 function afterTalk(fn,min){const t0=Date.now();(function w(){const n=Date.now();if(n-t0>=min&&(!talking||n>talkUntil+400||n-t0>9000))fn();else setTimeout(w,120)})()}
 function speak(t){t=TR(t);if(window.LANG==='ms')t=bmL(t);if(!BUNYI.voice){talking=false;return}__hush();const tok=++talkTok;talking=true;
  const p=window.LANG==='ms'&&VO.ok()&&VO.plan(t);
@@ -1565,7 +1622,7 @@ document.querySelectorAll('.sbtn[data-s]').forEach(b=>b.onclick=()=>setBunyi(b.d
 document.querySelectorAll('.sw[data-sw]').forEach(b=>b.onclick=()=>setBunyi(b.dataset.sw));
 toggles();
 
-function show(id){if(id!=='map')$('#app').style.setProperty('--gs',0);document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('#stage').classList.toggle('mbst',id==='play'&&!!S.mb)}
+function show(id){if(id!=='map')$('#app').style.setProperty('--gs',0);document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('#stage').classList.toggle('mbst',id==='play'&&!!(S.mb||S.mm))}
 /* Demo backend: used until SUPABASE_URL is filled in. Login is simulated and kept in this browser only.
    Any email + password signs in. An email starting with "nobuy" acts like someone who hasn't paid. */
 function lsGetEarly(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -1702,11 +1759,11 @@ function finish(){const st=S.miss<=1?3:S.miss<=3?2:1,ss=ST(),before=ss[S.k],oldT
  $('#dnew').innerHTML=nw;
  if(!full&&S.st===0)setTimeout(showPay,1800);
  $('#dnext').style.display=last?'none':'';$('#dmap').textContent='Planet';applyOutfit();show('done');speak($('#dmsg').textContent+(nw?' You won a prize!':''))}
-$('#dnext').onclick=()=>{sfx.whoosh();S.mb?mbNext():S.tt?ttStart(S.tt.n+1,'learn'):startStage(VIS[VIS.indexOf(S.st)+1]??VIS[VIS.length-1])};
-let home='hub';const goHome=()=>home==='map'?renderMap():home==='tt'?renderTT():home==='mb'?renderMB():renderHub();
-$('#dagain').onclick=()=>{sfx.whoosh();S.mb?mbStart(S.mb.t,S.mb.l):S.tt?ttStart(S.tt.n,S.tt.mode):S.tod?startToddler(S.tod):startStage(S.st)};
-$('#dmap').onclick=()=>{sfx.tap();S.mb?renderMB():S.tt?renderTT(S.tt.op):renderHub()};
-$('#back').onclick=()=>{sfx.tap();talking=false;talkTok++;try{__hush()}catch(e){}S.mb?renderMB():S.tt?renderTT(S.tt.op):renderHub()};
+$('#dnext').onclick=()=>{sfx.whoosh();S.mm?mmNext():S.mb?mbNext():S.tt?ttStart(S.tt.n+1,'learn'):startStage(VIS[VIS.indexOf(S.st)+1]??VIS[VIS.length-1])};
+let home='hub';const goHome=()=>home==='map'?renderMap():home==='tt'?renderTT():home==='mb'?renderMB():home==='mm'?renderMM():renderHub();
+$('#dagain').onclick=()=>{sfx.whoosh();S.mm?mmStart(S.mm.t,S.mm.l):S.mb?mbStart(S.mb.t,S.mb.l):S.tt?ttStart(S.tt.n,S.tt.mode):S.tod?startToddler(S.tod):startStage(S.st)};
+$('#dmap').onclick=()=>{sfx.tap();S.mm?renderMM():S.mb?renderMB():S.tt?renderTT(S.tt.op):renderHub()};
+$('#back').onclick=()=>{sfx.tap();talking=false;talkTok++;try{__hush()}catch(e){}S.mm?renderMM():S.mb?renderMB():S.tt?renderTT(S.tt.op):renderHub()};
 $('#pt').onclick=()=>{if(lastQ)say(lastQ)};
 
 
@@ -1924,7 +1981,7 @@ const TODS=[
 const TOD=Object.fromEntries(TODS.map(t=>[t.id,t]));
 const todPlays=id=>((STATS().tod||{})[id]||0);
 const todTotal=()=>TODS.reduce((a,t)=>a+Math.min(3,todPlays(t.id)),0);
-const allStars=()=>totalStars(ST())+todTotal()+ttTotal()+mbTotal();
+const allStars=()=>totalStars(ST())+todTotal()+ttTotal()+mbTotal()+mmTotal();
 function kidAge(){const by=player&&((player.stats&&player.stats.by)||+lsGet('pnq-by-'+player.id));return by?new Date().getFullYear()-by:null}
 
 /* hub */
@@ -1934,7 +1991,7 @@ const ZONES=[
  {id:1,name:'Meadow',sub:'Ages 2 to 4',c:'#ffd6ec',box:[15,51,35,35],sign:[37,59],r:'0 0 0 100%',pot:'l'},
  {id:2,name:'Village',sub:'Ages 4 to 6',c:'#fff3a6',box:[50,51,36,35],sign:[62,58],r:'0 0 100% 0',pot:'r'},
  {id:3,name:'Forest',sub:'Ages 7 to 9',c:'#c9f2c4',box:[50,16,36,35],sign:[62,42],r:'0 100% 0 0',pot:'r'},
- {id:4,name:'Mountain',sub:'Year 4 to 6',c:'#e3d8ff',box:[15,16,35,35],sign:[37,43],r:'100% 0 0 0'}];
+ {id:4,name:'Mountain',sub:'Ages 10 to 12',c:'#e3d8ff',box:[15,16,35,35],sign:[37,43],r:'100% 0 0 0'}];
 let curZone=null;
 const star=(x,y,r,c)=>`<path d="M${x} ${y-r}L${x+r*.3} ${y-r*.3}L${x+r} ${y}L${x+r*.3} ${y+r*.3}L${x} ${y+r}L${x-r*.3} ${y+r*.3}L${x-r} ${y}L${x-r*.3} ${y-r*.3}Z" fill="${c}" stroke="#3e3a48" stroke-width="1.5" stroke-linejoin="round"/>`;
 const tree=(x,y,r)=>`<path d="M${x} ${y} V${y+r*1.3}" stroke="#7a4a2a" stroke-width="${r/2.4}"/><circle cx="${x}" cy="${y}" r="${r}" fill="#3fae5a" stroke="#3e3a48" stroke-width="2"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.3}" fill="#7fdc7a"/>`;
@@ -1996,13 +2053,13 @@ function renderHub(z){home='hub';if(z!==undefined)curZone=z;
   const mcardOf=t=>{const lk=!full&&!t.free,pl=Math.min(3,todPlays(t.id));return `<button class="gcard vcard${lk?' lock':''}" data-g="${t.id}" aria-label="${esc(t.name)}${lk?', locked':''}"><span class="gi"><svg viewBox="0 0 80 80">${todSticker(t.id)}</svg>${lk?'<i class="lk" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3" fill="#3e3a48"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#3e3a48" stroke-width="3"/></svg></i>':''}</span><b>${esc(t.name)}</b><span class="vst">${[1,2,3].map(n=>`<em class="${n<=pl?'on':''}">★</em>`).join('')}</span></button>`};
   const lit=`<section class="band"><h2>Little Explorers <span>ages 2 to 4</span></h2><div class="gcards vill">${TODS.filter(t=>!t.zone).map(mcardOf).join('')}</div></section>`;
   const forest=`<section class="band"><h2>Forest Explorers <span>ages 7 to 9</span></h2><div class="gcards">${ttCard('x','Times Tables')}${ttCard('d','Divide')}</div></section>`;
-  const peak=`<section class="band"><h2>Summit Explorers <span>Year 4 to 6</span></h2><div class="gcards"><button class="gcard" data-g="mb" aria-label="Bridge Builder"><span class="gi"><svg viewBox="0 0 80 80">${mbBadge(0)}</svg></span><b>Bridge Builder</b></button></div></section>`;
+  const peak=`<section class="band"><h2>Summit Explorers <span>ages 10 to 12</span></h2><div class="gcards"><button class="gcard" data-g="mb" aria-label="Bridge Builder"><span class="gi"><svg viewBox="0 0 80 80">${mbBadge(0)}</svg></span><b>Bridge Builder</b></button><button class="gcard" data-g="mm" aria-label="Money Master"><span class="gi"><svg viewBox="0 0 80 80">${mmBadge(0)}</svg></span><b>Money Master</b></button></div></section>`;
   $('#bands').innerHTML=curZone===1?lit:curZone===3?forest:curZone===4?peak:big;
-  document.querySelectorAll('.gcard').forEach(b=>b.onclick=()=>{const id=b.dataset.g;if(b.classList.contains('lock')){sfx.tap();return showPay()}sfx.whoosh();if(b.dataset.s!==undefined)return startStage(+b.dataset.s);id==='mb'?renderMB():id.startsWith('tt')?renderTT(id[2]):id.startsWith('nq')?renderMap(+id[2]-1):startToddler(id)})}
+  document.querySelectorAll('.gcard').forEach(b=>b.onclick=()=>{const id=b.dataset.g;if(b.classList.contains('lock')){sfx.tap();return showPay()}sfx.whoosh();if(b.dataset.s!==undefined)return startStage(+b.dataset.s);id==='mb'?renderMB():id==='mm'?renderMM():id.startsWith('tt')?renderTT(id[2]):id.startsWith('nq')?renderMap(+id[2]-1):startToddler(id)})}
  else{const rec=age===null?0:little?1:age>=10?4:age>=7?3:2;
   document.querySelectorAll('.zone').forEach(b=>b.classList.toggle('here',+b.dataset.z===rec));
   $('#ppot').className='pw hubp ppot '+(rec===1||rec===4?'l':'r');
-  $('#htip').textContent=rec?'Tap the shaking sign!':'Where shall we go?'}
+  $('#htip').textContent='Tap the sign for your age!'}
  applyOutfit();show('hub')}
 document.querySelectorAll('#ages button').forEach(b=>b.onclick=()=>{pickAge=+b.dataset.a;document.querySelectorAll('#ages button').forEach(x=>x.classList.toggle('on',x===b));sfx.tap()});
 $('#hwho').onclick=()=>{sfx.tap();renderHub(null)};$('#hplay').onclick=()=>{sfx.tap();curZone=null;if(mode==='user'){player=null;renderKids();show('kids')}else show('auth')};
@@ -2131,7 +2188,7 @@ function ttSpeedEnd(){const op=ttOp,t=TTS(),best=t['best'+op]||0,sc=S.score;S.ov
 /* ---------- Mountain: Bridge Builder (Year 4 to 6) ----------
    Lengths are whole numbers of 1/120 m, so every sum is exact. Three trails, five levels each, five bridges a level.
    Stars are kept in stats.mb as {'trail-level': 1..3}. */
-const MBT=[{name:'Pine Trail',sub:'Year 4: fractions and decimals',c:'#c9f2c4'},{name:'Cloud Trail',sub:'Year 5: mixed numbers',c:'#cfe6ff'},{name:'Summit Trail',sub:'Year 6: percentages',c:'#e3d8ff'}];
+const MBT=[{name:'Pine Trail',sub:'Age 10 (Year 4): fractions and decimals',c:'#c9f2c4'},{name:'Cloud Trail',sub:'Age 11 (Year 5): mixed numbers',c:'#cfe6ff'},{name:'Summit Trail',sub:'Age 12 (Year 6): percentages',c:'#e3d8ff'}];
 /* k: f fractions, d decimals, x both, p percent and metres. den: one group of denominators is picked for each bridge. n: planks in the answer. w: largest whole part. */
 const MBL={
  '1-1':{k:'f',den:[[4],[5],[6],[8],[10]],n:[2],w:0,max:1,same:1},'1-2':{k:'f',den:[[2,4],[2,4,8],[5,10]],n:[2,2,3],w:0,max:1},'1-3':{k:'d',step:12,n:[2,2,3],hi:9,max:2},
@@ -2233,6 +2290,135 @@ function mbFinish(){const {t,l}=S.mb,st=S.miss<=1?3:S.miss<=4?2:1,L=MBS(),key=t+
  let nw=all&&!had?`<div class="newb"><svg viewBox="0 0 80 80">${mbBadge(t)}</svg>New sticker!</div>`:'';
  const nt=allStars();OUTFITS.forEach((o,i)=>{if(i&&o.need>old&&o.need<=nt)nw+=`<div class="newb">${pw('smile','fx',i)}New outfit: ${o.name}!</div>`});
  const n=mbNextOf(t,l);$('#dnew').innerHTML=nw;$('#dnext').style.display=n&&mbFree(n[0],n[1])?'':'none';$('#dmap').textContent='Trails';applyOutfit();show('done');speak($('#dmsg').textContent+(nw?' You won a prize!':''))}
+/* ---------- Mountain: Money Master (Year 4 to 6) ----------
+   Shopping with Malaysian money. All amounts are whole sen, so every sum is exact. Three shops, five levels each, five customers a level.
+   Stars are kept in stats.mm as {'shop-level': 1..3}. */
+const MMT=[{name:'School Canteen',sub:'Age 10 (Year 4): totals and change',c:'#ffe6bd',a:'#ff8a4c'},{name:'Night Market',sub:'Age 11 (Year 5): quantity and best buy',c:'#ddd6ff',a:'#8a6be0'},{name:'Supermarket',sub:'Age 12 (Year 6): discount and profit',c:'#c9f2ec',a:'#2fae9e'}];
+const mmO='stroke="#3e3a48" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"';
+/* things to buy: name, picture (file in assets/ or a drawing), lowest and highest price in sen */
+const MMI={
+ nasi:['Nasi lemak',`<path d="M6 48 Q40 34 74 48 L66 64 Q40 74 14 64Z" fill="#7cc46a" ${mmO}/><path d="M18 50 Q20 24 40 24 Q60 24 60 50 Q40 60 18 50Z" fill="#fffdf4" ${mmO}/><ellipse cx="57" cy="50" rx="11" ry="8" fill="#fff" ${mmO}/><circle cx="57" cy="50" r="4.4" fill="#ffc53a"/><path d="M20 56 Q28 46 38 54 Q32 63 22 61Z" fill="#d8402f" ${mmO}/>`,200,450],
+ karipap:['Curry puff',`<path d="M8 52 Q10 20 40 18 Q70 20 72 52 Q40 64 8 52Z" fill="#f0b45c" ${mmO}/><path d="M8 52 q5 9 11 3 q5 9 11 3 q5 8 10 2 q5 6 10 -2 q6 6 11 -3 q6 6 11 -3" fill="#e09a3e" ${mmO}/><path d="M28 32 q4 -4 8 -4 M46 30 q5 1 8 5" fill="none" stroke="#c9822c" stroke-width="3" stroke-linecap="round"/>`,60,150],
+ sirap:['Syrup drink',`<path d="M46 24 L54 6 L63 9" fill="none" ${mmO} stroke-width="4"/><path d="M20 24 H60 L55 72 H25Z" fill="#ffe9f1" ${mmO}/><path d="M22 34 H58 L54.6 70 H25.6Z" fill="#ff6f97"/><path d="M20 24 H60 L55 72 H25Z" fill="none" ${mmO}/><rect x="28" y="38" width="11" height="11" rx="2.5" fill="#ffffffa8"/><rect x="42" y="45" width="10" height="10" rx="2.5" fill="#ffffffa8"/>`,100,250],
+ burger:['Burger',`<path d="M10 36 Q12 14 40 14 Q68 14 70 36Z" fill="#eda84f" ${mmO}/><path d="M8 44 q6 8 11 0 q6 8 11 0 q5 8 10 0 q6 8 11 0 q6 8 11 0 q5 7 10 0 V36 H8Z" fill="#8bd06f" ${mmO}/><rect x="10" y="47" width="60" height="10" rx="5" fill="#8f4f2a" ${mmO}/><path d="M12 57 H68 V62 Q68 68 60 68 H20 Q12 68 12 62Z" fill="#eda84f" ${mmO}/><path d="M28 23 l3 2 M40 20 l3 2 M51 25 l3 2" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/>`,250,480],
+ epal:['Apple','abcm-epal',80,250],oren:['Orange','abcm-oren',70,220],puding:['Pudding','abc-jelly',120,300],aiskrim:['Ice cream','abc-icecream',150,380],
+ satay:['Satay',`<path d="M12 70 L66 10 M26 74 L76 22" ${mmO} stroke="#b98a4e" stroke-width="3.4"/><g fill="#b5652c" ${mmO}><rect x="-8" y="-6" width="16" height="12" rx="5" transform="translate(27 53) rotate(-48)"/><rect x="-8" y="-6" width="16" height="12" rx="5" transform="translate(39 40) rotate(-48)"/><rect x="-8" y="-6" width="16" height="12" rx="5" transform="translate(51 27) rotate(-48)"/><rect x="-8" y="-6" width="16" height="12" rx="5" transform="translate(41 59) rotate(-46)"/><rect x="-8" y="-6" width="16" height="12" rx="5" transform="translate(53 46) rotate(-46)"/><rect x="-8" y="-6" width="16" height="12" rx="5" transform="translate(65 33) rotate(-46)"/></g>`,80,150],
+ jagung:['Corn',`<path d="M40 8 Q58 18 55 50 Q50 66 40 68 Q30 66 25 50 Q22 18 40 8Z" fill="#ffd23f" ${mmO}/><path d="M32 20 V56 M40 14 V60 M48 20 V56 M27 28 H53 M26 38 H54 M27 48 H53" stroke="#e0a21c" stroke-width="2.2"/><path d="M40 74 Q14 66 16 34 Q30 44 40 74Z M40 74 Q66 66 64 34 Q50 44 40 74Z" fill="#7cc46a" ${mmO}/>`,250,500],
+ durian:['Durian','abcm-durian',900,2500],nanas:['Pineapple','abcm-nanas',350,800],ikan:['Fish','abcm-ikan',600,1500],telur:['Egg','abc-egg',40,80],
+ bola:['Ball','abcm-bola',1200,3500],topi:['Hat','abcm-topi',1500,4000],payung:['Umbrella','abcm-payung',1500,3500],wau:['Wau kite','abcm-wau',2000,6000],jam:['Clock','abcm-jam',2500,8000],cawan:['Mug','abcm-cawan',800,2000],yoyo:['Yo-yo','abcm-yoyo',500,1500],xilofon:['Xylophone','abc-xylophone',3000,8000],
+ beg:['School bag',`<path d="M30 18 Q30 7 40 7 Q50 7 50 18" fill="none" ${mmO} stroke-width="4"/><path d="M16 36 Q16 16 40 16 Q64 16 64 36 V66 Q64 72 58 72 H22 Q16 72 16 66Z" fill="#4aa3e8" ${mmO}/><rect x="24" y="44" width="32" height="20" rx="5" fill="#ffd23f" ${mmO}/><path d="M24 52 H56 M16 36 H64" fill="none" ${mmO}/>`,3000,8000],
+ buku:['Book',`<path d="M14 18 Q28 10 40 18 Q52 10 66 18 V64 Q52 56 40 64 Q28 56 14 64Z" fill="#fff" ${mmO}/><path d="M40 18 V64" ${mmO}/><path d="M20 27 Q28 23 35 27 M20 37 Q28 33 35 37 M45 27 Q53 23 60 27 M45 37 Q53 33 60 37 M45 47 Q53 43 60 47" fill="none" stroke="#5b9be0" stroke-width="3" stroke-linecap="round"/>`,900,2500]};
+const MMSH=[['nasi','karipap','sirap','burger','epal','oren','puding','aiskrim'],['satay','jagung','durian','nanas','ikan','sirap','epal','oren'],['bola','topi','payung','wau','jam','cawan','yoyo','xilofon','beg','buku']];
+/* k: pay (exact amount), change (give change), pick (fill a basket to an exact total), best (price of one), unit (find one, then many), deal (cheapest after discount), profit.
+   n: different things. q: largest quantity. st: prices are multiples of this many sen. pc: discounts. paid: notes the customer may use. */
+const MML={
+ '1-1':{k:'pay',n:[2],q:1,st:10},'1-2':{k:'pay',n:[3],q:1,st:5},'1-3':{k:'change',n:[1,2],q:1,st:10,paid:[500,1000]},'1-4':{k:'change',n:[2,3],q:1,st:5,paid:[1000,2000,5000]},'1-5':{k:'pick',n:[2,3],st:10},
+ '2-1':{k:'pay',n:[2],q:5,st:10},'2-2':{k:'change',n:[2],q:4,st:10,paid:[2000,5000,10000]},'2-3':{k:'best'},'2-4':{k:'unit'},'2-5':{k:'pick',n:[3,4],st:10},
+ '3-1':{k:'pay',n:[1],q:1,st:100,pc:[10,20,25,50]},'3-2':{k:'profit'},'3-3':{k:'change',n:[1],q:1,st:100,pc:[10,15,20,25,30,40],paid:[5000,10000]},'3-4':{k:'deal'},'3-5':{k:'change',n:[2],q:3,st:50,pc:[10,20,30,50],paid:[5000,10000]}};
+const MMN=5;let mmRun=0;
+const MMD=[5,10,20,50,100,500,1000,2000,5000,10000],MMC={100:'#8cc3f2',500:'#93d79a',1000:'#f5a29b',2000:'#f9bd70',5000:'#86d6ca',10000:'#c9a9ec'};
+function MMS(){const s=STATS();return s.mm=s.mm||{}}
+function mmTotal(){const t=STATS().mm||{};return Object.keys(t).reduce((a,k)=>a+(MML[k]?+t[k]||0:0),0)}
+const mmLive=r=>r===mmRun&&!!S.mm&&$('#play').classList.contains('on');
+const mmRM=v=>'RM'+(v/100).toFixed(2);
+const mmPic=id=>{const p=MMI[id][1];return p[0]==='<'?`<svg viewBox="0 0 80 80" aria-hidden="true">${p}</svg>`:`<img src="assets/${p}.webp" alt="" draggable="false">`};
+/* play money: our own drawing, coloured like the real notes and coins */
+const mmCash=v=>v<100?`<span class="mmc${v<20?' sv':''}" data-notr><b>${v}</b><i>sen</i></span>`:`<span class="mmn" style="--nc:${MMC[v]}" data-notr><b>RM${v/100}</b></span>`;
+const mmPrice=(id,st)=>{const[,,a,b]=MMI[id];return rnd(Math.ceil(a/st),Math.floor(b/st))*st};
+/* one customer. tgt: the answer in sen. how: working, the last line ends in ? */
+function mmMake(key){const c=MML[key],shop=MMSH[key[0]-1];
+ for(let t=0;t<3000;t++){
+  if(c.k==='best'){const id=pick(['satay','telur','epal','oren']),u=rnd(10,30)*5,d=shuffle([0,...shuffle([5,10,15,20]).slice(0,2)]),ns=shuffle([2,3,4,5,6,8,10]).slice(0,3),O=ns.map((n,i)=>({n,p:n*(u+d[i]),u:u+d[i]})),b=d.indexOf(0);
+   if(O.every(o=>o.p>=O[b].p)||(ns[b]===Math.max(...ns)&&Math.random()<.6))continue;
+   return {k:'best',id,O,b,tgt:O[b].u,how:O.map(o=>`${mmRM(o.p)} ÷ ${o.n} = ${mmRM(o.u)}`)}}
+  if(c.k==='deal'){const id=pick(shop),O=[0,1,2].map(()=>{const p=rnd(4,18)*500,off=pick([10,20,25,30,40,50]);return {p,off,u:p*(100-off)/100}}),us=O.map(o=>o.u),m=Math.min(...us),b=us.indexOf(m);
+   if(us.some((x,i)=>i!==b&&x-m<100)||new Set(us).size<3||new Set(O.map(o=>o.off)).size<3||new Set(O.map(o=>o.p)).size<3||(O[b].off===Math.max(...O.map(o=>o.off))&&Math.random()<.7)||O.every(o=>o.p>=O[b].p))continue;
+   return {k:'deal',id,O,b,tgt:m,how:O.map(o=>`${mmRM(o.p)} − ${o.off}% = ${mmRM(o.u)}`)}}
+  if(c.k==='unit'){const id=pick(['satay','telur','epal','oren','karipap']),n=pick([3,4,5,6,8,10]),m=rnd(2,9),u=rnd(10,36)*5;if(m===n)continue;
+   return {k:'unit',id,n,m,p:n*u,tgt:m*u,how:[`${mmRM(n*u)} ÷ ${n} = ${mmRM(u)}`,`${m} × ${mmRM(u)} = ?`]}}
+  if(c.k==='profit'){const id=pick(['bola','topi','cawan','yoyo','buku']),n=pick([2,3,4,5,6,8,10]),cost=rnd(4,30)*50,s=cost+rnd(1,12)*50;
+   return {k:'profit',id,n,p:n*cost,s,tgt:n*(s-cost),how:[`${n} × ${mmRM(s)} = ${mmRM(n*s)}`,`${mmRM(n*s)} − ${mmRM(n*cost)} = ?`]}}
+  if(c.k==='pick'){const n=pick(c.n),I=shuffle([...shop]).slice(0,6).map(id=>({id,p:mmPrice(id,c.st)}));if(new Set(I.map(x=>x.p)).size<6)continue;
+   const A=shuffle([0,1,2,3,4,5]).slice(0,n),tgt=A.reduce((a,i)=>a+I[i].p,0);return {k:'pick',I,A,tgt,how:[A.slice(0,-1).map(i=>mmRM(I[i].p)).join(' + ')+` + ? = ${mmRM(tgt)}`]}}
+  /* pay and change */
+  const n=pick(c.n),I=shuffle([...shop]).slice(0,n).map(id=>({id,p:mmPrice(id,c.st),n:c.q>1?rnd(1,c.q):1,off:0}));
+  if(c.q>1&&!I.some(x=>x.n>1))continue;if(c.pc)I[0].off=pick(c.pc);
+  I.forEach(x=>{x.g=x.p*x.n;x.cut=x.g*x.off/100;x.t=x.g-x.cut});if(I.some(x=>x.cut%5))continue;
+  const sum=I.reduce((a,x)=>a+x.t,0),how=[];
+  I.forEach(x=>{if(x.n>1)how.push(`${x.n} × ${mmRM(x.p)} = ${mmRM(x.g)}`);if(x.off)how.push(`${x.off}% × ${mmRM(x.g)} = ${mmRM(x.cut)}`,`${mmRM(x.g)} − ${mmRM(x.cut)} = ${mmRM(x.t)}`)});
+  const add=I.map(x=>mmRM(x.t)).join(' + ');
+  if(c.k==='pay'){if(n>1)how.push(add+' = ?');else how[how.length-1]=how[how.length-1].replace(/= RM[\d.]+$/,'= ?');return {k:'pay',I,tgt:sum,sale:!!c.pc,how}}
+  const paid=c.paid.find(v=>v>sum);if(!paid||paid-sum<50)continue;if(n>1)how.push(`${add} = ${mmRM(sum)}`);how.push(`${mmRM(paid)} − ${mmRM(sum)} = ?`);
+  return {k:'change',I,paid,tgt:paid-sum,sale:!!c.pc,how}}
+ return null}
+/* scenery */
+const mmCard=(id,tag,o={})=>`<div class="mmi">${o.lab?`<em>${o.lab}</em>`:''}<span class="mmp">${mmPic(id)}${o.n>1?`<b class="mmx" data-notr>×${o.n}</b>`:''}${o.off?`<b class="mmoff" data-notr>−${o.off}%</b>`:''}</span><span class="mmnm">${MMI[id][0]}</span><span class="mmtag" data-notr>${tag}</span></div>`;
+function mmScene(Q){
+ if(Q.k==='pay'||Q.k==='change')return Q.I.map(x=>mmCard(x.id,mmRM(x.p),x)).join('');
+ if(Q.k==='unit')return mmCard(Q.id,mmRM(Q.p),{n:Q.n})+'<b class="mmar" data-notr>→</b>'+mmCard(Q.id,'?',{n:Q.m});
+ if(Q.k==='profit')return mmCard(Q.id,mmRM(Q.p),{n:Q.n,lab:'Bought (all)'})+mmCard(Q.id,mmRM(Q.s),{n:Q.n,lab:'Sold (each)'});
+ if(Q.k==='pick')return `<div class="mmbk"><img src="assets/prop-basket.webp" alt=""><b data-notr>${mmRM(Q.tgt)}</b></div>`;
+ return `<div class="mmbk">${mmPic(Q.id)}<b>${Q.k==='best'?'Best buy?':'Cheapest?'}</b></div>`}
+function mmBadge(i){const c=i?MMT[i-1].c:'#d6f3d0',a=i?MMT[i-1].a:'#ff8a4c';return `<defs><clipPath id="mmc${i}"><circle cx="40" cy="40" r="35"/></clipPath></defs><circle cx="40" cy="40" r="37" fill="#fff" stroke="#3e3a48" stroke-width="2.5"/><g clip-path="url(#mmc${i})"><rect width="80" height="80" fill="${c}"/><path d="M0 4 H80 V20 q-5 8 -10 0 q-5 8 -10 0 q-5 8 -10 0 q-5 8 -10 0 q-5 8 -10 0 q-5 8 -10 0 q-5 8 -10 0 q-5 8 -10 0Z" fill="${a}" stroke="#3e3a48" stroke-width="2.2"/></g><g ${mmO}><rect x="16" y="34" width="42" height="24" rx="4" fill="#93d79a" transform="rotate(-10 37 46)"/><circle cx="37" cy="46" r="7" fill="#fff"/><circle cx="54" cy="56" r="11" fill="#ffd23f"/></g><text x="54" y="60.5" font-size="12" font-weight="800" text-anchor="middle" fill="#3e3a48">50</text>${i?`<circle cx="62" cy="20" r="11" fill="#ffd23f" stroke="#3e3a48" stroke-width="2.5"/><text x="62" y="26" font-size="17" font-weight="800" text-anchor="middle" fill="#3e3a48">${i+3}</text>`:''}`}
+const mmStall=a=>`<svg viewBox="0 0 220 120" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><g stroke="#3e3a48" stroke-width="2.5" stroke-linejoin="round"><path d="M112 46 V122 M204 46 V122" stroke-width="5"/><rect x="104" y="86" width="108" height="36" fill="#e2b074"/><path d="M104 22 H212 L218 50 q-8 10 -15 0 q-8 10 -15 0 q-8 10 -15 0 q-8 10 -15 0 q-8 10 -15 0 q-8 10 -15 0 q-8 10 -15 0 q-8 10 -15 0Z" fill="${a}"/><circle cx="132" cy="78" r="9" fill="#ff6f61"/><circle cx="152" cy="78" r="9" fill="#ffb13c"/><circle cx="172" cy="78" r="9" fill="#ff6f61"/><circle cx="192" cy="78" r="9" fill="#93d79a"/></g></svg>`;
+/* shop list */
+function renderMM(){home='mm';mmRun++;try{__hush()}catch(e){}talking=false;const L=MMS();
+ $('#mmtr').innerHTML=MMT.map((t,i)=>{let cur=0;const g=[1,2,3,4,5].map(l=>{const st=L[i+1+'-'+l]||0,open=l===1||L[i+1+'-'+(l-1)]>0,pay=!mbFree(i+1,l),c=open&&!st&&!pay&&!cur;if(c)cur=l;
+   return `<button class="mbn${open&&!pay?'':' lock'}${c?' cur':''}" data-t="${i+1}" data-l="${l}"${pay?' data-pay="1"':open?'':' disabled'} aria-label="${t.name} ${l}${open&&!pay?'':', locked'}">${l}<span class="tts">${[1,2,3].map(s=>`<em class="${s<=st?'on':''}">★</em>`).join('')}</span>${pay?TTLOCK:''}</button>`}).join('');
+  return `<div class="mbt" style="--tc:${t.c}">${mmStall(t.a)}<h3>${t.name}</h3><p>${t.sub}</p><div class="mbl">${g}</div></div>`}).join('');
+ document.querySelectorAll('#mmtr .mbn').forEach(b=>b.onclick=()=>{if(b.dataset.pay){sfx.tap();return showPay()}sfx.whoosh();mmStart(+b.dataset.t,+b.dataset.l)});
+ show('mmp')}
+$('#mmback').onclick=()=>{sfx.tap();renderHub(4)};
+function mmNext(){const n=mbNextOf(S.mm.t,S.mm.l);n?mmStart(n[0],n[1]):renderMM()}
+function mmStart(t,l){mmRun++;S={mm:{t,l},round:0,rounds:MMN,miss:0,lock:false,last:''};
+ $('#back').textContent='‹ Shops';$('#ptitle').textContent=MMT[t-1].name+' '+l;applyOutfit();show('play');T=$('#stage');mmServe()}
+const mmLine=Q=>({pay:Q.sale?'There is a sale! Take off the discount, then pay.':'Poton is buying these. Pay the exact amount!',change:Q.sale?'There is a sale! Take off the discount, then give the change.':'You are the cashier! Give Poton the right change.',pick:'Fill the basket so it costs exactly this much!',best:'Which pack is the best buy? Find the price of one.',unit:'Find the price of one first, then pay for what Poton needs.',deal:'Which one is the cheapest after the discount?',profit:'Poton runs a shop! How much profit did Poton make?'})[Q.k];
+/* one customer */
+function mmServe(){const {t,l}=S.mm;pips();if(S.round>=S.rounds)return mmFinish();
+ let q;for(let i=0;i<20;i++){q=mmMake(t+'-'+l);if(q&&q.tgt+q.k!==S.last)break}S.last=q.tgt+q.k;S.q=q;S.put=[];S.on=[];S.lock=false;S.hint=0;S.tries=0;
+ const two=q.k==='best'||q.k==='deal',D=t===1?MMD.slice(0,8):MMD;
+ const ask=q.k==='change'?`<span>Paid</span>${mmCash(q.paid)}<span>Change</span><b data-notr>= ?</b>`:`<span>${q.k==='profit'?'Profit':'Total to pay'}</span><b data-notr>= ?</b>`;
+ T.innerHTML=`<div class="mms" style="--ac:${MMT[t-1].a};--wc:${MMT[t-1].c}"><div class="mmaw"></div><div class="mmpot">${pw('stand','',curOutfit())}</div><div class="mmsh">${mmScene(q)}</div></div>
+ ${q.k==='pick'||two?'':`<div class="mmq" id="mmq">${ask}</div>`}<div class="mmhow" id="mmhow" data-notr hidden></div>
+ ${two?`<div class="mmopt">${q.O.map((o,i)=>`<button class="mmo" data-i="${i}">${q.k==='best'?`<b data-notr>× ${o.n}</b><span class="mmtag" data-notr>${mmRM(o.p)}</span>`:`<b class="mmred" data-notr>−${o.off}%</b><span class="mmtag" data-notr>${mmRM(o.p)}</span>`}</button>`).join('')}</div>`
+ :q.k==='pick'?`<div class="mbeq" id="mmeq"></div><div class="mmgrid">${q.I.map((x,i)=>`<button class="mmg" data-i="${i}" aria-pressed="false">${mmPic(x.id)}<span><i>${MMI[x.id][0]}</i><b data-notr>${mmRM(x.p)}</b></span></button>`).join('')}</div>`
+ :`<div class="mmbox" id="mmbox"></div><div class="mmtray" style="--n:${D.length/2}">${D.map(v=>`<button class="mmd" data-v="${v}" aria-label="${v<100?v+' sen':'RM'+v/100}">${mmCash(v)}</button>`).join('')}</div>`}
+ <div class="mbctl"><button class="ghost" id="mmhint">Hint</button>${two?'':`<button class="big" id="mmgo" disabled>${q.k==='change'?'Give change!':q.k==='pick'||q.k==='profit'?'Check!':'Pay!'}</button>`}</div>`;
+ T.querySelectorAll('.mmd').forEach(b=>b.onclick=()=>{if(S.lock)return;if(S.put.length>=30){sfx.no();return}S.put.push(+b.dataset.v);sfx.pop();mmBox()});
+ T.querySelectorAll('.mmg').forEach(b=>b.onclick=()=>{if(S.lock)return;const i=+b.dataset.i,a=S.on.indexOf(i);a>-1?(S.on.splice(a,1),sfx.soft()):(S.on.push(i),sfx.bop(S.on.length*2));mmEq()});
+ T.querySelectorAll('.mmo').forEach(b=>b.onclick=()=>mmChoose(b));
+ if(!two)$('#mmgo').onclick=()=>mmCheck();$('#mmhint').onclick=()=>{if(S.lock||S.hint)return;sfx.star(3);S.miss++;mmHint(1)};
+ if(q.k==='pick')mmEq();else if(!two)mmBox();
+ lastQ=mmLine(q);say(lastQ,S.round?'point':'read')}
+const mmSum=()=>S.q.k==='pick'?S.on.reduce((a,i)=>a+S.q.I[i].p,0):S.put.reduce((a,v)=>a+v,0);
+/* the money put down so far: tap a pile to take one back */
+function mmBox(){const b=$('#mmbox'),m=MMD.filter(v=>S.put.includes(v)).reverse();$('#mmgo').disabled=!m.length;
+ b.innerHTML=`<div class="mmpl">${m.length?m.map(v=>{const n=S.put.filter(x=>x===v).length;return `<button class="mmk" data-v="${v}" aria-label="-">${mmCash(v)}${n>1?`<b data-notr>×${n}</b>`:''}</button>`}).join(''):'<span class="q">Tap the money</span>'}</div><strong data-notr>${mmRM(mmSum())}</strong>`;
+ b.querySelectorAll('.mmk').forEach(k=>k.onclick=()=>{if(S.lock)return;S.put.splice(S.put.lastIndexOf(+k.dataset.v),1);sfx.soft();mmBox()})}
+function mmEq(done){const e=$('#mmeq');e.classList.toggle('ok',!!done);$('#mmgo').disabled=!S.on.length;
+ T.querySelectorAll('.mmg').forEach(b=>{const u=S.on.includes(+b.dataset.i);b.classList.toggle('used',u);b.setAttribute('aria-pressed',u)});
+ e.innerHTML=S.on.length?`<span data-notr>${S.on.map(i=>mmRM(S.q.I[i].p)).join(' + ')} = ${done?mmRM(S.q.tgt):'?'}</span>`:'<span class="q">Tap things to buy</span>'}
+/* hint 1 shows the working, hint 2 (after four tries) shows the answer too */
+function mmHint(n){S.hint=n;const Q=S.q,h=$('#mmhow'),done=n>1;h.hidden=false;T.querySelector('.mms').classList.add('sm');
+ h.innerHTML=(Q.k==='pick'&&done?[Q.A.map(i=>mmRM(Q.I[i].p)).join(' + ')+' = '+mmRM(Q.tgt)]:Q.how).map(x=>`<div>${done&&Q.k!=='pick'?x.replace('?',mmRM(Q.tgt)):x}</div>`).join('');
+ if(Q.k==='pick')Q.A.slice(0,done?9:-1).forEach(i=>T.querySelector(`.mmg[data-i="${i}"]`).classList.add('tip'));
+ $('#mmhint').style.visibility='hidden';say('Follow these steps.','idea')}
+function mmWrong(line){S.miss++;S.tries++;S.lock=true;const run=mmRun;sfx.no();say(line,'idea');
+ setTimeout(()=>{if(!mmLive(run))return;S.lock=false;if(S.tries>=4&&S.hint<2)mmHint(2);else if(S.tries>=2&&!S.hint)mmHint(1)},1500)}
+function mmRight(at){S.lock=true;const run=mmRun,Q=S.q,h=$('#mmhow');setPose(T.querySelector('.mmpot .pw'),'thumbs');
+ if(Q.k!=='pick'){T.querySelector('.mms').classList.add('sm');h.hidden=false;h.classList.add('ok');h.innerHTML=Q.how.map(x=>`<div>${x.replace('?',mmRM(Q.tgt))}</div>`).join('')}
+ S.round++;pips();sfx.ok();say(pick(PRAISE),'thumbs');burst(at);setTimeout(()=>whenQuiet(()=>{if(mmLive(run))mmServe()}),2300)}
+function mmCheck(){if(S.lock)return;const s=mmSum(),g=S.q.tgt;if(!s)return;
+ if(s===g){if(S.q.k==='pick')mmEq(true);else $('#mmbox').classList.add('ok');return mmRight($('#mmgo'))}
+ const b=S.q.k==='pick'?$('#mmeq'):$('#mmbox');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');mmWrong(s<g?'Too little! Work it out again.':'Too much! Work it out again.')}
+function mmChoose(b){if(S.lock||b.classList.contains('no'))return;if(+b.dataset.i===S.q.b){b.classList.add('right');return mmRight(b)}
+ b.classList.add('no','shake');mmWrong(S.q.k==='best'?'That is not the best buy. Compare again!':'That is not the cheapest. Compare again!')}
+function mmFinish(){const {t,l}=S.mm,st=S.miss<=1?3:S.miss<=4?2:1,L=MMS(),key=t+'-'+l,old=allStars(),five=()=>[1,2,3,4,5].every(x=>L[t+'-'+x]),had=five();L[key]=Math.max(L[key]||0,st);saveStars();sfx.win();
+ $('#dstars').innerHTML=[1,2,3].map(s=>`<em class="${s<=st?'on':''}">★</em>`).join('');
+ $('#dmsg').textContent=l===5?'You are a Money Master!':`${MMT[t-1].name} ${l} done!`;
+ let nw=five()&&!had?`<div class="newb"><svg viewBox="0 0 80 80">${mmBadge(t)}</svg>New sticker!</div>`:'';
+ const nt=allStars();OUTFITS.forEach((o,i)=>{if(i&&o.need>old&&o.need<=nt)nw+=`<div class="newb">${pw('smile','fx',i)}New outfit: ${o.name}!</div>`});
+ const n=mbNextOf(t,l);$('#dnew').innerHTML=nw;$('#dnext').style.display=n&&mbFree(n[0],n[1])?'':'none';$('#dmap').textContent='Shops';applyOutfit();show('done');speak($('#dmsg').textContent+(nw?' You won a prize!':''))}
 /* toddler engine */
 function startToddler(id){const g=TOD[id];S={tod:id,st:-1,k:null,boss:false,round:0,rounds:g.rounds,miss:0,lock:false,introDone:false,tries:0};$('#back').textContent='‹ Planet';$('#ptitle').textContent=g.name;applyOutfit();show('play');next()}
 function tbad(el,right,msg){if(S.lock)return;S.tries++;sfx.soft();if(el){el.classList.remove('wiggle');void el.offsetWidth;el.classList.add('wiggle')}
@@ -2459,7 +2645,7 @@ function todSticker(id){if(BADGES.includes(id))return `<image href="assets/badge
 const ART={0:`<use href="#flower" x="24" y="10" width="32" height="56" style="color:#fff"/>`,1:`<ellipse cx="40" cy="34" rx="15" ry="18" fill="#fff" stroke="#3e3a48" stroke-width="2.5"/><path d="M40 52 Q36 60 42 68" stroke="#3e3a48" stroke-width="2" fill="none"/>`,2:`<path d="M40 14 L47 32 L66 32 L51 43 L57 62 L40 50 L23 62 L29 43 L14 32 L33 32 Z" fill="#fff" stroke="#3e3a48" stroke-width="2.5" stroke-linejoin="round"/>`,3:`<use href="#buddy" x="18" y="18" width="44" height="44" style="color:#fff"/>`,4:`<use href="#apple" x="20" y="18" width="40" height="44" style="color:#fff"/>`,5:`<g fill="none" stroke-width="5"><path d="M14 58 A26 26 0 0 1 66 58" stroke="#ff5fa8"/><path d="M20 58 A20 20 0 0 1 60 58" stroke="#ffd23f"/><path d="M26 58 A14 14 0 0 1 54 58" stroke="#3fb8ff"/></g>`,6:`<g stroke="#3e3a48" stroke-width="2.5" fill="#fff"><circle cx="28" cy="30" r="11"/><rect x="42" y="20" width="20" height="20" rx="2"/><path d="M40 44 L54 64 H26 Z"/></g>`,7:`<g stroke="#3e3a48" stroke-width="2.5" fill="#fff"><rect x="14" y="30" width="24" height="22" rx="4"/><rect x="42" y="34" width="22" height="18" rx="4"/></g><g fill="#2b2140"><circle cx="20" cy="56" r="4"/><circle cx="32" cy="56" r="4"/><circle cx="47" cy="56" r="4"/><circle cx="59" cy="56" r="4"/></g>`,8:`<use href="#buddy" x="14" y="22" width="36" height="36" style="color:#fff"/><path d="M52 26 h12 v26 h-12 z" fill="#fff" stroke="#3e3a48" stroke-width="2.5"/>`,9:`<use href="#buddy" x="16" y="16" width="48" height="48" style="color:#fff"/><ellipse cx="40" cy="50" rx="7" ry="5" fill="#3e3a48"/>`,10:`<g fill="#fff" stroke="#3e3a48" stroke-width="2.5"><rect x="12" y="26" width="56" height="28" rx="3"/><path d="M23 26 V54 M34 26 V54 M46 26 V54 M57 26 V54 M12 40 H68"/></g><g fill="#3e3a48"><circle cx="18" cy="33" r="3.5"/><circle cx="29" cy="33" r="3.5"/><circle cx="40" cy="33" r="3.5"/></g>`,11:`<g stroke="#3e3a48" stroke-width="2.5"><rect x="14" y="20" width="24" height="36" rx="4" fill="#fff"/><rect x="42" y="24" width="24" height="36" rx="4" fill="#ffd23f"/></g><text x="26" y="45" font-size="18" text-anchor="middle" font-weight="700" fill="#3e3a48">3</text>`,12:`<g fill="#fff" stroke="#3e3a48" stroke-width="2.5"><circle cx="20" cy="48" r="6"/><circle cx="36" cy="44" r="10"/><circle cx="56" cy="40" r="14"/></g>`,13:`<path d="M30 30 L44 18 V62" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="30" r="5" fill="#ffd23f" stroke="#3e3a48" stroke-width="2"/>`,14:`<path d="M16 38 H64 L58 62 H22 Z" fill="#fff" stroke="#3e3a48" stroke-width="2.5"/><use href="#apple" x="24" y="16" width="16" height="18" style="color:#ff4d5e"/><use href="#apple" x="42" y="16" width="16" height="18" style="color:#8ee86f"/>`,15:`<g transform="translate(10 18)"><ellipse cx="30" cy="32" rx="26" ry="17" fill="#fff" stroke="#3e3a48" stroke-width="2.5"/><circle cx="18" cy="14" r="9" fill="#fff" stroke="#3e3a48" stroke-width="2.5"/><circle cx="42" cy="14" r="9" fill="#fff" stroke="#3e3a48" stroke-width="2.5"/><circle cx="18" cy="14" r="4" fill="#2b2140"/><circle cx="42" cy="14" r="4" fill="#2b2140"/></g>`,16:`<rect x="20" y="20" width="40" height="40" rx="8" fill="#fff" stroke="#3e3a48" stroke-width="2.5"/><g fill="#3e3a48"><circle cx="30" cy="30" r="4"/><circle cx="40" cy="40" r="4"/><circle cx="50" cy="50" r="4"/></g>`,17:`<g transform="rotate(-30 40 40)"><rect x="14" y="33" width="44" height="14" rx="2" fill="#fff" stroke="#3e3a48" stroke-width="2.5"/><path d="M58 33 L70 40 L58 47 Z" fill="#f3d3a0" stroke="#3e3a48" stroke-width="2.5"/></g>`,18:`<path d="M26 64 V16" stroke="#3e3a48" stroke-width="2.5"/><rect x="26" y="16" width="30" height="20" fill="#fff" stroke="#3e3a48" stroke-width="2.5"/><g fill="#3e3a48"><rect x="26" y="16" width="7.5" height="5"/><rect x="41" y="16" width="7.5" height="5"/><rect x="33.5" y="21" width="7.5" height="5"/><rect x="48.5" y="21" width="7.5" height="5"/><rect x="26" y="26" width="7.5" height="5"/><rect x="41" y="26" width="7.5" height="5"/><rect x="33.5" y="31" width="7.5" height="5"/><rect x="48.5" y="31" width="7.5" height="5"/></g>`,19:`<g fill="#ffffffcc" stroke="#fff" stroke-width="2.5"><circle cx="30" cy="44" r="14"/><circle cx="52" cy="34" r="10"/><circle cx="50" cy="56" r="7"/></g><circle cx="25" cy="39" r="3" fill="#fff"/>`};
 const STKIMG={'Count the Flowers':'item-flower','Pop the Balloons':'bal-red','Star Steps':'prop-star','Feed the Monster':'item-monster','Which Has More?':'prop-island','Pattern Train':'prop-engine','Sort It Out':'prop-basket','Frog Hop':'item-frog','Add the Apples':'item-apple','Take Away':'item-buddy','Race Day':'prop-flag','Bubble Bath':'bal-bubble','Gloomy Cloud':'item-cloud'};
 function stickerArt(i){if(STAGES[i])return `<image href="assets/st-${i}.webp" x="1" y="1" width="78" height="78"/>`;const g=STAGES[i],bg=`<circle cx="40" cy="40" r="36" fill="${g.color}" stroke="#fff" stroke-width="5"/><circle cx="40" cy="40" r="38" fill="none" stroke="#3e3a48" stroke-width="2"/>`;return bg+(STKIMG[g.name]?artImg(STKIMG[g.name]):ART[g.k])}
-function renderBook(){const ss=ST();$('#stk').innerHTML=STAGES.map((g,i)=>{if(g.hide)return '';const st=ss[g.k];return `<div class="stk${st?' can':' lock'}${st===3?' gold':''}"${st?` data-s="q${i}"`:''}><svg viewBox="0 0 80 80">${stickerArt(i)}</svg>${st?esc(g.name):'?'}${st===3?'<small>Gold!</small>':''}</div>`}).join('');$('#stk').insertAdjacentHTML('beforeend',`<h2 class="stkh">Little Explorers</h2>`+TODS.map(t=>{const p=todPlays(t.id);return `<div class="stk${p?' can':' lock'}${p>=3?' gold':''}"${p?` data-s="t${t.id}"`:''}><svg viewBox="0 0 80 80">${todSticker(t.id)}</svg>${p?esc(t.name):'?'}${p>=3?'<small>Gold!</small>':''}</div>`}).join(''));$('#stk').insertAdjacentHTML('afterbegin','<h2 class="stkh">Number Quest</h2>');const tt=TTS();$('#stk').insertAdjacentHTML('beforeend',`<h2 class="stkh">Forest</h2>`+['x','d'].flatMap(op=>TTK.map(n=>{const st=tt[op+n]||0;return `<div class="stk${st?' can':' lock'}${st===3?' gold':''}"${st?` data-s="f${op}${n}"`:''}><svg viewBox="0 0 80 80">${ttSticker(op,n)}</svg>${st?ttStkName(op,n):'?'}${st===3?'<small>Gold!</small>':''}</div>`})).join(''));$('#stk').insertAdjacentHTML('beforeend',`<h2 class="stkh">Mountain</h2>`+MBT.map((t,i)=>{const L=MBS(),st=[1,2,3,4,5].map(l=>L[i+1+'-'+l]||0),ok=st.every(Boolean),g=st.every(x=>x===3);return `<div class="stk${ok?' can':' lock'}${g?' gold':''}"${ok?` data-s="m${i+1}"`:''}><svg viewBox="0 0 80 80">${mbBadge(i+1)}</svg>${ok?t.name:'?'}${g?'<small>Gold!</small>':''}</div>`}).join(''));renderBoard();show('book')}
+function renderBook(){const ss=ST();$('#stk').innerHTML=STAGES.map((g,i)=>{if(g.hide)return '';const st=ss[g.k];return `<div class="stk${st?' can':' lock'}${st===3?' gold':''}"${st?` data-s="q${i}"`:''}><svg viewBox="0 0 80 80">${stickerArt(i)}</svg>${st?esc(g.name):'?'}${st===3?'<small>Gold!</small>':''}</div>`}).join('');$('#stk').insertAdjacentHTML('beforeend',`<h2 class="stkh">Little Explorers</h2>`+TODS.map(t=>{const p=todPlays(t.id);return `<div class="stk${p?' can':' lock'}${p>=3?' gold':''}"${p?` data-s="t${t.id}"`:''}><svg viewBox="0 0 80 80">${todSticker(t.id)}</svg>${p?esc(t.name):'?'}${p>=3?'<small>Gold!</small>':''}</div>`}).join(''));$('#stk').insertAdjacentHTML('afterbegin','<h2 class="stkh">Number Quest</h2>');const tt=TTS();$('#stk').insertAdjacentHTML('beforeend',`<h2 class="stkh">Forest</h2>`+['x','d'].flatMap(op=>TTK.map(n=>{const st=tt[op+n]||0;return `<div class="stk${st?' can':' lock'}${st===3?' gold':''}"${st?` data-s="f${op}${n}"`:''}><svg viewBox="0 0 80 80">${ttSticker(op,n)}</svg>${st?ttStkName(op,n):'?'}${st===3?'<small>Gold!</small>':''}</div>`})).join(''));$('#stk').insertAdjacentHTML('beforeend',`<h2 class="stkh">Mountain</h2>`+[...MBT.map((t,i)=>[t,i,MBS(),'m',mbBadge]),...MMT.map((t,i)=>[t,i,MMS(),'r',mmBadge])].map(([t,i,L,pre,art])=>{const st=[1,2,3,4,5].map(l=>L[i+1+'-'+l]||0),ok=st.every(Boolean),g=st.every(x=>x===3);return `<div class="stk${ok?' can':' lock'}${g?' gold':''}"${ok?` data-s="${pre}${i+1}"`:''}><svg viewBox="0 0 80 80">${art(i+1)}</svg>${ok?t.name:'?'}${g?'<small>Gold!</small>':''}</div>`}).join(''));renderBoard();show('book')}
 $('#bookb').onclick=()=>{sfx.ok();renderBook()};
 /* sticker board: tap a sticker to stick it, drag it anywhere */
 const BKEY=()=>'pnq-board-'+(player?player.id:'guest');
@@ -2467,7 +2653,7 @@ function bLoad(){try{return JSON.parse(lsGet(BKEY())||'[]')}catch(e){return []}}
 function bSave(b){lsSet(BKEY(),JSON.stringify(b))}
 function ttSticker(op,n){return `<circle cx="40" cy="40" r="36" fill="${TTC[n]}" stroke="#fff" stroke-width="5"/><circle cx="40" cy="40" r="38" fill="none" stroke="#3e3a48" stroke-width="2"/><svg x="15" y="9" width="50" height="50" viewBox="0 0 60 60">${ttIc(n)}</svg><rect x="22" y="57" width="36" height="17" rx="8.5" fill="#fff" stroke="#3e3a48" stroke-width="2"/><text x="40" y="70.5" font-size="13" font-weight="800" text-anchor="middle" fill="#3e3a48">${op==='x'?'×':'÷'}${n}</text>`}
 const ttStkName=(op,n)=>op==='x'?`Times ${n}`:`Divide by ${n}`;
-function bArt(k){if(k[0]==='m')return MBT[+k[1]-1]?mbBadge(+k[1]):'';if(k[0]==='f'){const op=k[1],n=+k.slice(2);return (op==='x'||op==='d')&&n>=1&&n<=TTN?ttSticker(op,n):''}if(k[0]==='q'){const i=+k.slice(1);return STAGES[i]?stickerArt(i):''}return TOD[k.slice(1)]?todSticker(k.slice(1)):''}
+function bArt(k){if(k[0]==='r')return MMT[+k[1]-1]?mmBadge(+k[1]):'';if(k[0]==='m')return MBT[+k[1]-1]?mbBadge(+k[1]):'';if(k[0]==='f'){const op=k[1],n=+k.slice(2);return (op==='x'||op==='d')&&n>=1&&n<=TTN?ttSticker(op,n):''}if(k[0]==='q'){const i=+k.slice(1);return STAGES[i]?stickerArt(i):''}return TOD[k.slice(1)]?todSticker(k.slice(1)):''}
 function renderBoard(){const b=bLoad(),el=$('#board');el.querySelectorAll('.pst,.bhint').forEach(e=>e.remove());
  b.forEach((p,n)=>{const a=bArt(p.k);if(!a)return;el.insertAdjacentHTML('beforeend',`<div class="pst" data-n="${n}" style="left:${p.x}%;top:${p.y}%"><svg viewBox="0 0 80 80">${a}</svg><button class="x" aria-label="Remove">×</button></div>`)});
  if(!b.length)el.insertAdjacentHTML('beforeend','<div class="bhint">Your stickers go here</div>');
@@ -2514,7 +2700,7 @@ function renderParent(){
   ${rows.map(x=>`<div class="srow"><b>${esc(x.g.name)}<br><span style="font-weight:500;font-size:13px">${esc(x.g.skill)}</span></b><span class="st">${'★'.repeat(x.stars)}${'☆'.repeat(3-x.stars)}</span>
    <span class="meta">${x.r?`Played ${x.r.p}× · ${x.acc}% correct · ${ago(x.r.t)}`:'Not played yet'}</span>${x.r?`<span class="acc"><span style="width:${x.acc}%"></span></span>`:''}</div>`).join('')}
   <h2 style="font-size:20px;margin-top:8px">Little Explorers</h2>${TODS.filter(t=>!t.zone).map(t=>{const n=((k.stats||{}).tod||{})[t.id]||0;return `<div class="srow"><b>${esc(t.name)}<br><span style="font-weight:500;font-size:13px">${esc(t.skill)}</span></b><span class="st">${n?'Played '+n+'×':'—'}</span></div>`}).join('')}
-  <h2 style="font-size:20px;margin-top:8px">Mountain</h2>${(()=>{const L=(k.stats||{}).mb||{};return MBT.map((t,i)=>`<div class="srow"><b>${t.name}<br><span style="font-weight:500;font-size:13px">${t.sub}</span></b><span class="st">${[1,2,3,4,5].reduce((a,l)=>a+(L[i+1+'-'+l]||0),0)} / 15 ★</span></div>`).join('')})()}
+  <h2 style="font-size:20px;margin-top:8px">Mountain</h2>${(()=>{const s=k.stats||{};return [...MBT.map((t,i)=>[t,i,s.mb||{}]),...MMT.map((t,i)=>[t,i,s.mm||{}])].map(([t,i,L])=>`<div class="srow"><b>${t.name}<br><span style="font-weight:500;font-size:13px">${t.sub}</span></b><span class="st">${[1,2,3,4,5].reduce((a,l)=>a+(L[i+1+'-'+l]||0),0)} / 15 ★</span></div>`).join('')})()}
   <button class="danger" data-reset="${ki}">Reset ${esc(k.name)}'s progress</button></div>`}).join('')
   :'<div class="pcard"><p style="margin:0">Add a child first, then their progress shows here.</p></div>';
  $('#plist').insertAdjacentHTML('beforeend',noExtra?'<p class="small">Tip: run the latest SQL in Supabase to save detailed progress.</p>':'');
