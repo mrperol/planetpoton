@@ -1119,6 +1119,16 @@ em{font-style:normal;color:#ffffff;-webkit-text-stroke:3px var(--ink);paint-orde
 #stage .tool::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .18 0 0 0 0 .13 0 0 0 0 .26 0 0 0 1.1 -.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:120px;mix-blend-mode:multiply;opacity:.45}
 
 #stage .tool.pdbare::after{display:none}
+/* drawn sprites that now stand where code drawings were */
+.gh img{width:100%;height:100%;display:block;object-fit:contain;filter:brightness(0) opacity(.2)}
+.mgslot.full .gh img{opacity:0}
+.gslot.mgslot.full .gh img{filter:none;opacity:1}
+#stage .sci img{max-width:100%;max-height:100%}
+/* painted scene backgrounds */
+.scsc.hasbg{background-color:#fff8ec;background-size:cover;background-position:center;background-repeat:no-repeat}
+.scsc.hasbg::after{display:none}
+.scsc.hasbg>svg .sbghide{visibility:hidden}
+.agsun{background:url(assets/sains-suria-matahari.webp) center/115% no-repeat;box-shadow:0 0 26px #ffd23f88}
 </style>
 <section id="play" class="scr">
  <div class="bar"><button class="chip" id="back">‹ Map</button><div class="ptitle"><h2 id="ptitle"></h2><div id="pips"></div></div></div>
@@ -2671,7 +2681,7 @@ const WORDS={A:'apple',B:'ball',C:'cat',D:'duck',E:'egg',F:'fish',G:'goat',H:'ha
 window.SCITR=window.SCITR||{};
 const L=(en,bm)=>{SCITR[en]=bm;return en};
 const SO='stroke="#3e3a48" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"';
-const sImg=f=>`<img src="assets/${f}.webp" alt="" draggable="false">`;
+const sImg=f=>`<img src="assets/${f}.webp" alt="" draggable="false" decoding="async">`;
 const sIco=v=>v.img?sImg(v.img):`<svg viewBox="0 0 64 64" aria-hidden="true">${v.svg}</svg>`;
 /* round helpers */
 function sciWin(msg,at,wait){S.lock=true;S.tries=0;sfx.ok();S.round++;pips();say(msg,'thumbs');burst(at&&at.getBoundingClientRect?at:null);setTimeout(next,wait||1700)}
@@ -3694,7 +3704,8 @@ const PLN=[
  {k:'saturn',n:L('Saturn','Zuhal'),c:'#f3d58a',r:13,ring:1,f:L('Saturn has beautiful rings.','Zuhal mempunyai gelang yang cantik.')},
  {k:'uranus',n:L('Uranus','Uranus'),c:'#8fe0e8',r:11,f:L('Uranus is a cold, blue-green planet.','Uranus ialah planet sejuk yang berwarna biru kehijauan.')},
  {k:'neptune',n:L('Neptune','Neptun'),c:'#4a6aff',r:11,f:L('Neptune is the farthest planet from the Sun.','Neptun ialah planet yang paling jauh dari Matahari.')}];
-const plSvg=p=>{const r=Math.min(22,p.r*1.35+6);return `${p.ring?`<ellipse cx="32" cy="32" rx="${r+10}" ry="${r*.35}" fill="none" stroke="#c9a85a" stroke-width="4"/>`:''}<circle cx="32" cy="32" r="${r}" fill="${p.c}" ${SO}/>${p.k==='earth'?`<path d="M22 26 C28 22 32 28 30 34 C26 38 20 34 22 26Z M36 38 C42 36 46 40 42 46 C38 48 34 44 36 38Z" fill="#5fd07a"/>`:p.k==='jupiter'?`<path d="M${32-r+3} 28 H${32+r-3} M${32-r+2} 36 H${32+r-2}" stroke="#b5703a" stroke-width="3"/>`:''}${p.ring?`<path d="M${32-r-10} 32 A${r+10} ${r*.35} 0 0 0 ${32+r+10} 32" fill="none" stroke="#c9a85a" stroke-width="4"/>`:''}`};
+const PLIMG={mercury:'utarid',venus:'zuhrah',earth:'bumi',mars:'marikh',jupiter:'musytari',saturn:'zuhal',uranus:'uranus',neptune:'neptun'};
+const plSvg=p=>{const r=Math.min(22,p.r*1.35+6);if(PLIMG[p.k]){const w=Math.min(64,(p.ring?2*(r+10):2*r)/.88);return `<image href="assets/sains-suria-${PLIMG[p.k]}.webp" x="${32-w/2}" y="${32-w/2}" width="${w}" height="${w}"/>`}return `${p.ring?`<ellipse cx="32" cy="32" rx="${r+10}" ry="${r*.35}" fill="none" stroke="#c9a85a" stroke-width="4"/>`:''}<circle cx="32" cy="32" r="${r}" fill="${p.c}" ${SO}/>${p.k==='earth'?`<path d="M22 26 C28 22 32 28 30 34 C26 38 20 34 22 26Z M36 38 C42 36 46 40 42 46 C38 48 34 44 36 38Z" fill="#5fd07a"/>`:p.k==='jupiter'?`<path d="M${32-r+3} 28 H${32+r-3} M${32-r+2} 36 H${32+r-2}" stroke="#b5703a" stroke-width="3"/>`:''}${p.ring?`<path d="M${32-r-10} 32 A${r+10} ${r*.35} 0 0 0 ${32+r+10} 32" fill="none" stroke="#c9a85a" stroke-width="4"/>`:''}`};
 const plIco=k=>({svg:plSvg(PLN.find(p=>p.k===k))});
 function angkasa(){return [()=>agOrder(0),()=>agOrder(1),agOrbit,agPulley][S.round]()}
 const ORB0=[17,25,33,41],ORB1=[8,11.5,15,18.5,25,31,37,43],OANG=[300,40,140,220,320,60,160,250],ODUR=[5,8,12,17,24,32,42,54];
@@ -4067,6 +4078,32 @@ function pdSvg(svg){if(PD.done.has(svg))return;PD.done.add(svg);
 function pdRoot(root){if(!root||!MO.on())return;pdDefs();root.querySelectorAll('svg').forEach(pdSvg);root.querySelectorAll('.tool').forEach(t=>{const b=getComputedStyle(t).backgroundColor;if(!b||b==='transparent'||/,\s*0\)$/.test(b))t.classList.add('pdbare')})}
 {const ob=new MutationObserver(()=>{const r=document.querySelector('#stage .sci');if(r)requestAnimationFrame(()=>pdRoot(r))});
  const go=()=>{const st=document.querySelector('#stage');if(st)ob.observe(st,{childList:true,subtree:true});else setTimeout(go,500)};go()}
+/* ===================== Makmal Sains: Perol's drawn sprites replace the code drawings where they exist ===================== */
+{const SPR=(m,o)=>{if(!m)return;for(const k in o)if(m[k])m[k].img='sains-'+o[k]};
+try{SPR(MOBJ,{"pencil": "tmagnet-pensel", "paper": "tmagnet-kertas", "band": "tmagnet-getah"})}catch(e){}
+try{SPR(SOAK,{"sponge": "serap-span", "towel": "serap-tuala", "tissue": "serap-tisu", "cotton": "serap-kapas", "bread": "serap-roti", "coin": "serap-syiling", "bag": "serap-beg-plastik", "marble": "serap-guli"})}catch(e){}
+try{SPR(EXI,{"torch": "bayang-lampu-suluh", "book": "bayang-buku"})}catch(e){}
+try{SPR(FLT,{"wood": "timbul-bongkah-kayu", "leaf": "timbul-daun", "pingpong": "timbul-bola-ping-pong", "bottle": "timbul-botol-kosong", "stone": "timbul-batu", "coin": "serap-syiling", "marble": "serap-guli"})}catch(e){}
+try{SPR(PHS,{"vinegar": "asid-cuka", "lime": "asid-limau", "water": "asid-air-suling", "saltw": "asid-air-garam", "orange": "asid-jus-oren", "soda": "asid-minuman-bergas", "tomato": "asid-jus-tomato", "sugarw": "asid-air-gula", "bsoda": "asid-air-soda", "soap": "asid-air-sabun", "toothpaste": "asid-ubat-gigi"})}catch(e){}
+try{SPR(SOLU,{"syrup": "larut-sirap", "sand": "larut-pasir", "pebble": "larut-batu-kerikil"})}catch(e){}
+try{SPR(SEPT,{"filter": "campuran-corong", "sieve": "campuran-penapis"})}catch(e){}
+try{SPR(LF,{"mountain": "bumi-gunung", "hill": "bumi-bukit", "valley": "bumi-lembah", "plain": "bumi-dataran", "river": "bumi-sungai", "lake": "bumi-tasik", "beach": "bumi-pantai", "island": "bumi-pulau"})}catch(e){}
+try{SPR(WSRC,{"rain": "sumberair-hujan", "river": "sumberair-sungai", "lake": "sumberair-tasik", "sea": "sumberair-laut"})}catch(e){}
+try{SPR(BUILD,{"body": "model-badan-kereta", "wheel": "model-roda", "cube": "model-bongkah", "pillar": "model-tiang", "deck": "model-papan-jambatan", "rail": "model-pagar"})}catch(e){}
+try{SPR(B3,{"cube": "bongkah-kubus", "cuboid": "bongkah-kuboid", "cyl": "bongkah-silinder", "cone": "bongkah-kon", "sphere": "bongkah-sfera", "pyr": "bongkah-piramid"})}catch(e){}
+try{SPR(BOBJ,{"cube": "bongkah-dadu", "cuboid": "bongkah-kotak-hadiah", "cyl": "bongkah-tin", "pyr": "bongkah-piramid-batu"})}catch(e){}
+}
+/* ===================== Makmal Sains: Perol's painted scene backgrounds (loaded only when that game opens) ===================== */
+{const SBG=new Set(['hidup','deria','alatderia','haiwan','kebun','keluarga','telur','kitar','tumbesaran','makanan','cerna','tabiat','biak','bmagnet','tmagnet','kmagnet','kuatmagnet','campuran','luas','timbul','asid','bumi','tanah','sumberair','aliranair','suria','bentuk','bongkah','model']);
+let cur=null;
+const clearBack=sc=>{const sv=sc.querySelector(':scope>svg');if(!sv||!sv.viewBox||!sv.viewBox.baseVal)return;const vb=sv.viewBox.baseVal;if(!vb.width)return;
+ for(const el of sv.children){if(!/^(rect|path|ellipse|circle)$/.test(el.tagName))continue;let bb;try{bb=el.getBBox()}catch(e){continue}
+  if(bb.width>=vb.width*.9&&bb.height>=vb.height*.9)el.classList.add('sbghide')}};
+const apply=sc=>{if(!cur||sc.__sbg===cur)return;sc.__sbg=cur;sc.classList.add('hasbg');sc.style.backgroundImage=`url(assets/sains-${cur}-latar.webp)`;try{clearBack(sc)}catch(e){}};
+const scan=()=>{const st=document.getElementById('stage');if(st&&cur)st.querySelectorAll('.scsc').forEach(apply)};
+for(const id in SCIG){const f=SCIG[id];SCIG[id]=(...a)=>{cur=SBG.has(id)?id:null;const r=f(...a);try{scan()}catch(e){}return r}}
+const go=()=>{const st=document.getElementById('stage');if(!st)return setTimeout(go,300);new MutationObserver(()=>{if(cur)scan()}).observe(st,{childList:true,subtree:true})};go();
+window.__sbgOff=()=>{cur=null};}
 
 const TODS=[
  {id:'abc',name:'ABC 123',color:'#ff5fa8',free:false,rounds:36,intro:"Let's learn letters and numbers!",skill:'Letters A to Z and numbers 1 to 10',tip:'Point out letters on signs, cereal boxes and books.'},
@@ -5144,6 +5181,7 @@ async function drawCard(d,cv){cv=cv||$('#adCv');const c=cv.getContext('2d'),W=10
 function cardBlob(cv){return new Promise(r=>{try{cv.toBlob(b=>r(b),'image/png')}catch(e){r(null)}})}
 const inFrame=(()=>{try{return window.top!==window.self}catch(e){return true}})();
 function getDl(){return Promise.resolve(null)}
+
 function cardText(d){if(!d.ejen)return `Hai ${d.nama}! 💛
 
 Terima kasih kerana membeli Planet Poton! Poton dah tak sabar nak belajar dan bermain dengan si manja anda.
