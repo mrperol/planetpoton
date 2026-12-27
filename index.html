@@ -1129,6 +1129,25 @@ em{font-style:normal;color:#ffffff;-webkit-text-stroke:3px var(--ink);paint-orde
 .scsc.hasbg::after{display:none}
 .scsc.hasbg>svg .sbghide{visibility:hidden}
 .agsun{background:url(assets/sains-suria-matahari.webp) center/115% no-repeat;box-shadow:0 0 26px #ffd23f88}
+/* Perol's sprites inside scenes */
+.bnslot img.bnimg{width:100%;height:100%;display:block;object-fit:fill}
+.shobj img{width:100%;height:100%;display:block;object-fit:contain}
+.sotorch img{width:100%;height:100%;object-fit:contain}
+.spmix .cin img.spjar{width:auto;height:92%;max-width:70%;object-fit:contain}
+.spmix.sep .cin img.spjar{opacity:.55;filter:saturate(.7)}
+.uftank.img{border:none;background:url(assets/sains-timbul-tangki.webp) center/100% 100% no-repeat;width:52%;height:42%}
+.uftank.img .ufwater{display:none}
+.uptube.img{border:none;background:none;overflow:visible}
+.uptube.img .upliq{left:12%;right:12%;bottom:6%;border-radius:0 0 999px 999px}
+.uptube.img::after{content:'';position:absolute;inset:-4% -14% -2%;background:url(assets/sains-asid-tabung-uji-tegak.webp) center/100% 100% no-repeat;mix-blend-mode:multiply;pointer-events:none}
+.upchart img.upbar{width:100%;height:12px;object-fit:fill;border-radius:4px}
+.jktank img{width:100%;height:100%;display:block;object-fit:contain}
+.apload img{width:100%;height:100%;object-fit:contain}
+.clippile i img{width:100%;height:100%;object-fit:contain}
+.aidwho{position:absolute;right:3%;top:6%;width:17%;height:54%;z-index:1;pointer-events:none}
+.aidwho img{width:100%;height:100%;object-fit:contain;object-position:top}
+.clippile i{width:22%}
+.aidwho{width:22%;height:62%;right:1%;top:4%}
 </style>
 <section id="play" class="scr">
  <div class="bar"><button class="chip" id="back">‹ Map</button><div class="ptitle"><h2 id="ptitle"></h2><div id="pips"></div></div></div>
@@ -2837,7 +2856,7 @@ const AIDQ2=[
  {k:'lens',q:L('The words are tiny! Move the magnifier and find the hidden star.','Tulisan ini kecil! Gerakkan kanta pembesar dan cari bintang tersembunyi.'),ok:L('You found it! A magnifying glass makes small things look bigger.','Kamu jumpa! Kanta pembesar menjadikan benda kecil kelihatan lebih besar.')}];
 function deriaAid(a){const opts=shuffle([a.k,...shuffle(['glasses','hear','cane','braille'].filter(k=>k!==a.k)).slice(0,2)]);
  T.innerHTML=`<div class="sci"><div class="scsc scfix drsc2 aid-${a.k}"><svg viewBox="0 0 240 200" class="dface ${a.mode||''}">${a.k==='glasses'?`<defs><filter id="scblur" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g class="board"><rect x="8" y="14" width="80" height="56" rx="6" fill="#fff" ${SO}/><g class="blur"><text x="48" y="40" font-size="18" font-weight="800" text-anchor="middle" fill="#3e3a48">A B C</text><text x="48" y="60" font-size="13" font-weight="700" text-anchor="middle" fill="#4aa8ff">1+2=3</text></g></g>`:''}${a.k==='hear'?`<image href="assets/abc-xylophone.webp" x="8" y="18" width="64" height="48"/><g class="wav">${[0,1,2].map(i=>`<path d="M${80+i*9} 30 q7 14 0 28" fill="none" stroke="#4aa8ff" stroke-width="3.5" stroke-linecap="round"/>`).join('')}</g>`:''}${a.k==='cane'?`<path d="M0 196 H240" ${SO}/><path d="M22 196 q8 -14 18 0Z" fill="#a8a3b3" ${SO}/><circle class="ping" cx="34" cy="192" r="10" fill="none" stroke="#ff8a4c" stroke-width="3"/>`:''}${faceSVG(a.mode||'')}</svg>
- ${opts.map((k,i)=>tool(k,AID[k],18+i*32,90,'aidt')).join('')}</div>
+ ${({glasses:'aiman',hear:'datuk',cane:'pak-ali',braille:'mei-ling'})[a.k]?`<span class="aidwho">${sImg('sains-alatderia-'+({glasses:'aiman',hear:'datuk',cane:'pak-ali',braille:'mei-ling'})[a.k])}</span>`:''}${opts.map((k,i)=>tool(k,AID[k],18+i*32,90,'aidt')).join('')}</div>
  <p class="schint">${L('Drag a helper onto the person.','Seret alat bantu kepada orang itu.')}</p></div>`;
  const sc=T.querySelector('.drsc2'),sv=sc.querySelector('.dface'),parts=[...sv.querySelectorAll('.fo')],target=sv.querySelector(`.fo[data-o="${a.to}"]`);const okT=[...sv.querySelectorAll(`.fo[data-o="${a.to}"]`)];
  if(a.k==='hear')later(()=>drSound('xy'),500);
@@ -3067,7 +3086,7 @@ function mgCar(){const carP=pick(['N','S']),startSame=Math.random()<.5,handR=sta
  m.__push=()=>{for(let i=0;i<40&&!S.lock;i++){m.style.left=(car.offsetLeft-car.offsetWidth/2-m.offsetWidth/2-30)+'px';move()}};
  ask(L('Can you push the car to the flag without touching it? Use your magnet!','Bolehkah kamu tolak kereta ke bendera tanpa menyentuhnya? Gunakan magnet kamu!'))}
 function mgStrong(){const cnt=shuffle([1,3,5]),ABC=['A','B','C'],weak=Math.random()<.4,best=weak?Math.min(...cnt):Math.max(...cnt),ix=cnt.indexOf(best);const tested=new Set();
- T.innerHTML=`<div class="sci"><div class="scsc scfix mgsc2 strsc2"><i class="mgrod2"></i><span class="clippile" style="left:50%;top:86%">${[0,1,2,3,4,5,6,7].map(i=>`<i style="left:${8+i*10}%;top:${(i%3)*18}%;rotate:${i*37}deg">${sIco(MOBJ.clip)}</i>`).join('')}</span>
+ T.innerHTML=`<div class="sci"><div class="scsc scfix mgsc2 strsc2"><i class="mgrod2"></i><span class="clippile" style="left:50%;top:86%">${[0,1,2,3,4,5,6,7].map(i=>`<i style="left:${8+i*10}%;top:${(i%3)*18}%;rotate:${i*37}deg">${sImg('sains-kuatmagnet-rantai-klip')}</i>`).join('')}</span>
  ${cnt.map((c,i)=>`<span class="tool mgs" data-i="${i}" style="left:${22+i*28}%;top:7%"><b>${ABC[i]}</b>${mgBar('S','N')}<span class="mgch"></span></span>`).join('')}</div>
  <p class="schint" id="sthint">${L('Drag each magnet into the paper clips.','Seret setiap magnet ke dalam timbunan klip kertas.')}</p></div>`;
  const sc=T.querySelector('.strsc2'),pile=sc.querySelector('.clippile'),ms=[...sc.querySelectorAll('.mgs')],hint=T.querySelector('#sthint');let asking=false;
@@ -3141,7 +3160,7 @@ function bumiLand(n){if(!S.bm)S.bm={sets:(()=>{const k=shuffle(Object.keys(LF));
  const stars=[[8,8],[20,30],[86,12],[92,40],[6,52],[14,76],[90,70],[70,6],[40,4],[60,96]].map(([x,y],i)=>`<i class="gstar" style="left:${x}%;top:${y}%;animation-delay:${i*.3}s"></i>`).join('');
  const land=`<g fill="#5fd07a" stroke="#2f8f4e" stroke-width="2.5" stroke-linejoin="round"><path d="M40 52 C52 40 74 44 78 58 C84 74 66 86 54 80 C42 76 30 66 40 52Z"/><path d="M118 40 C132 34 152 44 150 60 C148 72 128 74 120 64 C112 56 108 46 118 40Z"/><path d="M126 116 C140 108 162 118 158 136 C154 152 132 156 124 144 C116 134 114 122 126 116Z"/><path d="M44 120 C56 112 72 120 70 134 C68 146 52 150 44 142 C36 134 34 126 44 120Z"/><path d="M86 92 C94 86 108 90 106 100 C104 110 92 112 86 106 C80 100 80 96 86 92Z"/></g>`;
  T.innerHTML=`<div class="sci"><div class="scsc scfix bmsc3">${stars}
-  <div class="globe"><div class="gspin" style="--a:0deg"><svg class="gball" viewBox="0 0 200 200"><defs><radialGradient id="gocean" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#2f86e0"/></radialGradient></defs><circle cx="100" cy="100" r="96" fill="url(#gocean)" stroke="#3e3a48" stroke-width="4"/>${land}</svg>
+  <div class="globe"><div class="gspin" style="--a:0deg"><svg class="gball" viewBox="0 0 200 200"><defs><radialGradient id="gocean" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#2f86e0"/></radialGradient></defs><image href="assets/sains-bumi-globe.webp" x="-9" y="-9" width="218" height="218"/></svg>
    ${sl.map((k,i)=>`<span class="garm" style="--t:${i*90}deg"><span class="mgslot lfslot gslot" data-k="${k}" data-t="${i*90}"><span class="gh">${sIco(LF[k])}</span><b>${LF[k].n}</b></span></span>`).join('')}</div><i class="gshine"></i></div>
   <button class="grot l" type="button" aria-label="${L('Turn left','Pusing ke kiri')}">⟲</button><button class="grot r" type="button" aria-label="${L('Turn right','Pusing ke kanan')}">⟳</button>
   ${ks.map((k,i)=>tool(k,LF[k],14+i*24,90,'lft bmcard')).join('')}</div><p class="schint" id="bmhint">${L('Turn the Earth, then drag a card onto the empty space at the top.','Pusingkan bumi, kemudian seret kad ke ruang kosong di bahagian atas.')}</p></div>`;
@@ -3177,7 +3196,7 @@ function bumiWater(){const done=new Set();let asking=false;
  fs.forEach(f=>{f.onclick=()=>{if(!asking||S.lock)return;sfx.tap();if(f.dataset.k==='sand'){f.classList.add('right');sciWin(L('Right! Water flows quickly through sandy soil because it has big air spaces. Clay soil holds the most water.','Betul! Air cepat mengalir melalui tanah pasir kerana ruang udaranya besar. Tanah liat paling banyak menakung air.'),f,3000)}else sciMiss(f,L('Compare the water in the cups again.','Banding semula air di dalam cawan.'),sc.querySelector('.funnel[data-k="sand"]'))};f.__pour=()=>pour(f)});
  ask(L('Let us test three kinds of soil. Pour water on each one and see how much water comes out.','Jom uji tiga jenis tanah. Tuang air ke atas setiap satu dan lihat berapa banyak air yang keluar.'))}
 function bumiPlant(){const done=new Set();let asking=false;
- T.innerHTML=`<div class="sci"><div class="scsc scfix mgsc2 spsc2">${soilRow('spot',k=>`<svg class="sp3" viewBox="0 0 60 70"><g class="pl"><path d="M30 44 V20" stroke="#3fae6a" stroke-width="4" stroke-linecap="round"/><path d="M30 30 C20 30 16 22 16 16 C26 16 30 22 30 30Z M30 26 C40 26 44 18 44 12 C34 12 30 18 30 26Z" fill="#5fd07a" ${SO}/><circle class="flw" cx="30" cy="16" r="6" fill="#ff7ab6" ${SO}/></g><path d="M8 44 H52 L46 68 H14Z" fill="${SOIL[k].c}" ${SO}/></svg>`)}
+ T.innerHTML=`<div class="sci"><div class="scsc scfix mgsc2 spsc2">${soilRow('spot',k=>`<svg class="sp3" viewBox="0 0 60 70"><g class="pl"><path d="M30 44 V20" stroke="#3fae6a" stroke-width="4" stroke-linecap="round"/><path d="M30 30 C20 30 16 22 16 16 C26 16 30 22 30 30Z M30 26 C40 26 44 18 44 12 C34 12 30 18 30 26Z" fill="#5fd07a" ${SO}/><circle class="flw" cx="30" cy="16" r="6" fill="#ff7ab6" ${SO}/></g><image href="assets/sains-tanah-tanah-${({sand:'pasir',clay:'liat',black:'hitam'})[k]}.webp" x="4" y="34" width="52" height="36"/></svg>`)}
  ${tool('sprout',{svg:`<path d="M32 54 V30" stroke="#3fae6a" stroke-width="4" stroke-linecap="round"/><path d="M32 38 C22 38 18 30 18 24 C28 24 32 30 32 38Z M32 34 C42 34 46 26 46 20 C36 20 32 26 32 34Z" fill="#5fd07a" ${SO}/><ellipse cx="32" cy="54" rx="10" ry="5" fill="#8a5232" ${SO}/>`},12,14,'sptool')}</div><p class="schint" id="sphint2">${L('Plant a seedling in each pot.','Tanam anak pokok di dalam setiap pasu.')}</p></div>`;
  const sc=T.querySelector('.spsc2'),ps=[...sc.querySelectorAll('.spot')],hint=T.querySelector('#sphint2');
  const plant=f=>{const k=f.dataset.k;if(done.has(k))return;done.add(k);f.classList.add('grow-'+k);sfx.star(done.size);
@@ -3193,7 +3212,8 @@ const SH2={
  sq:{n:L('Square','Segi empat sama'),c:'#4aa8ff',svg:c=>`<rect x="10" y="10" width="44" height="44" rx="3" fill="${c}" ${SO}/>`},
  rect:{n:L('Rectangle','Segi empat tepat'),c:'#ffd23f',svg:c=>`<rect x="18" y="4" width="28" height="56" rx="3" fill="${c}" ${SO}/>`},
  circ:{n:L('Circle','Bulatan'),c:'#5fd07a',svg:c=>`<circle cx="32" cy="32" r="24" fill="${c}" ${SO}/>`}};
-const sh2=k=>({svg:SH2[k].svg(SH2[k].c)});
+const SH2IMG={tri:'segi-tiga',sq:'segi-empat-sama',rect:'segi-empat-tepat',circ:'bulatan'};
+const sh2=k=>({svg:SH2[k].svg(SH2[k].c),img:'sains-bentuk-'+SH2IMG[k]});
 const BPICS={
  house:{q:L('Build a house with shapes! Drag each shape into its place.','Bina rumah dengan bentuk! Seret setiap bentuk ke tempatnya.'),ok:L('A lovely house! The roof is a triangle, the wall is a square, the door is a rectangle and the windows are circles.','Rumah yang cantik! Bumbung segi tiga, dinding segi empat sama, pintu segi empat tepat dan tingkap bulatan.'),
   bg:`<path d="M0 154 H240 V200 H0Z" fill="#a6e39a"/><path d="M0 154 H240" ${SO}/><g class="smoke"><circle cx="170" cy="30" r="6" fill="#e6e8f2"/><circle cx="178" cy="18" r="8" fill="#e6e8f2"/></g>`,
@@ -3221,7 +3241,7 @@ function binaPic(pk){const P=BPICS[pk];let placed=0;const ks=P.slots.map(s=>s[0]
  ${shuffle(Object.keys(SH2)).map((k,i)=>tool(k,sh2(k),14+i*24,90,'bnt')).join('')}</div><p class="schint">${L('Drag a shape onto a dotted space. You can use a shape again.','Seret bentuk ke ruang bertitik. Bentuk boleh digunakan berulang kali.')}</p></div>`;
  const sc=T.querySelector('.bnsc'),slots=[...sc.querySelectorAll('.bnslot')];
  sc.querySelectorAll('.tool').forEach(t=>sciDrag(t,{box:sc,targets:()=>slots.filter(s=>!s.classList.contains('full')),drop:h=>{if(!h)return false;const k=t.dataset.k;
-  if(h.dataset.k===k){h.classList.add('full');h.innerHTML=`<svg viewBox="0 0 64 64" preserveAspectRatio="none">${SH2[k].svg(SH2[k].c)}</svg>`;placed++;sfx.star(placed);
+  if(h.dataset.k===k){h.classList.add('full');h.innerHTML=`<img class="bnimg" src="assets/sains-bentuk-${SH2IMG[k]}.webp" alt="" draggable="false">`;placed++;sfx.star(placed);
    if(placed===slots.length){sc.classList.add('done');later(()=>sfx.whoosh(),300);sciWin(P.ok,sc,3200)}else say(L(`Yes, a ${lo(SH2[k].n)}!`,`Ya, ${lo(SCITR[SH2[k].n])}!`),'thumbs');return false}
   sciMiss(t,L(`That is a ${lo(SH2[k].n)}. It does not fit this space.`,`Itu ${lo(SCITR[SH2[k].n])}. Bentuk itu tidak sesuai di ruang ini.`),null);return false}}));
  ask(P.q)}
@@ -3386,8 +3406,8 @@ const SEPT={
  sun:{n:L('sunlight','cahaya matahari'),svg:ICO.sun.svg}};
 function eksperimen(){return [exShadowMove,exShadowObj,exCircuit,exConduct,exDissolve,exSeparate][S.round]()}
 function exShadowMove(){
- T.innerHTML=`<div class="sci"><div class="scsc scfix exsc shsc"><i class="shground"></i><span class="shbeam"></span><span class="shobj"><svg viewBox="0 0 64 64">${CYC.tree.st[3].svg}</svg></span><span class="shd"></span>
-  <span class="shcat"><img src="assets/animal-cat.webp" alt="" draggable="false"></span><span class="shspot"></span>${tool('torch',EXI.torch,10,62,'shtorch')}</div>
+ T.innerHTML=`<div class="sci"><div class="scsc scfix exsc shsc"><i class="shground"></i><span class="shbeam"></span><span class="shobj"><img src="assets/sains-bayang-pokok.webp" alt="" draggable="false" decoding="async"></span><span class="shd"></span>
+  <span class="shcat"><img src="assets/sains-bayang-kucing.webp" alt="" draggable="false" decoding="async"></span><span class="shspot"></span>${tool('torch',EXI.torch,10,62,'shtorch')}</div>
   <p class="schint">${L('Move the torch left and right. Watch the shadow!','Gerakkan lampu suluh ke kiri dan ke kanan. Perhatikan bayangnya!')}</p></div>`;
  const sc=T.querySelector('.shsc'),t=sc.querySelector('.shtorch'),sh=sc.querySelector('.shd'),bm=sc.querySelector('.shbeam'),cat=sc.querySelector('.shcat');let won=false,dropped=false;
  const tx=()=>{const v=t.style.left;return v.endsWith('%')?parseFloat(v):parseFloat(v)/(sc.clientWidth||1)*100};
@@ -3403,7 +3423,7 @@ function exShadowMove(){
  ask(L("The cat is hot! Make the tree's shadow reach the cat.",'Kucing kepanasan! Buat bayang pokok sampai kepada kucing.'))}
 function exShadowObj(){const op=Object.keys(EXI).filter(k=>EXI[k].g===1),tr=Object.keys(EXI).filter(k=>EXI[k].g===0);const ks=shuffle(shuffle(op).slice(0,2).concat(shuffle(tr).slice(0,2)));
  T.innerHTML=`<div class="sci"><div class="scsc scfix tzsc exsc sosc">${tZones(L('Makes a shadow','Membentuk bayang'),L('No shadow','Tidak membentuk bayang'))}
-  <span class="sotorch"><svg viewBox="0 0 64 64">${EXI.torch.svg}</svg></span><span class="sobeam"></span><span class="sowall"><i class="sosh"></i></span><span class="sostn"></span>
+  <span class="sotorch">${sIco(EXI.torch)}</span><span class="sobeam"></span><span class="sowall"><i class="sosh"></i></span><span class="sostn"></span>
   ${cTray(ks,k=>EXI[k])}</div><p class="schint">${L('Put an object in the light and look at the wall.','Letakkan objek dalam cahaya dan lihat dinding.')}</p></div>`;
  const sc=T.querySelector('.sosc'),st=sc.querySelector('.sostn'),wsh=sc.querySelector('.sosh');
  wireTest({sc,station:st,total:4,zones:{1:sc.querySelector('.tz.yes'),0:sc.querySelector('.tz.no')},reset:()=>{wsh.innerHTML='';wsh.className='sosh'},
@@ -3446,7 +3466,7 @@ function exDissolve(){const y=Object.keys(SOLU).filter(k=>SOLU[k].g===1),n=Objec
   end:L('Things that dissolve are soluble.','Bahan yang larut dalam air dinamakan bahan larut.')});
  ask(L('Which things dissolve in water? Test them.','Bahan manakah yang larut dalam air? Ujinya.'))}
 function exSeparate(){const ms=shuffle(Object.keys(MIX)),P=[[25,21],[75,21],[25,55],[75,55]];
- T.innerHTML=`<div class="sci"><div class="scsc scfix exsc spsc3">${ms.map((m,i)=>`<span class="cslot spmix m-${m}" data-k="${m}" style="left:${P[i][0]}%;top:${P[i][1]}%;width:40%"><span class="cin"><span class="spbk"><i class="spa" style="background:${MIX[m].a}"></i><i class="spb" style="--c:${MIX[m].b}"></i></span></span><b>${LC(MIX[m].n)}</b></span>`).join('')}
+ T.innerHTML=`<div class="sci"><div class="scsc scfix exsc spsc3">${ms.map((m,i)=>`<span class="cslot spmix m-${m}" data-k="${m}" style="left:${P[i][0]}%;top:${P[i][1]}%;width:40%"><span class="cin"><img class="spjar" src="assets/sains-campuran-balang-${({sandwater:'pasir-air',nailsand:'besi-pasir',pebsand:'beras-batu',saltwater:'air-garam'})[m]}.webp" alt="" draggable="false"></span><b>${LC(MIX[m].n)}</b></span>`).join('')}
   ${cTray(shuffle(Object.keys(SEPT)),k=>SEPT[k])}</div><p class="schint">${L('Drag the right tool to each mixture to separate it.','Seret alat yang betul ke setiap campuran untuk mengasingkannya.')}</p></div>`;
  const sc=T.querySelector('.spsc3');
  wireCards({sc,total:4,check:(k,h)=>MIX[h.dataset.k].tool===k?true:L(`The ${SEPT[k].n} cannot separate ${MIX[h.dataset.k].n}. Try another tool.`,`${cap(SCITR[SEPT[k].n])} tidak dapat mengasingkan ${SCITR[MIX[h.dataset.k].n]}. Cuba alat lain.`),
@@ -3482,7 +3502,7 @@ function jtJourney(){const P={rain:[20,14],river:[33,42],lake:[58,58],sea:[84,70
   done:()=>sciWin(L('Then the water flows to the sea. Rain, rivers, lakes and the sea are natural sources of water.','Kemudian air mengalir ke laut. Hujan, sungai, tasik dan laut ialah sumber air semula jadi.'),sc,4000)});
  ask(L('Where does our water come from? Follow the water from the sky to the sea.','Dari manakah air kita datang? Ikut perjalanan air dari langit ke laut.'))}
 function jtTank(){let won=false;
- T.innerHTML=`<div class="sci"><div class="scsc scfix jtsc jksc"><i class="jkpole"></i><span class="jktank" style="top:76%"><svg viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="44" rx="6" fill="#8fd3ff" ${SO}/><path d="M10 26 H54" stroke="#fff" stroke-width="3"/><rect x="28" y="52" width="8" height="8" fill="#c9ced8" ${SO}/></svg></span>
+ T.innerHTML=`<div class="sci"><div class="scsc scfix jtsc jksc"><i class="jkpole"></i><span class="jktank" style="top:76%"><img src="assets/sains-aliranair-tangki-atas.webp" alt="" draggable="false" decoding="async"></span>
   <svg class="jkhose" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="jkh" d=""/><path class="jkw" d=""/></svg>
   <span class="jkpot"><svg viewBox="0 0 64 64"><path d="M14 36 H50 L46 58 H18Z" fill="#d98a5a" ${SO}/><path class="jkst" d="M32 36 V16" stroke="#3fae6a" stroke-width="4" stroke-linecap="round"/><g class="jkfl"><circle cx="32" cy="14" r="5" fill="#ffd23f" ${SO}/>${[0,72,144,216,288].map(a=>`<ellipse cx="32" cy="6" rx="4" ry="6" transform="rotate(${a} 32 14)" fill="#ff7ab6" ${SO}/>`).join('')}</g></svg></span>
   <i class="jkhand">↕</i></div><p class="schint">${L('Drag the water tank up and down.','Seret tangki air ke atas dan ke bawah.')}</p></div>`;
@@ -3500,7 +3520,7 @@ function jtTank(){let won=false;
 function jtTilt(){let won=false;
  T.innerHTML=`<div class="sci"><div class="scsc scfix jtsc jtlsc"><span class="jtrough"><svg viewBox="0 0 200 30" preserveAspectRatio="none"><path d="M2 4 V20 C2 26 198 26 198 20 V4" fill="#c9ced8" stroke="#3e3a48" stroke-width="3"/><path class="jtwater" d="M90 18 H110" stroke="#4aa8ff" stroke-width="8" stroke-linecap="round"/></svg></span>
   <span class="jtcan">${sIco(KBT.can)}</span><span class="jtplant"><svg viewBox="0 0 64 64">${CYC.tree.st[1].svg}</svg></span><span class="jtpud"></span>
-  ${cSlot('L',16,76,18,'','',' jtsl')}${cSlot('R',84,76,18,'','',' jtsl')}${tool('brick',{svg:`<rect x="6" y="20" width="52" height="26" rx="3" fill="#d9663a" ${SO}/><path d="M6 33 H58 M24 20 V33 M40 33 V46" stroke="#a8401b" stroke-width="2"/>`},50,90,'jtbrick')}</div>
+  ${cSlot('L',16,76,18,'','',' jtsl')}${cSlot('R',84,76,18,'','',' jtsl')}${tool('brick',{img:'sains-aliranair-bata',svg:`<rect x="6" y="20" width="52" height="26" rx="3" fill="#d9663a" ${SO}/><path d="M6 33 H58 M24 20 V33 M40 33 V46" stroke="#a8401b" stroke-width="2"/>`},50,90,'jtbrick')}</div>
   <p class="schint">${L('Put the brick under one end of the gutter.','Letakkan bata di bawah salah satu hujung longkang.')}</p></div>`;
  const sc=T.querySelector('.jtlsc'),b=sc.querySelector('.jtbrick'),slots=[...sc.querySelectorAll('.jtsl')];
  sciDrag(b,{box:sc,targets:()=>slots,drop:h=>{if(!h||won)return false;sciPlace(b,h,sc);sc.classList.remove('tL','tR');void sc.offsetWidth;sc.classList.add('t'+h.dataset.k);
@@ -3661,7 +3681,7 @@ const FLT={
  coin:{n:L('coin','duit syiling'),g:0,svg:EXC.coin.svg},key:{n:L('key','kunci'),g:0,svg:EXC.key.svg},
  marble:{n:L('glass marble','guli kaca'),g:0,svg:SOAK.marble.svg}};
 function ukFloat(){const y=Object.keys(FLT).filter(k=>FLT[k].g===1),n=Object.keys(FLT).filter(k=>FLT[k].g===0);const ks=shuffle(freshPick(y,2).concat(freshPick(n,2)));
- T.innerHTML=`<div class="sci"><div class="scsc scfix tzsc uksc ufsc">${tZones(L('Floats','Timbul'),L('Sinks','Tenggelam'))}<span class="uftank"><i class="ufwater"></i><span class="ufobj"></span></span>${cTray(ks,k=>FLT[k])}</div>
+ T.innerHTML=`<div class="sci"><div class="scsc scfix tzsc uksc ufsc">${tZones(L('Floats','Timbul'),L('Sinks','Tenggelam'))}<span class="uftank img"><i class="ufwater"></i><span class="ufobj"></span></span>${cTray(ks,k=>FLT[k])}</div>
   <p class="schint">${L('Drop each object into the water. Does it float or sink?','Masukkan setiap objek ke dalam air. Adakah ia timbul atau tenggelam?')}</p></div>`;
  const sc=T.querySelector('.ufsc'),tk=sc.querySelector('.uftank'),ob=tk.querySelector('.ufobj');
  wireTest({sc,station:tk,total:4,dy:-60,zones:{1:sc.querySelector('.tz.yes'),0:sc.querySelector('.tz.no')},reset:()=>{ob.className='ufobj';ob.innerHTML=''},
@@ -3685,7 +3705,7 @@ const PHS={
 const PHN={a:{n:L('Acid','Asid'),c:'#ff5a5a',f:L('Acids taste sour.','Asid berasa masam.')},n:{n:L('Neutral','Neutral'),c:'#5fd07a',f:L('Neutral things are neither acid nor alkali.','Bahan neutral bukan asid dan bukan alkali.')},b:{n:L('Alkali','Alkali'),c:'#7a5cff',f:L('Alkalis feel slippery, like soap.','Alkali terasa licin seperti sabun.')}};
 function ukPH(){const pick=['a','n','b'].map(g=>freshPick(Object.keys(PHS).filter(k=>PHS[k].g===g),1)[0]);const rest=freshPick(Object.keys(PHS).filter(k=>!pick.includes(k)),1)[0];const ks=shuffle(pick.concat([rest]));
  T.innerHTML=`<div class="sci"><div class="scsc scfix uksc upsc">${['a','n','b'].map((g,i)=>`<div class="lvz tz3 z-${g}" style="left:${3+i*32.3}%"><b>${PHN[g].n}</b><span class="lvkeep"></span></div>`).join('')}
-  <span class="uptube"><i class="upliq"></i></span><span class="upchart">${['a','n','b'].map(g=>`<i style="background:${PHN[g].c}">${PHN[g].n}</i>`).join('')}</span>${cTray(ks,k=>PHS[k])}</div>
+  <span class="uptube img"><i class="upliq"></i></span><span class="upchart"><img class="upbar" src="assets/sains-asid-carta-ph.webp" alt="" draggable="false">${['a','n','b'].map(g=>`<i style="background:${PHN[g].c}">${PHN[g].n}</i>`).join('')}</span>${cTray(ks,k=>PHS[k])}</div>
   <p class="schint">${L('Pour each one into the tube with the colour tester. Look at the colour!','Tuang setiap bahan ke dalam tabung uji yang ada penunjuk warna. Lihat warnanya!')}</p></div>`;
  const sc=T.querySelector('.upsc'),tb=sc.querySelector('.uptube'),liq=tb.querySelector('.upliq');
  wireTest({sc,station:tb,total:4,dy:-70,zones:{a:sc.querySelector('.z-a'),n:sc.querySelector('.z-n'),b:sc.querySelector('.z-b')},reset:()=>{liq.style.background='';tb.classList.remove('mix')},
@@ -3739,8 +3759,8 @@ function agOrbit(){let tot=0,last=null,won=false;
 function agPulley(){let has=false,won=false,pull=0;
  T.innerHTML=`<div class="sci"><div class="scsc scfix agsc apsc"><i class="apbld"></i><i class="apwin"><img src="assets/poton-wave.webp" alt="" draggable="false"></i><i class="apbeam"></i>
   ${cSlot('hook',62,15,16,'','','aphook')}<svg class="aprope" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="ar1" d=""/><path class="ar2" d=""/></svg>
-  <span class="apload" style="top:80%"><svg viewBox="0 0 64 64"><path d="M12 22 H52 L48 58 H16Z" fill="#4aa8ff" ${SO}/><path d="M12 22 C12 8 52 8 52 22" fill="none" stroke="#3e3a48" stroke-width="3"/><g fill="#ff9c6e" ${SO}><circle cx="26" cy="20" r="7"/><circle cx="38" cy="18" r="7"/></g></svg></span>
-  <span class="aphand" style="top:60%"></span>${tool('pulley',{svg:`<circle cx="32" cy="34" r="18" fill="#c9ced8" ${SO}/><circle cx="32" cy="34" r="12" fill="none" stroke="#8a94b0" stroke-width="3"/><circle cx="32" cy="34" r="4" fill="#3e3a48"/><path d="M32 16 V6 M24 6 H40" stroke="#3e3a48" stroke-width="4" stroke-linecap="round"/>`},20,88,'appul')}</div>
+  <span class="apload" style="top:80%"><img src="assets/sains-takal-bakul-buah.webp" alt="" draggable="false" decoding="async"></span>
+  <span class="aphand" style="top:60%"></span>${tool('pulley',{img:'sains-takal-takal',svg:`<circle cx="32" cy="34" r="18" fill="#c9ced8" ${SO}/><circle cx="32" cy="34" r="12" fill="none" stroke="#8a94b0" stroke-width="3"/><circle cx="32" cy="34" r="4" fill="#3e3a48"/><path d="M32 16 V6 M24 6 H40" stroke="#3e3a48" stroke-width="4" stroke-linecap="round"/>`},20,88,'appul')}</div>
   <p class="schint" id="aphint">${L('Hang the pulley on the hook.','Gantung takal pada cangkuk.')}</p></div>`;
  const sc=T.querySelector('.apsc'),hook=sc.querySelector('.aphook'),ld=sc.querySelector('.apload'),hd=sc.querySelector('.aphand'),r1=sc.querySelector('.ar1'),r2=sc.querySelector('.ar2'),hint=T.querySelector('#aphint');
  const draw=()=>{const ly=80-pull*0.6,hy=60+pull*0.3;ld.style.top=ly+'%';hd.style.top=hy+'%';r1.setAttribute('d',has?`M56 15 V${ly-8}`:'');r2.setAttribute('d',has?`M68 15 V${hy}`:'')};
@@ -4093,6 +4113,7 @@ try{SPR(BUILD,{"body": "model-badan-kereta", "wheel": "model-roda", "cube": "mod
 try{SPR(B3,{"cube": "bongkah-kubus", "cuboid": "bongkah-kuboid", "cyl": "bongkah-silinder", "cone": "bongkah-kon", "sphere": "bongkah-sfera", "pyr": "bongkah-piramid"})}catch(e){}
 try{SPR(BOBJ,{"cube": "bongkah-dadu", "cuboid": "bongkah-kotak-hadiah", "cyl": "bongkah-tin", "pyr": "bongkah-piramid-batu"})}catch(e){}
 }
+try{if(MOBJ.ball)MOBJ.ball.img='sains-tmagnet-bola-plastik'}catch(e){}
 /* ===================== Makmal Sains: Perol's painted scene backgrounds (loaded only when that game opens) ===================== */
 {const SBG=new Set(['hidup','deria','alatderia','haiwan','kebun','keluarga','telur','kitar','tumbesaran','makanan','cerna','tabiat','biak','bmagnet','tmagnet','kmagnet','kuatmagnet','campuran','luas','timbul','asid','bumi','tanah','sumberair','aliranair','suria','bentuk','bongkah','model']);
 let cur=null;
