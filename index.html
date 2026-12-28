@@ -1148,6 +1148,30 @@ em{font-style:normal;color:#ffffff;-webkit-text-stroke:3px var(--ink);paint-orde
 .aidwho img{width:100%;height:100%;object-fit:contain;object-position:top}
 .clippile i{width:22%}
 .aidwho{width:22%;height:62%;right:1%;top:4%}
+.aphand{background:url(assets/sains-takal-tangan.webp) center/contain no-repeat;box-shadow:none;border-radius:0;width:14%}
+.aphand::after{content:'↓';inset:auto 0 -40% 0;font-size:20px;color:#3e3a48;text-shadow:0 0 4px #fff}
+.aphook .cin{background:url(assets/sains-takal-cangkuk.webp) center/90% no-repeat}
+/* regenerated sprites: family faces, two-pole bar magnet, empty cylinder, flat tile */
+.kfp img{width:100%;aspect-ratio:1;display:block;object-fit:contain}
+.kfkid>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.mgbar.img{position:relative;overflow:visible;box-shadow:none;border-radius:0}
+.mgbar.img::before{content:'';position:absolute;inset:-8% -3%;background:url(assets/sains-kmagnet-bar.webp) center/100% 100% no-repeat;pointer-events:none}
+.mgbar.img.flip::before{transform:scaleX(-1)}
+.mgbar.img i{position:relative;background:transparent!important;text-shadow:0 0 3px #2b2140,0 1px 2px #2b2140}
+.tool.mgs .mgbar.img::before,.mgst .mgbar.img::before{inset:auto;left:50%;top:50%;width:52px;height:34px;transform:translate(-50%,-50%) rotate(90deg)}
+.tool.mgs .mgbar.img.flip::before,.mgst .mgbar.img.flip::before{transform:translate(-50%,-50%) rotate(90deg) scaleX(-1)}
+.uvcyl.img{border:none;background:none}
+.uvcyl.img::after{content:'';position:absolute;left:-34%;right:-34%;top:-7%;bottom:-9%;background:url(assets/sains-isipadu-silinder-kosong.webp) center/100% 100% no-repeat;pointer-events:none}
+.uvcyl.img .uvwater{left:4%;right:4%}
+.uac{background-image:url(assets/sains-luas-jubin-rata.webp);background-size:100% 100%;background-blend-mode:multiply}
+.uvcyl.img::after{z-index:0}
+.uvcyl.img .uvwater{z-index:1;opacity:.85;bottom:1%}
+.uvcyl.img .uvgoal{z-index:2;left:-22%;right:-22%}
+.uvcyl.img .uvtick{z-index:3;left:118%;width:12px}
+.uvcyl.img .uvtick em{left:16px}
+.uvcyl.img{left:29%}
+.uvcyl.img .uvtick{left:112%}
+.uvcyl.img .uvtick em{left:14px;font-size:10px}
 </style>
 <section id="play" class="scr">
  <div class="bar"><button class="chip" id="back">‹ Map</button><div class="ptitle"><h2 id="ptitle"></h2><div id="pips"></div></div></div>
@@ -3033,7 +3057,7 @@ const MOBJ={
  ball:{n:L('Plastic ball','Bola plastik'),img:'abcm-bola',m:L('This ball is made of plastic. Magnets do not pull plastic.','Bola ini diperbuat daripada plastik. Magnet tidak menarik plastik.')},
  band:{n:L('Rubber band','Gelang getah'),m:L('A rubber band is made of rubber. Magnets do not pull rubber.','Gelang getah diperbuat daripada getah. Magnet tidak menarik getah.'),svg:`<ellipse cx="32" cy="32" rx="22" ry="14" fill="none" stroke="#3e3a48" stroke-width="7"/><ellipse cx="32" cy="32" rx="22" ry="14" fill="none" stroke="#ffb020" stroke-width="3.5"/>`}};
 const FEK=['nail','clip','screw','spoon','pin'],NOK=['eraser','pencil','paper','ball','band'];
-function mgBar(l,r){return `<span class="mgbar" data-notr><i class="p${l}">${PL(l)}</i><i class="p${r}">${PL(r)}</i></span>`}
+function mgBar(l,r){return `<span class="mgbar img${l==='S'?' flip':''}" data-notr><i class="p${l}">${PL(l)}</i><i class="p${r}">${PL(r)}</i></span>`}
 const OPP=p=>p==='N'?'S':'N';
 const mgPos=el=>[el.offsetLeft,el.offsetTop];
 function magnet(){if(!S.mg)S.mg={plan:['shape','collect','poles','car','strong','collect']};
@@ -3305,9 +3329,9 @@ const TRAIT={
 function kitar(){const r=S.round;return [kitarFamily,kitarEgg,()=>kitarCycle('hen'),()=>kitarCycle('frog'),()=>kitarCycle('tree')][r]()}
 function kitarFamily(){const ks=shuffle(Object.keys(TRAIT));
  T.innerHTML=`<div class="sci"><div class="scsc scfix kfsc">
-  <span class="kfp" style="left:20%"><svg viewBox="0 0 100 100">${FACE.mum}</svg><b>${L('Mum','Ibu')}</b></span>
-  <span class="kfp" style="left:80%"><svg viewBox="0 0 100 100">${FACE.dad}</svg><b>${L('Dad','Ayah')}</b></span>
-  <span class="kfkid"><svg viewBox="0 0 100 100">${FACE.kid}</svg>${cSlot('hair',50,31,78,`<em>${L('Hair','Rambut')}</em>`,'','kfhair')}${cSlot('eyes',50,56,58,`<em>${L('Eyes','Mata')}</em>`,'','kfeyes')}<b class="kfname">${L('Baby','Anak')}</b></span>
+  <span class="kfp" style="left:20%">${sImg('sains-keluarga-ibu-2')}<b>${L('Mum','Ibu')}</b></span>
+  <span class="kfp" style="left:80%">${sImg('sains-keluarga-ayah-2')}<b>${L('Dad','Ayah')}</b></span>
+  <span class="kfkid">${sImg('sains-keluarga-anak-2')}${cSlot('hair',50,25,72,`<em>${L('Hair','Rambut')}</em>`,'','kfhair')}${cSlot('eyes',50,51,50,`<em>${L('Eyes','Mata')}</em>`,'','kfeyes')}<b class="kfname">${L('Baby','Anak')}</b></span>
   <i class="kfheart">♥</i>${cTray(ks,k=>TRAIT[k],'kft')}</div>
   <p class="schint">${L('Give the baby features from Mum or Dad.','Berikan anak ciri daripada ibu atau ayah.')}</p></div>`;
  const sc=T.querySelector('.kfsc');
@@ -3504,7 +3528,7 @@ function jtJourney(){const P={rain:[20,14],river:[33,42],lake:[58,58],sea:[84,70
 function jtTank(){let won=false;
  T.innerHTML=`<div class="sci"><div class="scsc scfix jtsc jksc"><i class="jkpole"></i><span class="jktank" style="top:76%"><img src="assets/sains-aliranair-tangki-atas.webp" alt="" draggable="false" decoding="async"></span>
   <svg class="jkhose" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="jkh" d=""/><path class="jkw" d=""/></svg>
-  <span class="jkpot"><svg viewBox="0 0 64 64"><path d="M14 36 H50 L46 58 H18Z" fill="#d98a5a" ${SO}/><path class="jkst" d="M32 36 V16" stroke="#3fae6a" stroke-width="4" stroke-linecap="round"/><g class="jkfl"><circle cx="32" cy="14" r="5" fill="#ffd23f" ${SO}/>${[0,72,144,216,288].map(a=>`<ellipse cx="32" cy="6" rx="4" ry="6" transform="rotate(${a} 32 14)" fill="#ff7ab6" ${SO}/>`).join('')}</g></svg></span>
+  <span class="jkpot"><svg viewBox="0 0 64 64"><image href="assets/sains-tanah-tanah-hitam.webp" x="9" y="28" width="46" height="34"/><path class="jkst" d="M32 36 V16" stroke="#3fae6a" stroke-width="4" stroke-linecap="round"/><g class="jkfl"><circle cx="32" cy="14" r="5" fill="#ffd23f" ${SO}/>${[0,72,144,216,288].map(a=>`<ellipse cx="32" cy="6" rx="4" ry="6" transform="rotate(${a} 32 14)" fill="#ff7ab6" ${SO}/>`).join('')}</g></svg></span>
   <i class="jkhand">↕</i></div><p class="schint">${L('Drag the water tank up and down.','Seret tangki air ke atas dan ke bawah.')}</p></div>`;
  const sc=T.querySelector('.jksc'),tk=sc.querySelector('.jktank'),h=sc.querySelector('.jkh'),wt=sc.querySelector('.jkw'),pot=sc.querySelector('.jkpot');
  const ty=()=>parseFloat(tk.style.top);
@@ -3659,9 +3683,9 @@ function ukArea(v=0){const W=8,H=5;const A=[],B=[];if(v){for(let y=1;y<4;y++)for
   if(cnt.A===A.length&&cnt.B===B.length){asking=true;hint.textContent=L('Tap the shape with the bigger area.','Tekan bentuk yang lebih luas.');say(L(`Shape A has ${A.length} squares and shape B has ${B.length} squares. Which shape has the bigger area? Tap it.`,`Bentuk A ada ${A.length} petak dan bentuk B ada ${B.length} petak. Bentuk manakah yang lebih luas? Tekan bentuk itu.`),'point')}});
  ask(L('Which shape is bigger? Count the squares to find the area.','Bentuk manakah lebih besar? Kira petak untuk mencari luasnya.'))}
 const BOT={b100:{v:100},b200:{v:200},b250:{v:250}};
-const botIco=v=>({svg:`<path d="M26 6 H38 V14 C46 18 48 24 48 30 V58 H16 V30 C16 24 18 18 26 14Z" fill="#dff4ff" ${SO}/><path d="M18 ${58-v/250*26} H46 V56 H18Z" fill="#4aa8ff"/><text x="32" y="44" font-size="11" font-weight="800" text-anchor="middle" fill="#3e3a48">${v}</text>`});
+const botIco=v=>v<=200||v===250?({svg:`<image href="assets/sains-isipadu-cawan-${v<=100?100:200}.webp" x="${v<=100?6:v===250?-2:2}" y="${v<=100?10:v===250?0:4}" width="${v<=100?52:v===250?68:60}" height="${v<=100?52:v===250?68:60}"/><rect x="18" y="46" width="28" height="14" rx="7" fill="#fff" stroke="#3e3a48" stroke-width="1.5"/><text x="32" y="57" font-size="11" font-weight="800" text-anchor="middle" fill="#3e3a48">${v}</text>`}):({svg:`<path d="M26 6 H38 V14 C46 18 48 24 48 30 V58 H16 V30 C16 24 18 18 26 14Z" fill="#dff4ff" ${SO}/><path d="M18 ${58-v/250*26} H46 V56 H18Z" fill="#4aa8ff"/><text x="32" y="44" font-size="11" font-weight="800" text-anchor="middle" fill="#3e3a48">${v}</text>`});
 function ukVolume(goal=300){let ml=0;
- T.innerHTML=`<div class="sci"><div class="scsc scfix uksc uvsc"><span class="uvcyl"><i class="uvwater"></i>${[100,200,300,400,500].map(v=>`<i class="uvtick" style="bottom:${v/5*.86+4}%"><em>${v}</em></i>`).join('')}<i class="uvgoal" style="bottom:${goal/5*.86+4}%"></i></span>
+ T.innerHTML=`<div class="sci"><div class="scsc scfix uksc uvsc"><span class="uvcyl img"><i class="uvwater"></i>${[100,200,300,400,500].map(v=>`<i class="uvtick" style="bottom:${v/5*.86+4}%"><em>${v}</em></i>`).join('')}<i class="uvgoal" style="bottom:${goal/5*.86+4}%"></i></span>
   <b class="uvread">0 ml</b><button class="uvempty" type="button">${L('Empty','Kosongkan')}</button>${Object.keys(BOT).map((k,i)=>tool(k,botIco(BOT[k].v),70+(i%2)*18,18+i*26,'uvbot')).join('')}</div>
   <p class="schint">${L('Pour bottles into the cylinder until the water reaches the red line.','Tuang air dari botol ke dalam silinder sehingga sampai ke garisan merah.')}</p></div>`;
  const sc=T.querySelector('.uvsc'),cyl=sc.querySelector('.uvcyl'),w=sc.querySelector('.uvwater'),rd=sc.querySelector('.uvread');
@@ -4125,6 +4149,17 @@ const scan=()=>{const st=document.getElementById('stage');if(st&&cur)st.querySel
 for(const id in SCIG){const f=SCIG[id];SCIG[id]=(...a)=>{cur=SBG.has(id)?id:null;const r=f(...a);try{scan()}catch(e){}return r}}
 const go=()=>{const st=document.getElementById('stage');if(!st)return setTimeout(go,300);new MutationObserver(()=>{if(cur)scan()}).observe(st,{childList:true,subtree:true})};go();
 window.__sbgOff=()=>{cur=null};}
+/* ===================== Poton faces the activity: on the left he gestures right, on the right he gestures left ===================== */
+{const DIR={idea:1,point:1,wave:1,present:-1,thumbs:-1};
+const SEL='#ptp,.ztop .pw,.tthp .pw,.pk img[src*="poton-"],.apwin img[src*="poton-"]';
+const poseOf=el=>{if(el.dataset&&el.dataset.pose)return el.dataset.pose;const im=el.tagName==='IMG'?el:el.querySelector('img[src*="poton-"]');const m=im&&/poton-([a-z]+)\./.exec(im.getAttribute('src')||'');return m?m[1]:''};
+const sgn=e=>{let f=1;for(e=e.parentElement;e&&e.nodeType===1;e=e.parentElement){const cs=getComputedStyle(e);if(cs.scale&&cs.scale!=='none'&&parseFloat(cs.scale)<0)f=-f;const t=cs.transform;if(t&&t.startsWith('matrix(')&&parseFloat(t.slice(7))<0)f=-f}return f};
+const fix=el=>{const d=DIR[poseOf(el)]||0;el.style.scale='';if(!d)return;const r=el.getBoundingClientRect();if(!r.width)return;const c=(r.left+r.width/2)/innerWidth;
+ const want=c<.45?1:c>.55?-1:0;if(!want)return;const own=getComputedStyle(el).scale,ownS=own&&own!=='none'&&parseFloat(own)<0?-1:1;
+ const self=want*d*sgn(el);if(self!==ownS)el.style.scale=self<0?'-1 1':'1 1'};
+let q=0;const run=()=>{q=0;try{document.querySelectorAll(SEL).forEach(fix)}catch(e){}};
+const kick=()=>{if(!q)q=requestAnimationFrame(run)};
+const go=()=>{if(!document.body)return setTimeout(go,200);new MutationObserver(kick).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['data-pose','src','class']});addEventListener('resize',kick);kick()};go();}
 
 const TODS=[
  {id:'abc',name:'ABC 123',color:'#ff5fa8',free:false,rounds:36,intro:"Let's learn letters and numbers!",skill:'Letters A to Z and numbers 1 to 10',tip:'Point out letters on signs, cereal boxes and books.'},
